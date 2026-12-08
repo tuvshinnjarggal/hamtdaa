@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Бүртгэлгүй, нэг утсаар эсвэл 4 оронтой кодоор шууд тогло. 18+ тоглоом, зураг таах, зураач болон AI хөтөчтэй.">
+<meta name="description" content="Найз нөхөд, хосууд, гэр бүлээрээ тоглох монгол party тоглоомууд. Бүртгэлгүй, нэг утсаар эсвэл 4 оронтой кодоор шууд тогло.">
 <title>Хамтдаа — Найзууд, хосууд, гэр бүлийн монгол тоглоомууд</title>
 <meta name="theme-color" content="#100D18">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Хамтдаа">
 <meta property="og:locale" content="mn_MN">
 <meta property="og:title" content="Хамтдаа — Найзууд, хосууд, гэр бүлийн монгол тоглоомууд">
-<meta property="og:description" content="Бүртгэлгүй, нэг утсаар эсвэл 4 оронтой кодоор шууд тогло. 18+ тоглоом, зураг таах, зураач болон AI хөтөчтэй.">
+<meta property="og:description" content="Найз нөхөд, хосууд, гэр бүлээрээ тоглох монгол party тоглоомууд. Бүртгэлгүй, нэг утсаар эсвэл 4 оронтой кодоор шууд тогло.">
 <link rel="canonical" href="https://hamtdaa.app/">
 <meta property="og:url" content="https://hamtdaa.app/">
 <meta property="og:image" content="https://hamtdaa.app/og-image.jpg">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Хамтдаа — 20+ монгол тоглоом. Нэг утас, олон хүн.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Хамтдаа — Найзууд, хосууд, гэр бүлийн монгол тоглоомууд">
-<meta name="twitter:description" content="Бүртгэлгүй, нэг утсаар эсвэл 4 оронтой кодоор шууд тогло. 18+ тоглоом, зураг таах, зураач болон AI хөтөчтэй.">
+<meta name="twitter:description" content="Найз нөхөд, хосууд, гэр бүлээрээ тоглох монгол party тоглоомууд. Бүртгэлгүй, нэг утсаар эсвэл 4 оронтой кодоор шууд тогло.">
 <meta name="twitter:image" content="https://hamtdaa.app/og-image.jpg">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -594,6 +594,42 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
 .fbk{display:block;text-align:center;font-size:12px;color:var(--ink-soft);opacity:.8;text-decoration:none;padding:4px 0}
 .fbk:hover{text-decoration:underline}
 @media (max-width:360px){.g2 .pgame{padding:10px;min-height:126px}.g2 .pgame h3{font-size:13px}.wm{padding:10px}}
+
+/* v33 home: one hero card for friends + couples entry */
+.hcard{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:20px 18px 18px;border-radius:22px;background:linear-gradient(160deg,#2A2116 0%,var(--night-2) 62%);border:1px solid rgba(242,180,90,.22)}
+.hcard::before{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-90px;border-radius:50%;background:var(--amber);opacity:.22;filter:blur(30px);pointer-events:none}
+.hcard>*{position:relative}
+.hcard .eyebrow{display:inline-flex;align-items:center;gap:6px;color:var(--amber)}
+.hcard .eyebrow .i{width:15px;height:15px}
+.hcard h1{font-size:clamp(28px,8.4vw,36px);line-height:1.08;margin:0}
+.hcard p{margin:0;color:var(--ink-soft);font-size:14.5px;line-height:1.45}
+.hsteps{list-style:none;margin:2px 0 0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.hsteps li+li::before{content:none}
+.hsteps li{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.06);padding:6px 10px 6px 6px;border-radius:999px}
+.hsteps i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:#1A1208;font-size:11px;font-weight:800}
+.hbtns{display:flex;gap:8px;margin-top:4px}
+.hbtns .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 12px}
+.hbtns .btn:first-child{flex:1.5;background:var(--amber);color:#1A1208}
+.hbtns .btn .i{margin-right:6px}
+.hcouple{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:18px;background:var(--night-2);border:1px solid color-mix(in srgb,var(--rose) 30%,transparent);color:var(--ink)}
+.hcouple:hover{background:var(--hover)}
+.hcouple .mic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--rose) 14%,transparent);color:var(--rose)}
+.hcouple .mic .i{width:20px;height:20px}
+.hcouple .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hcouple b{font-size:15.5px}.hcouple small{font-size:13px;color:var(--ink-soft)}
+.hcouple .chev{color:var(--ink-soft);line-height:0}.hcouple .chev .i{width:18px;height:18px}
+.hsec{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+.hsec h4{margin:0;font-size:15px;color:var(--ink-soft);font-weight:700}
+.hsec .launch{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:6px 10px}
+.hsec .launch .i{width:14px;height:14px}
+.view .moods .mood{min-height:118px}
+@media (max-width:340px){.hbtns{flex-direction:column}.hcard{padding:18px 14px 16px}}
+
+.hbtns .btn.hjoin{background:transparent;color:var(--ink);border:1.5px solid rgba(255,255,255,.22)}
+.hbtns .btn.hjoin:hover{background:rgba(255,255,255,.06)}
+.hcouple{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--rose) 40%,transparent)}
+.hcouple::before{content:"";position:absolute;width:160px;height:160px;right:-60px;top:-70px;border-radius:50%;background:var(--rose);opacity:.2;filter:blur(24px);pointer-events:none}
+.hcouple>*{position:relative}
+.view .moods .mood small{color:#B9B3C9}
 </style>
 
 </head>
@@ -956,20 +992,27 @@ function home(){
   stopTimer(); setGlow("var(--coral)");
   app.innerHTML = `<section class="view">
     <div class="top"><span class="brand">Хамт<b>даа</b></span><div class="tr"><span class="eyebrow">Нэг утас · олон хүн</span>${sndBtn()}${authBtn()}</div></div>
-    <div class="hero"><h1>Өнөөдөр ямар орой вэ?</h1><p>Нөхцөл байдлаа сонго, бид тохирох тоглоомыг санал болгоно.</p></div>
-    <div class="launch">💎 Нээлтийн хугацаанд бүх тоглоом <b>үнэгүй</b></div>
-    <button class="btn soft guide" data-go-hash="#/guide" style="flex:none"><span class="spark">${I("sparkles")}</span>Юу тоглох вэ? <span class="sub">AI Хөтчөөс асуу</span></button>
+    <div class="hcard">
+      <span class="eyebrow">${I("users")}Олон утсаар · 3–10 хүн</span>
+      <h1>Найзуудтайгаа<br>одоо тогло</h1>
+      <p>Нэг хүн өрөө нээж, бусад нь утсаараа кодоор нэгдэнэ. Юу ч татах, бүртгүүлэх хэрэггүй.</p>
+      <ol class="hsteps"><li><i>1</i>Сонго</li><li><i>2</i>Кодоор нэгд</li><li><i>3</i>Тогло</li></ol>
+      <div class="hbtns"><button class="btn" data-go-hash="#/party/room/friends" data-hcta="create">${I("play")}Өрөө нээх</button><button class="btn hjoin" data-go-hash="#/room" data-hcta="join">${I("qr")}Нэгдэх</button></div>
+    </div>
+    <button class="hcouple" data-go-hash="#/party/wish/couples" data-hcta="couples_remote"><span class="mic">${I("heart")}</span><span class="tx"><b>Хол байгаа ч хамтдаа тогло</b><small>Хосууд · хоёулаа өөр өөрийн утаснаас</small></span><span class="chev" aria-hidden="true">${I("chev")}</span></button>
+    <div class="hsec"><h4>Эсвэл оройгоо сонго</h4><span class="launch">${I("gem")}Одоохондоо бүгд <b>үнэгүй</b></span></div>
     <div class="moods">${Object.entries(MOODS).map(([k,m])=>`
       <button class="mood" style="--c:${m.c}" data-mood="${k}"><span class="mic">${I(MOOD_IC[k])}</span><span class="arr">${I("arrowUR")}</span><h3>${m.name}</h3><small>${m.sub}</small></button>`).join("")}
     </div>
-    <button class="btn join" data-go-hash="#/room" style="flex:none">${I("qr")}Өрөөнд нэгдэх</button>
-    <div class="homefoot"><p class="note">Бүртгэл хэрэггүй. Утсаа ширээн дээр тавиад дамжуулан тогло.</p>
+    <button class="btn soft guide" data-go-hash="#/guide" style="flex:none"><span class="spark">${I("sparkles")}</span>Юу тоглох вэ? <span class="sub">AI Хөтчөөс асуу</span></button>
+    <div class="homefoot"><p class="note">Нэг утсыг дамжуулж ч, хүн бүр өөрийн утсаар ч тоглоно. Бүртгэл хэрэггүй.</p>
     <button class="sgbtn" id="sgHome">${I("bulb")}Асуулт, шийтгэл санал болгох</button>
     <div class="foot-links"><a href="#/privacy">Нууцлалын бодлого</a><span aria-hidden="true">·</span><button class="linkbtn" id="clrSeen">Асуултын түүх цэвэрлэх</button></div>
     <a class="fbk" href="https://www.instagram.com/hamtdaa.app/" target="_blank" rel="noopener noreferrer">Алдаа / санал мэдэгдэх · @hamtdaa.app</a></div>
   </section>`;
   document.getElementById("clrSeen").onclick=e=>{ clearSeen(); e.target.textContent="Түүх цэвэрлэгдлээ"; };
   document.getElementById("sgHome").onclick=openSuggest;
+  app.querySelectorAll("[data-hcta]").forEach(b=>b.addEventListener("click",()=>track("home_cta",{cta:b.dataset.hcta}),{capture:true}));
 }
 /* ---------- Mood ---------- */
 function tagsHTML(G){ return [G.tag,G.tag2].filter(Boolean).map(t=>`<span class="tag ${t==="Шинэ"?"new":/18\+/.test(t)?"adult":"soft"}"><i class="tdot"></i>${noEmo(t)}</span>`).join(""); }
