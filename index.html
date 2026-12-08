@@ -13,14 +13,14 @@
 <meta property="og:description" content="Найз нөхөд, хосууд, гэр бүлээрээ тоглох монгол party тоглоомууд. Бүртгэлгүй, нэг утсаар эсвэл 4 оронтой кодоор шууд тогло.">
 <link rel="canonical" href="https://hamtdaa.app/">
 <meta property="og:url" content="https://hamtdaa.app/">
-<meta property="og:image" content="https://hamtdaa.app/og-image.jpg">
+<meta property="og:image" content="https://hamtdaa.app/og-image.jpg?v=33">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Хамтдаа — 20+ монгол тоглоом. Нэг утас, олон хүн.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Хамтдаа — Найзууд, хосууд, гэр бүлийн монгол тоглоомууд">
 <meta name="twitter:description" content="Найз нөхөд, хосууд, гэр бүлээрээ тоглох монгол party тоглоомууд. Бүртгэлгүй, нэг утсаар эсвэл 4 оронтой кодоор шууд тогло.">
-<meta name="twitter:image" content="https://hamtdaa.app/og-image.jpg">
+<meta name="twitter:image" content="https://hamtdaa.app/og-image.jpg?v=33">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -630,6 +630,34 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
 .hcouple::before{content:"";position:absolute;width:160px;height:160px;right:-60px;top:-70px;border-radius:50%;background:var(--rose);opacity:.2;filter:blur(24px);pointer-events:none}
 .hcouple>*{position:relative}
 .view .moods .mood small{color:#B9B3C9}
+
+/* v33 cards: tone per level, deal-in on every new card, swipe */
+.stage{animation:dealIn .42s cubic-bezier(.2,1.25,.4,1)}
+@keyframes dealIn{from{opacity:.2;transform:translateY(26px) scale(.94) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.card.swiped{transition:transform .18s ease-in,opacity .18s;transform:rotateY(180deg) translateX(60%) rotate(8deg)!important;opacity:0}
+.back-face{background:linear-gradient(160deg,#FFFDF8 0%,#FFF0D9 100%);box-shadow:0 18px 50px -18px rgba(242,180,90,.45)}
+.back-face .kind{color:#9A6B2E}
+.card[data-tone="warm"] .back-face{background:linear-gradient(160deg,#FFF8F4 0%,#FFE1DA 100%);box-shadow:0 18px 50px -18px rgba(255,120,110,.45)}
+.card[data-tone="warm"] .back-face .kind{color:#B4533E}
+.card[data-tone="rose"] .back-face{background:linear-gradient(160deg,#FFF3F6 0%,#FFCCD8 100%);box-shadow:0 18px 50px -18px rgba(255,59,92,.5)}
+.card[data-tone="rose"] .back-face .kind{color:#B42A4B}
+.card[data-tone="cool"] .back-face{background:linear-gradient(160deg,#F5FCF7 0%,#D8F3E2 100%);box-shadow:0 18px 50px -18px rgba(34,197,94,.4)}
+.card[data-tone="cool"] .back-face .kind{color:#2F7A4C}
+.card[data-tone="hot"] .back-face{background:linear-gradient(160deg,#4A1024 0%,#7A1733 55%,#A01E3C 100%);color:#FFF;box-shadow:0 18px 60px -16px rgba(255,59,92,.6)}
+.card[data-tone="hot"] .back-face .kind,.card[data-tone="hot"] .back-face .foot{color:#FFB3C2}
+.swipehint{margin:-4px 0 0;text-align:center;font-size:12px;color:var(--ink-soft);opacity:.7}
+.swipehint.done{opacity:1;color:var(--amber);font-weight:700;font-size:14px}
+@media (hover:hover){.swipehint:not(.done){display:none}}
+@media (prefers-reduced-motion:reduce){.stage{animation:none}}
+
+/* v33 end screens */
+#st.btn.story{background:var(--amber)!important;color:#1A1208!important}
+#st.btn.story .i{color:#1A1208}
+.sendlink{display:inline-flex;align-items:center;justify-content:center;gap:2px}
+.view:has(#st.btn.story) .reveal{animation:endPop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes endPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.endbadge{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin:0 auto 6px;background:rgba(242,180,90,.14);color:var(--amber);box-shadow:0 0 0 8px rgba(242,180,90,.06)}
+.endbadge .i{width:28px;height:28px}
 </style>
 
 </head>
@@ -1043,19 +1071,24 @@ function renderDeck(open){
     <h2 style="font-size:22px">${G.ic} ${G.name}</h2>
     ${id==="neverDeck"&&i===0?`<button type="button" class="mpopen" data-go-hash="#/party/never/${from}">${I("users")}Олон утсаар (Өрөө нээх)</button>`:""}
     ${D.levels.length>1?`<div class="tabs" role="tablist">${D.levels.map((l,n)=>`<button role="tab" aria-selected="${n===levelIdx}" data-level="${n}">${l.name}</button>`).join("")}</div>`:""}
-    <div class="stage"><div class="card${open?" flipped":""}" id="card" tabindex="0" role="button" aria-label="Картыг эргүүлэх">
+    <div class="stage"><div class="card${open?" flipped":""}" id="card" data-tone="${L.adult?"hot":levelIdx===0?(from==="couples"?"warm":from==="family"?"cool":"soft"):levelIdx===1?"rose":"hot"}" tabindex="0" role="button" aria-label="Картыг эргүүлэх">
       <div class="face front"><div class="big">?</div><span>Дарж эргүүл</span><span class="eyebrow">${L.name}</span></div>
       <div class="face back-face"><span class="kind">${id==="neverDeck"?"Би хэзээ ч":isTask?"Даалгавар":"Асуулт"} · ${L.name}</span>
         <div class="q">${esc(isTask?q.replace("Даалгавар: ",""):q)}</div>
         <div class="foot"><span>${i+1} / ${order.length}</span><span>${esc(G.name)}</span></div></div>
     </div></div>
     <div class="row"><button class="btn" id="next">${i+1<order.length?"Дараагийн карт":"Дахин холих"}</button></div>
+    ${i+1<order.length?`<p class="swipehint">Картыг зүүн тийш шудрахад дараагийнх гарна</p>`:`<p class="swipehint done">Энэ түвшний бүх картыг дуусгалаа!</p>`}
     ${CUSTOM[id]?customBox(id):""}
   </section>`;
   if(CUSTOM[id]) bindCustom(id, added=>{ const o=deckState.order; added.forEach(q=>o.splice(deckState.i+1+Math.floor(Math.random()*(o.length-deckState.i)),0,q)); });
   const card = document.getElementById("card");
   const flip = () => { card.classList.toggle("flipped"); flipSound(); };
   card.onclick = flip; card.onkeydown = e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();} };
+  if(i+1===order.length && order.length>1 && !open) setTimeout(confetti,250);
+  let sx=null, sy=0; card.addEventListener("touchstart",e=>{ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+  card.addEventListener("touchend",e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
+    if(dx<-60 && Math.abs(dy)<70){ card.onclick=null; card.classList.add("swiped"); setTimeout(()=>document.getElementById("next")?.click(),160); } },{passive:true});
   document.getElementById("next").onclick = () => {
     if(deckState.i+1<deckState.order.length) deckState.i++; else { const L2=DECKS[deckState.id].levels[deckState.levelIdx]; deckState.order=freshOrder("deck:"+deckState.id+":"+deckState.levelIdx, L2.items).concat(CUSTOM[deckState.id]||[]); deckState.i=0; }
     renderDeck();
@@ -1191,6 +1224,7 @@ function toggleSound(){ muted=!muted; try{ localStorage.setItem("muted", muted?"
   document.querySelectorAll("[data-snd]").forEach(b=>{ b.textContent=muted?"🔇":"🔊"; b.setAttribute("aria-pressed",muted); b.setAttribute("aria-label",muted?"Дуу нээх":"Дуу хаах"); });
   if(!muted){ audio(); beep(880,.06,.12); } }
 function buzz(p){ if(muted) return; try{ navigator.vibrate?.(p); }catch(e){} }
+document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#next,#nx,#ok,#mpNext,#mpDone")) buzz(12); },true);
 function noise(dur=.18, freq=1800, vol=.18, type="bandpass"){ if(muted) return; const a=audio(); if(!a) return;
   const n=Math.floor(a.sampleRate*dur), b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0);
   for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);
@@ -1491,6 +1525,14 @@ function confetti(){
     P.forEach(p=>{ p.vy+=.32; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.globalAlpha=Math.max(0,1-el/2800); x.fillStyle=p.c; x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r))); x.restore(); });
     if(el<2800) requestAnimationFrame(f); else cv.remove(); })(t0);
 }
+/* v33 end screens: Story is the main action, plus «Найздаа илгээх» and a small celebration badge */
+function sendLink(btn){ const url=SITE_URL, text="Хамт тоглоё! Бүртгэлгүй, линкээр шууд тоглоно:"; track("share_link",{page:location.hash||"#/"});
+  if(navigator.share){ navigator.share({title:"Хамтдаа", text, url}).catch(()=>{}); return; }
+  try{ navigator.clipboard.writeText(text+" "+url).then(()=>{ btn.lastChild.textContent="Холбоос хуулагдлаа"; }); }catch(e){} }
+new MutationObserver(()=>{ const s=app.querySelector("#st.btn.story"); if(!s||s.dataset.v33) return; s.dataset.v33="1";
+  if(!app.querySelector(".sendlink")){ const b=document.createElement("button"); b.type="button"; b.className="btn ghost sendlink"; b.innerHTML=I("send")+"<span>Найздаа илгээх</span>"; b.onclick=()=>sendLink(b); s.after(b); }
+  const r=app.querySelector(".reveal"); if(r && !r.querySelector(".endbadge")){ const e=document.createElement("span"); e.className="endbadge"; e.innerHTML=I(location.hash.includes("couples")?"heart":"trophy"); r.prepend(e); }
+}).observe(app,{childList:true});
 new MutationObserver(()=>{ const s=app.querySelector("#st.btn.story"); const v=app.querySelector(".view"); if(!s) document.querySelectorAll(".confetti").forEach(c=>c.remove()); if(s && v && !v.dataset.conf && !v.querySelector("[data-noconf]")){ v.dataset.conf="1"; confetti(); } }).observe(app,{childList:true});
 /* ---------- Tilt sensor (Heads Up): iOS needs requestPermission() inside the tap ---------- */
 async function tiltPermission(){
@@ -1552,7 +1594,7 @@ function familyTalk(from){
       app.innerHTML=`<section class="view">${topBar("mood:"+from,"Зогсоох")}
         <div class="mprog"><i style="width:${k/10*100}%"></i></div>
         <p class="who-line">${esc(M.label)}</p>
-        <div class="stage"><div class="card flipped"><div class="face front"></div><div class="face back-face"><span class="kind">${esc(kinds.get(q)||"Ширээний яриа")}</span><div class="q">${esc(q)}</div><div class="foot"><span>${k+1} / 10</span><span>Хамтдаа</span></div></div></div></div>
+        <div class="stage"><div class="card flipped" data-tone="cool"><div class="face front"></div><div class="face back-face"><span class="kind">${esc(kinds.get(q)||"Ширээний яриа")}</span><div class="q">${esc(q)}</div><div class="foot"><span>${k+1} / 10</span><span>Хамтдаа</span></div></div></div></div>
         <div id="pen"></div>
         <div class="row">${pen?`<button class="btn ghost" id="no">🙈 Татгалзах</button>`:""}<button class="btn" id="nx">${k<9?"Дараагийн карт":"Дуусгах ✨"}</button></div></section>`;
       document.getElementById("nx").onclick=()=>{ i++; if(i%10===0) ending(); else card(); };
@@ -1724,7 +1766,7 @@ function nandin(from){
       app.innerHTML=`<section class="view">${topBar("mood:"+from, "Зогсоох")}
         <div class="mprog"><i style="width:${k/10*100}%"></i></div>
         <p class="who-line">${turn}</p>
-        <div class="stage"><div class="card flipped"><div class="face front"></div><div class="face back-face"><span class="kind">${esc(kind)}</span><div class="q">${esc(q)}</div><div class="foot"><span>${k+1} / 10</span><span>Нандин</span></div></div></div></div>
+        <div class="stage"><div class="card flipped" data-tone="warm"><div class="face front"></div><div class="face back-face"><span class="kind">${esc(kind)}</span><div class="q">${esc(q)}</div><div class="foot"><span>${k+1} / 10</span><span>Нандин</span></div></div></div></div>
         <div class="row"><button class="btn" id="nx">${k<9?"Дараагийн карт":"Дуусгах ✨"}</button></div></section>`;
       document.getElementById("nx").onclick=()=>{ i++; if(i%10===0) ending(); else card(); };
     }
@@ -1776,7 +1818,7 @@ function spicy(from){
       app.innerHTML=`<section class="view">${topBar("mood:"+from, MOODS[from].name)}
         <div class="mprog"><i style="width:${(r%10)/10*100}%"></i></div>
         <p class="who-line">Тойрог ${r%10+1} / 10 · Ээлж: <b style="color:var(--glow)">${esc(who)}</b></p>
-        <div class="stage"><div class="card flipped"><div class="face front"></div><div class="face back-face"><span class="kind">${oq.includes(q)?"Өөрсдийн асуулт":"Халуухан үнэн"}</span><div class="q">${esc(q)}</div><div class="foot"><span>${r+1}</span><span>18+</span></div></div></div></div>
+        <div class="stage"><div class="card flipped" data-tone="hot"><div class="face front"></div><div class="face back-face"><span class="kind">${oq.includes(q)?"Өөрсдийн асуулт":"Халуухан үнэн"}</span><div class="q">${esc(q)}</div><div class="foot"><span>${r+1}</span><span>18+</span></div></div></div></div>
         <div id="pen"></div>
         <div class="row"><button class="btn ghost" id="shy">😳 Ичиж байна → Шийтгэл</button><button class="btn" id="ok">Хариуллаа ✓</button></div></section>`;
       const ok=document.getElementById("ok"), shy=document.getElementById("shy");
