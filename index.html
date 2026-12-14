@@ -30,6 +30,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- Google Analytics 4 (Measurement ID below). Hash routes are sent as page_view events from route(). -->
 <script>
+// Consume private invitations before analytics sees the page address.
+function takeBookInvite(){
+  if(!location.hash.startsWith("#/book/invite/")) return "";
+  const data=location.hash.slice("#/book/invite/".length);
+  history.replaceState(null,"",location.pathname+location.search+"#/book");
+  return data || "invalid";
+}
+let pendingBookInvite=takeBookInvite();
 window.GA_ID = "G-4BQTKPVZE0";
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
@@ -774,6 +782,23 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
   .deck-home .guide{grid-row:8}
 }
 </style>
+<style>
+.book-game .book-extras{padding:15px;background:#241b30;border-radius:20px;border:1px solid #53344f}
+.book-extras summary{cursor:pointer;font-weight:800;color:#ffd9c2}
+.book-game .book-extras[open] summary{margin-bottom:14px}
+.bkThemes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bkThemes button{font-size:13px;font-weight:800;border-radius:10px;padding:12px 2px;background:var(--cover);color:var(--bright);border:1px solid #ffffff33;box-shadow:inset 5px 0 var(--ribbon)}
+.bkThemes button[aria-pressed=true]{outline:2px solid #ffc9be;outline-offset:2px}
+.book-game .uploadCell{text-align:center;position:relative;overflow:hidden;background:#392c42;border-radius:12px;padding:12px;cursor:pointer}
+.book-game .uploadCell input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.uploadCell:focus-within{outline:2px solid #ffb8b7}
+.uploadCell img{width:100%;height:84px;object-fit:cover;border-radius:8px}
+.book-game .clearPhoto{color:#ffb8b7;font-size:13px;padding:8px;width:100%}
+.book-game #bkInvite{font-size:13px;min-height:88px;overflow-wrap:anywhere}
+.book-game .passcode{font:700 18px/1.5 monospace;letter-spacing:1px;user-select:all}
+.book-game .bkSub{font-size:14px;color:#f5c9ce;text-decoration:underline;padding:8px}
+.book-game .bkPDF{width:100%;border-radius:8px}
+</style>
 <style id="keepsakeStyle">
 .folio{background:#fff0d9;color:#3a2033;border-radius:7px 24px 24px 7px;padding:26px 23px 20px 31px;position:relative;box-shadow:inset 8px 0 #a84853,inset 11px 0 #e9847c,inset 14px 0 #f0c39b,0 5px #deb792;display:flex;flex-direction:column;gap:18px;min-height:395px;box-sizing:border-box;font:16px/1.5 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
 .folio header,.folio footer{color:#983c48;font-weight:800;font-size:12px;letter-spacing:.08em;display:flex;align-items:center;justify-content:space-between}
@@ -788,6 +813,14 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
 .folio.cover h1{font-size:32px}
 .folio.cover p{color:#ffdbba}
 .folio .plan{background:#ffdbb8;border-radius:15px;padding:16px}
+.folio{background:var(--leaf);box-shadow:inset 8px 0 var(--ribbon),inset 11px 0 var(--bright),inset 14px 0 #0001,0 5px var(--ribbon)}
+.folio.cover{background:var(--cover);color:var(--bright)}
+.folio.cover p,.folio.cover header,.folio.cover footer{color:var(--bright)}
+.folio:not(.cover) :is(header,footer,b){color:var(--ribbon)}
+.folio .entry{border-color:var(--ribbon)}
+.folio .plan{background:#2105220a}
+.folio .couplePhoto{width:100%;display:block;border-radius:14px;max-height:340px;object-fit:contain}
+.folio .days{font-weight:800;font-size:21px}
 </style>
 
 </head>
@@ -1300,6 +1333,181 @@ function nightArt(){
     </g><path fill="#df465c" d="M200 100C194 94 180 86 188 78Q193 73 200 81Q207 73 212 78C220 86 206 94 200 100"/>
   </svg>`;
 }
+const bookPalettes=[
+  ["Үдэш","#29204a","#ffdcba","#fff0d9","#963b51"],
+  ["Сарнай","#6c1833","#ffdfd6","#fff1f2","#9a224b"],
+  ["Ой","#133d36","#f9e3a7","#f2f4e5","#2a6453"]
+];
+function bookColors(index){
+  const [,cover,bright,leaf,ribbon]=bookPalettes[index];
+  return `--cover:${cover};--bright:${bright};--leaf:${leaf};--ribbon:${ribbon}`;
+}
+function bookToday(){
+  const d=new Date();
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+}
+function validBookDate(s){
+  return s==="" || (typeof s==="string" && /^\d{4}-\d\d-\d\d$/.test(s) && s>="1900-01-01" && s<=bookToday() && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0,10)===s);
+}
+function bookDays(s){
+  return Math.round((Date.parse(bookToday())-Date.parse(s))/86400000);
+}
+const bookEncode=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");
+const bookDecode=str=>Uint8Array.from(atob(str.replaceAll("-","+").replaceAll("_","/")),c=>c.charCodeAt(0));
+async function packKeepsake(data){
+  const secret=crypto.getRandomValues(new Uint8Array(16));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await crypto.subtle.importKey("raw",secret,"AES-GCM",false,["encrypt"]);
+  const bytes=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(data)));
+  return {url:location.origin+location.pathname+"#/book/invite/"+bookEncode([...iv,...new Uint8Array(bytes)]),code:bookEncode(secret)};
+}
+async function unpackKeepsake(token,code){
+  if(!/^[\w-]{40,4500}$/.test(token)||!/^[\w-]{22}$/.test(code)) throw Error("invalid");
+  const bytes=bookDecode(token);
+  const key=await crypto.subtle.importKey("raw",bookDecode(code),"AES-GCM",false,["decrypt"]);
+  const clear=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(0,12)},key,bytes.slice(12));
+  const data=JSON.parse(new TextDecoder().decode(clear));
+  const strings=(v,max)=>Array.isArray(v)&&v.length===2&&v.every(s=>typeof s==="string"&&s.trim()&&s.length<=max);
+  if(!strings(data.names,18)||!strings(data.notes,220)||!Array.isArray(data.answers)||data.answers.length!==3||
+    !data.answers.every(i=>[0,1,2].includes(i))||!validBookDate(data.start)||![0,1,2].includes(data.theme)) throw Error("invalid");
+  return data;
+}
+/* Package the exact preview JPEGs as one full-bleed image per PDF page. */
+function bookPdfBlob(jpegs){
+  const enc=new TextEncoder(), chunks=[], offsets=[0];
+  let size=0;
+  function put(part){
+    const bytes=typeof part==="string"?enc.encode(part):part;
+    chunks.push(bytes);size+=bytes.length;
+  }
+  function object(body){
+    const number=offsets.length;
+    offsets.push(size);
+    put(`${number} 0 obj\n`);body.forEach(put);put("\nendobj\n");
+  }
+  put("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  object(["<< /Type /Catalog /Pages 2 0 R >>"]);
+  object([`<< /Type /Pages /Count ${jpegs.length} /Kids [${jpegs.map((_,i)=>`${3+i*3} 0 R`).join(" ")}] >>`]);
+  jpegs.forEach((jpg,i)=>{
+    const bytes=Uint8Array.from(atob(jpg.split(",")[1]),ch=>ch.charCodeAt(0));
+    const id=3+i*3, draw="q\n400 0 0 600 0 0 cm\n/Photo Do\nQ\n";
+    object([`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 400 600] /Resources << /XObject << /Photo ${id+1} 0 R >> >> /Contents ${id+2} 0 R >>`]);
+    object([`<< /Type /XObject /Subtype /Image /Width 1200 /Height 1800 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`,bytes,"\nendstream"]);
+    object([`<< /Length ${draw.length} >>\nstream\n${draw}endstream`]);
+  });
+  const table=size;
+  put(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+  offsets.slice(1).forEach(n=>put(String(n).padStart(10,"0")+" 00000 n \n"));
+  put(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${table}\n%%EOF\n`);
+  return new Blob(chunks,{type:"application/pdf"});
+}
+async function bookPrintPage(html,index,theme){
+  const [,cover,bright,leaf,ribbon]=bookPalettes[theme];
+  const cv=document.createElement("canvas");cv.width=1200;cv.height=1800;
+  const ctx=cv.getContext("2d"),center=index===0;
+  const ink=center?bright:"#302134", accent=center?bright:ribbon;
+  ctx.fillStyle=center?cover:leaf;ctx.fillRect(0,0,1200,1800);
+  ctx.fillStyle=ribbon;ctx.fillRect(0,0,36,1800);
+  ctx.fillStyle=bright;ctx.fillRect(36,0,10,1800);
+  function line(y){
+    ctx.fillStyle=accent;ctx.globalAlpha=.38;ctx.fillRect(115,y,970,3);ctx.globalAlpha=1;
+  }
+  line(155);line(1630);
+  ctx.fillStyle=accent;ctx.font="bold 31px Arial, sans-serif";ctx.fillText("Х А М Т Д А А",115,111);
+  ctx.fillText("БИД ХОЁРЫН НОМ",115,1710);
+  ctx.textAlign="right";ctx.fillText("♥",1085,111);ctx.fillText(`0${index+1}  /  05`,1085,1710);
+  const template=document.createElement("template");template.innerHTML=html;
+  const content=template.content.querySelectorAll("h1,p,b,img,svg");
+  const pieces=[];
+  for(const node of content){
+    if(node.matches("img,svg")){
+      const src=node.matches("img")?node.src:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(node.outerHTML);
+      const img=await loadImg(src);
+      const width=node.matches("svg")?970:center?740:456;
+      pieces.push({img,width,height:node.matches("svg")?475:width});
+    }else{
+      const heading=node.matches("h1"), bold=node.matches("b,.days");
+      pieces.push({text:node.textContent.replace(/\s+/g," ").trim(),weight:heading||bold?800:500,
+        font:heading?(center?86:70):bold?44:46,color:bold?accent:ink,gap:heading?54:node.matches("b")?12:44});
+    }
+  }
+  function layout(scale){
+    let height=0;
+    for(const p of pieces){
+      if(p.img){height+=scale*(p.height+48);continue}
+      p.face=`${p.weight} ${Math.floor(scale*p.font)}px "Segoe UI",Arial,sans-serif`;
+      ctx.font=p.face;
+      const words=p.text.split(" ");
+      p.lines=[];let line="";
+      for(const word of words){
+        const candidate=line?line+" "+word:word;
+        if(ctx.measureText(candidate).width<=960){line=candidate;continue}
+        if(line)p.lines.push(line);
+        line="";
+        for(const ch of word){
+          if(ctx.measureText(line+ch).width>960){p.lines.push(line);line=""}
+          line+=ch;
+        }
+      }
+      if(line)p.lines.push(line);
+      height+=scale*(p.lines.length*p.font*1.31+p.gap);
+    }
+    return height;
+  }
+  let scale=1;
+  while(layout(scale)>1375 && scale>.38)scale-=.035;
+  let y=910-layout(scale)/2;
+  ctx.textAlign=center?"center":"left";ctx.textBaseline="top";
+  for(const p of pieces){
+    if(p.img){
+      const w=p.width*scale,h=p.height*scale;
+      ctx.save();ctx.beginPath();ctx.roundRect(600-w/2,y,w,h,36);ctx.clip();
+      ctx.drawImage(p.img,600-w/2,y,w,h);ctx.restore();y+=h+48*scale;
+    }else{
+      ctx.fillStyle=p.color;ctx.font=p.face;
+      for(const str of p.lines){ctx.fillText(str,center?600:115,y);y+=scale*p.font*1.31}
+      y+=scale*p.gap;
+    }
+  }
+  if(y>1625)throw Error("page overflow");
+  return cv.toDataURL("image/jpeg",.92);
+}
+async function prepareBookPDF(pages,style){
+  const button=document.getElementById("bkPdf"),output=document.getElementById("bkOutput"),status=document.getElementById("bkStatus");
+  button.disabled=true;
+  try{
+    const images=[];
+    for(const page of pages){
+      if(!button.isConnected)return;
+      button.textContent=`Хуудас бэлдэж байна · ${images.length+1} / 5`;
+      images.push(await bookPrintPage(page,images.length,style));
+    }
+    if(!button.isConnected)return;
+    const file=new File([bookPdfBlob(images)],"hamtdaa-book.pdf",{type:"application/pdf"});
+    button.hidden=true;button.style.display="none";
+    output.hidden=false;
+    output.innerHTML=`<button class="btn" id="bkDownload">PDF татах · ${(file.size/1048576).toFixed(1)} МБ</button>
+      <details><summary>5 хуудсыг урьдчилж үзэх</summary>${images.map((jpg,i)=>`<img class="bkPDF" src="${jpg}" alt="PDF хуудас ${i+1}">`).join("")}</details>`;
+    const download=output.querySelector("#bkDownload");
+    download.onclick=()=>{
+      const a=document.createElement("a");a.download=file.name;a.href=URL.createObjectURL(file);
+      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+      track("book_pdf_download");
+    };
+    if(navigator.canShare?.({files:[file]})){
+      const share=document.createElement("button");share.className="btn ghost";share.textContent="Бэлгээ хуваалцах";
+      share.onclick=async()=>{
+        try{await navigator.share({files:[file],title:"Бид хоёрын ном"})}
+        catch(e){if(e.name!=="AbortError")status.textContent="PDF-ээ татаж аваад өөрөө илгээгээрэй."}
+      };
+      download.after(share);
+    }
+    download.focus();
+  }catch{
+    button.disabled=false;button.textContent="PDF дахин бэлдэх";
+    status.textContent="PDF бэлдэж чадсангүй. Зургаа сольж эсвэл HTML хувилбараа татаж үзээрэй.";
+  }
+}
 function startKeepsake(){
   setGlow("#fb8296");
   const prompts=[
@@ -1316,17 +1524,87 @@ function startKeepsake(){
     h.tabIndex=-1;
     h.focus({preventScroll:true});
   }
+  let remote=false, start="", theme=0;
+  const pictures=["",""];
+  const invite=pendingBookInvite;
+  pendingBookInvite="";
+  function joinBook(){
+    show(`<div class="book-intro"><span class="stamp">Хувийн урилга</span><h1>Бид хоёрын ном</h1><p>Хамтрагчаасаа авсан нээх кодоо оруулаарай.</p>${nightArt()}</div>
+      <form class="book-fields" id="bkUnlock" autocomplete="off">
+        <label>Ном нээх код<input required id="bkCode" autocapitalize="off" spellcheck="false" placeholder="Кодоо энд хуулна уу"></label>
+        <p class="alert" id="bkError" role="alert"></p>
+        <button class="btn">Урилгаа нээх</button>
+      </form><p class="quiet">Эндээс гарвал анхны линкээрээ дахин орно. Хоёулангийн хариулт бэлэн болмогц номоо татаж, хамтрагчдаа илгээгээрэй.</p>`,false);
+    id("bkUnlock").onsubmit=async e=>{
+      e.preventDefault();
+      const field=id("bkCode");
+      try{
+        const data=await unpackKeepsake(invite,field.value.trim());
+        if(!field.isConnected)return;
+        names=data.names;notes[0]=data.notes;answers[0]=data.answers;
+        start=data.start;theme=data.theme;person=1;remote=true;
+        handoff();
+      }catch{
+        if(field.isConnected)id("bkError").textContent=window.crypto?.subtle?"Код эсвэл линк буруу байна. Бүтнээр нь хуулж дахин оролдоорой.":"Хамгаалалттай холболттой браузер хэрэгтэй.";
+      }
+    };
+  }
+  async function sendBook(){
+    const send=id("bkConfirm");
+    send.disabled=true;
+    try{
+      const {url,code}=await packKeepsake({names,answers:answers[0],notes:notes[0],start,theme});
+      if(!send.isConnected)return;
+      show(`<div class="ticket"><span class="stamp">Бид хоёрын ном · 1 / 2</span><h1>Урилга бэлэн боллоо</h1><p>Хоёр дахь хүн өөрийн хэсгийг бөглөөд номоо чамд файлаар илгээнэ. Энэ хуудсыг нээлттэй үлдээх шаардлагагүй.</p></div>
+        <div class="book-fields">
+          <label>1. Эхлээд линкээ илгээ<textarea readonly rows="3" spellcheck="false" id="bkInvite">${esc(url)}</textarea></label>
+          <button class="btn" id="bkCopyLink">Линк хуулах</button>
+          <label>2. Кодоо өөр сувгаар илгээ<input class="passcode" readonly id="bkKey" value="${code}"></label>
+          <button class="btn ghost" id="bkCopyCode">Код хуулах</button>
+        </div><p class="quiet" role="status" id="bkStatus">Линк, код хоёрыг авсан хүн хариултыг нээж чадна. Зөвхөн хамтрагчдаа дамжуулаарай. Гарахаасаа өмнө хоёуланг нь хадгалаарай.</p>`);
+      for(const [button,input] of [["bkCopyLink","bkInvite"],["bkCopyCode","bkKey"]]){
+        const b=id(button),field=id(input);
+        b.onclick=async()=>{
+          field.select();
+          try{await navigator.clipboard.writeText(field.value);b.textContent=input==="bkInvite"?"Линкийг хууллаа ✓":"Кодыг хууллаа ✓"}
+          catch{if(b.isConnected)id("bkStatus").textContent="Сонгосон хэсгээ гараар хуулна уу."}
+        };
+      }
+    }catch{
+      if(send.isConnected){send.disabled=false;id("bkError").textContent="Урилга үүссэнгүй. HTTPS холболттой браузераар нээгээрэй."}
+    }
+  }
   function intro(){
-    show(`<div class="book-intro"><span class="stamp">Нэг утас · Хоёр хүн</span><h1>Бид хоёрын ном</h1>
+    show(`<div class="book-intro"><span class="stamp">Хоёр хүний дурсамж · PDF бэлэг</span><h1>Бид хоёрын ном</h1>
       <p>Дурсамжаа бичиж, нэг нэгэндээ зурвас үлдээгээрэй. Хоёулангийн сонголтоор дараагийн болзоогоо төлөвлөе.</p>${nightArt()}</div>
       <button id="bkSample" class="btn ghost">Жишээ ном унших →</button>
       <form id="bkStart" class="book-fields" autocomplete="off">
+        <div class="people"><button class="pick" type="button" id="bkLocal" aria-pressed="${!remote}">Нэг утсаар</button><button class="pick" type="button" id="bkRemote" aria-pressed="${remote}">Зайнаас</button></div>
+        <p class="quiet" id="bkMode"></p>
         <div class="people">${[1,2].map(i=>`<label>${i===1?"Эхний":"Хоёр дахь"} хүн<input required id="bk${i}" maxlength="18" placeholder="Нэр"></label>`).join("")}</div>
+        <label>Үерхэж эхэлсэн өдөр · Заавал биш<input type="date" id="bkDate" min="1900-01-01" max="${bookToday()}" value="${start}"></label>
+        <div class="bkThemes">${themeButtons(theme)}</div>
         <p class="alert" role="alert" id="bkError"></p>
         <button class="btn">Номоо бүтээе</button>
       </form>
       <p class="quiet">Үнэгүй · Тус бүр 3 сонголт, 2 богино зурвас. Хоёулаа дуусахад бүх хариулт номонд харагдана. Хуудсаас гарвал хадгалаагүй ном арилна.</p>`,false);
+    function setMode(value){
+      remote=value;
+      id("bkLocal").setAttribute("aria-pressed",String(!remote));
+      id("bkRemote").setAttribute("aria-pressed",String(remote));
+      id("bkMode").textContent=remote?"Эхний хүн хариулаад линк, код илгээнэ. Хоёр дахь хүн номыг дуусгаж, зураг нэмж, PDF-ээ буцааж илгээнэ.":"Ээлжлэн хариулсны дараа хамтын зургаа нэмж, номоо PDF болгож аваарай.";
+    }
+    setMode(remote);
+    id("bkLocal").onclick=()=>setMode(false);
+    id("bkRemote").onclick=()=>setMode(true);
+    app.querySelectorAll("[data-cover]").forEach(b=>b.onclick=()=>{
+      theme=Number(b.dataset.cover);
+      app.querySelectorAll("[data-cover]").forEach(other=>other.setAttribute("aria-pressed",String(other===b)));
+      app.querySelector(".book-intro").style.background=bookPalettes[theme][1];
+    });
+    app.querySelector(".book-intro").style.background=bookPalettes[theme][1];
     id("bkSample").onclick=()=>{
+      start=id("bkDate").value;
       const draft=[id("bk1").value,id("bk2").value];
       track("book_sample");
       readBook({
@@ -1342,6 +1620,8 @@ function startKeepsake(){
     id("bkStart").onsubmit=e=>{
       e.preventDefault();
       names=[id("bk1"),id("bk2")].map(field=>field.value.trim().replace(/\s+/g," "));
+      start=id("bkDate").value;
+      if(!validBookDate(start)){id("bkError").textContent="Огноогоо шалгаарай.";return}
       if(names.includes("") || names[0].toLowerCase()===names[1].toLowerCase()){
         id("bkError").textContent="Хоёр өөр нэр эсвэл хоч оруулаарай.";return;
       }
@@ -1351,7 +1631,7 @@ function startKeepsake(){
   }
   function handoff(){
     show(`<div class="ticket"><span class="stamp">${person+1} / 2</span><h1>${esc(names[person])}, чиний ээлж</h1>
-      <p>${person?"Утсаа аваад өөрийнхөөрөө хариулаарай.":"Эхлээд өөрийнхөөрөө хариулаад дараа нь утсаа дамжуулаарай."}</p></div>
+      <p>${remote?(person?"Хариултаа бөглөөд хамтын номоо татаж аваарай.":"Хариултаа баталсны дараа хамтрагчдаа урилга илгээнэ."):(person?"Утсаа аваад өөрийнхөөрөө хариулаарай.":"Эхлээд өөрийнхөөрөө хариулаад дараа нь утсаа дамжуулаарай.")}</p></div>
       <button id="bkReady" class="btn">Би бэлэн</button>`);
     id("bkReady").onclick=()=>question(0);
   }
@@ -1378,7 +1658,7 @@ function startKeepsake(){
       <label>Хамгийн тод үлдсэн дурсамж чинь юу вэ?<textarea id="bkMemory" rows="3" required maxlength="220" placeholder="Тэр өдөр хоёулаа…"></textarea></label>
       <label>Нөгөө хүндээ хэлэх хэдэн үг<textarea id="bkLetter" rows="3" required maxlength="220" placeholder="Чамд баярладаг нэг зүйл минь…"></textarea></label>
       <p id="bkError" class="alert" role="alert"></p>
-      <button class="btn">${person?"Хариултаа батлах":"Батлаад утсаа дамжуулах"}</button>
+      <button id="bkConfirm" class="btn">${person?"Хариултаа батлах":remote?"Батлаад урилга үүсгэх":"Батлаад утсаа дамжуулах"}</button>
       <button type="button" class="btn ghost" id="bkPrev">Өмнөх асуулт</button></form>
       <p class="quiet">Баталсны дараа хариултаа засах боломжгүй.</p>`);
     const fields=[id("bkMemory"),id("bkLetter")];
@@ -1388,10 +1668,14 @@ function startKeepsake(){
     id("bkLetters").onsubmit=e=>{
       e.preventDefault();
       if(collect().includes("")){id("bkError").textContent="Хоёр хэсэгт хоёуланд нь бичээрэй.";return}
+      if(!person && remote){sendBook();return}
       if(!person){person=1;handoff();return}
-      show(`<div class="book-intro"><span class="stamp">5 хуудас · 2 зохиогч</span><h1>Ном бэлэн боллоо!</h1><p>Одоо хоёулаа хамт уншаарай.</p>${nightArt()}</div><button class="btn" id="bkRead">Номоо нээх</button>`);
+      show(`<div class="book-intro"><span class="stamp">5 хуудас · 2 зохиогч</span><h1>Ном бэлэн боллоо!</h1><p>Зургаа нэмээд PDF бэлэг болгоорой.${remote?" Ном хамтрагч руу автоматаар илгээгдэхгүй.":""}</p>${nightArt()}</div><button class="btn" id="bkRead">Номоо нээх</button>`);
       id("bkRead").onclick=()=>{track("book_complete");readBook({names,answers,notes})};
     };
+  }
+  function themeButtons(selected){
+    return bookPalettes.map(([name],i)=>`<button type="button" data-cover="${i}" style="${bookColors(i)}" aria-pressed="${i===selected}">${name}</button>`).join("");
   }
   function readBook({names,answers,notes,back}){
     const pair=names.map(esc);
@@ -1406,21 +1690,52 @@ function startKeepsake(){
       const index=answers[author][i];
       return `<div><b>${i+1}. ${opts[index]} · ${same[i]?"Хоёулангийн сонголт":pair[author]}</b><p>${tips[index]}</p></div>`;
     }).join("");
-    const pages=[
-      `<h1>${pair[0]} &amp; ${pair[1]}</h1><p>Бид хоёрын ном</p>${nightArt()}<p>${esc(date)}</p>`,
-      `<h1>Бидний санаанд үлдсэн мөч</h1>${letters(0)}`,
+    let style=theme,anniversary=back?"2024-02-14":start;
+    const images=back?["",""]:pictures;
+    const photo=i=>images[i]?`<img class="couplePhoto" alt="Хамтын зураг" src="${images[i]}">`:"";
+    const makePages=()=>[
+      `<h1>${pair[0]} &amp; ${pair[1]}</h1><p>Бид хоёрын ном</p>${photo(0)||nightArt()}${anniversary?`<p class="days">Хамтдаа ${bookDays(anniversary)} хоног</p><p>${anniversary.replaceAll("-",".")} — ${bookToday().replaceAll("-",".")}</p>`:`<p>${esc(date)}</p>`}`,
+      `<h1>Бидний санаанд үлдсэн мөч</h1>${photo(1)}${letters(0)}`,
       `<h1>${same.some(Boolean)?`Гурван сонголтоос ${same.filter(Boolean).length} нь таарлаа`:"Өөр өөрөөр төсөөлсөн орой"}</h1>${compare}`,
       `<h1>Дараагийн болзоо</h1>${plan}${turn?'<p class="plan">Дараагийн удаа үлдсэн сонголтуудаа туршаарай.</p>':""}`,
       `<h1>Чамдаа хэлэх үг</h1>${letters(1)}`
-    ].map((content,i)=>`<article class="folio${i?"":" cover"}"><header>ХАМТДАА <span>♥</span></header>${content}<footer>БИД ХОЁРЫН НОМ <span>0${i+1} / 05</span></footer></article>`);
-    function openPage(i){
+    ].map((content,i)=>`<article style="${bookColors(style)}" class="folio${i?"":" cover"}"><header>ХАМТДАА <span>♥</span></header>${content}<footer>БИД ХОЁРЫН НОМ <span>0${i+1} / 05</span></footer></article>`);
+    function openPage(i,editing=false){
+      const pages=makePages();
       const reader=`${back?'<p class="quiet">Жишээ ном · Зохиомол хосын түүх</p>':""}${pages[i]}<div class="mini"><button id="bkLeft" ${i?"":"disabled"}>← Өмнөх</button><span>${i+1} / 5</span><button id="bkRight">${i===4?"Эхнээс нь":"Дараах →"}</button></div>`;
-      if(back){
-        show(reader+'<button class="btn" id="bkReturn">Өөрсдийн номоо бүтээе</button>',false);
-        id("bkReturn").onclick=back;
-      }else show(`${reader}
-        <button class="btn" id="bkSave">Номоо татах · HTML</button>
-        <p class="quiet" id="bkStatus" role="status">Файлд бүх зурвас багтана. Хувийн төхөөрөмждөө хадгалаарай. Номыг браузераар интернэтгүй уншиж болно.</p>`);
+      show(`${reader}
+        ${back?'<button class="btn" id="bkReturn">Өөрсдийн номоо бүтээе</button>':""}
+        <details class="book-extras" ${editing?"open":""}><summary>Хавтас, зураг, огноо засах</summary>
+          <div class="book-fields"><div class="bkThemes">${themeButtons(style)}</div>
+          <div class="people">${["Хавтас","Дурсамж"].map((label,n)=>`<div><label class="uploadCell" style="display:block">${photo(n)}${label} · ${images[n]?"Солих":"+ Зураг"}<input type="file" data-pic="${n}" accept="image/jpeg,image/png,image/webp"></label>${images[n]?`<button class="clearPhoto" data-clear="${n}">Зургийг хасах</button>`:""}</div>`).join("")}</div>
+          <label>Үерхэж эхэлсэн өдөр<input type="date" id="editDate" min="1900-01-01" max="${bookToday()}" value="${anniversary}"></label>
+          <button class="btn ghost" id="bkApply">Огноо хадгалах</button>
+          <p class="quiet" id="editStatus" role="status">Зургийн гол хэсгийг дөрвөлжлөн оруулна. Зураг зөвхөн энэ төхөөрөмж дээр боловсруулагдана.</p></div>
+        </details>
+        <button class="btn ${back?"ghost":""}" id="bkPdf">${back?"Жишээ PDF үзэх":"PDF бэлэг бэлдэх"}</button>
+        <div id="bkOutput" class="book-fields" hidden></div>
+        ${back?"":'<button class="bkSub" id="bkSave">HTML хувилбарыг татах</button>'}
+        <p class="quiet" id="bkStatus" role="status">Файлд зураг, зурвасууд бүгд багтана. Хувийн төхөөрөмждөө хадгалаарай.</p>`,!back);
+      if(back) id("bkReturn").onclick=back;
+      app.querySelectorAll("[data-cover]").forEach(b=>b.onclick=()=>{style=Number(b.dataset.cover);openPage(0,true)});
+      id("bkApply").onclick=()=>{
+        const field=id("editDate");
+        if(!field.reportValidity()||!validBookDate(field.value))return;
+        anniversary=field.value;openPage(0);
+      };
+      app.querySelectorAll("[data-pic]").forEach(input=>input.onchange=async()=>{
+        const file=input.files[0], n=Number(input.dataset.pic);
+        if(!file)return;
+        const status=id("editStatus");
+        status.textContent="Зураг бэлдэж байна…";
+        try{
+          if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>20*1024*1024)throw Error();
+          const pic=await shrinkPhoto(file);
+          if(input.isConnected){images[n]=pic;openPage(n,true)}
+        }catch{status.textContent="20 МБ хүртэлх JPG, PNG эсвэл WebP зураг сонгоорой.";input.value=""}
+      });
+      app.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>{const n=Number(b.dataset.clear);images[n]="";openPage(n,true)});
+      id("bkPdf").onclick=()=>prepareBookPDF(pages,style);
       if(i) id("bkLeft").onclick=()=>openPage(i-1);
       id("bkRight").onclick=()=>openPage((i+1)%5);
       if(back) return;
@@ -1439,7 +1754,7 @@ function startKeepsake(){
     }
     openPage(0);
   }
-  intro();
+  if(invite) joinBook();else intro();
 }
 /* ---------- Home ---------- */
 const homeDeck = [
@@ -4402,6 +4717,7 @@ function onHash(){
 window.addEventListener("beforeunload", e=>{ if(inGame() && !party){ e.preventDefault(); e.returnValue=""; } });
 let routedOnce=false;
 function route(){
+  if(location.hash.startsWith("#/book/invite/")){ pendingBookInvite=takeBookInvite();curHash=location.hash; }
   const r0=location.hash.replace(/^#\/?/,"").split("/")[0];
   if(party && r0==="room="+party.code) return;          // already in this party room
   partyLeave();
