@@ -741,6 +741,53 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
   .deck-home .moods{grid-column:2;grid-row:5/8}
   .deck-home .guide{grid-column:1;grid-row:7}
 }
+.love-link{background:#ffb8b7}
+.love-link svg:first-child{width:70px;flex:none;transform:rotate(-8deg)}
+.deck-home .love-link{grid-row:3}
+.book-game{--gold:#ffb8b7;--paper:#ffe3d1}
+.book-game .ticket:before{background:#e46172}
+.book-game .step i{background:#ff939e}
+.book-game .mini button{color:#ffc6bd}
+.book-game .pick[aria-pressed=true]{background:#ffb8b7}
+.book-game .book-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.book-game .book-fields textarea{display:block;box-sizing:border-box;width:100%;font:400 16px/1.5 var(--body);margin-top:8px;border-radius:14px;background:#241c32;border:1px solid #624663;color:white;padding:12px;resize:vertical}
+.book-game .book-fields textarea:focus,.book-game input:focus{outline:2px solid #ffb8b7}
+.book-game .choices{display:grid;gap:10px}
+.book-game .choices button{text-align:left;display:flex;gap:12px;align-items:center}
+.book-game .choices button:before{content:"";width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;flex:none}
+.book-game .choices button[aria-pressed=true]:before{background:#30172b;border:4px solid #ffb8b7;box-sizing:border-box;outline:2px solid #30172b}
+.book-game .mini{justify-content:space-between}
+.book-game .mini span{font-variant-numeric:tabular-nums;color:#ffc6bd}
+.book-game .book-intro{border-radius:24px;background:#29204a;overflow:hidden;text-align:center}
+.book-game .book-intro h1{font:800 32px/1.1 var(--display);letter-spacing:-.04em;margin:10px 0}
+.book-game .book-intro p{margin:0 auto;padding:0 22px 20px;line-height:1.45;font-size:15px;color:#ffe2d8}
+.book-game .book-intro svg{display:block;width:100%}
+.book-game .book-intro .stamp{display:block;color:#ffc79b;margin-top:18px}
+@media(min-width:850px){
+  .deck-home .love-link{grid-row:3}
+  .deck-home .hcouple{grid-row:4}
+  .deck-home .hsec{grid-row:5}
+  .deck-home .moods{grid-row:6/9}
+  .deck-home .ticket{grid-row:2/6}
+  .deck-home .deck-help{grid-row:6}
+  .deck-home .hbtns{grid-row:7}
+  .deck-home .guide{grid-row:8}
+}
+</style>
+<style id="keepsakeStyle">
+.folio{background:#fff0d9;color:#3a2033;border-radius:7px 24px 24px 7px;padding:26px 23px 20px 31px;position:relative;box-shadow:inset 8px 0 #a84853,inset 11px 0 #e9847c,inset 14px 0 #f0c39b,0 5px #deb792;display:flex;flex-direction:column;gap:18px;min-height:395px;box-sizing:border-box;font:16px/1.5 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+.folio header,.folio footer{color:#983c48;font-weight:800;font-size:12px;letter-spacing:.08em;display:flex;align-items:center;justify-content:space-between}
+.folio footer{margin-top:auto;border-top:1px solid #a8485344;padding-top:12px}
+.folio h1{font:800 28px/1.15 "Segoe UI",Arial,sans-serif;margin:0;color:inherit;letter-spacing:-.03em}
+.folio p{margin:0;color:inherit;white-space:pre-wrap}
+.folio b{display:block;color:#9a3649;font-size:14px;margin-bottom:4px}
+.folio .entry{border-left:3px solid #e9847c;padding-left:14px}
+.folio .pair-art{display:block;width:100%;border-radius:14px}
+.folio.cover{background:#29204a;color:#fff0d9;justify-content:center;text-align:center}
+.folio.cover header,.folio.cover footer{color:#ffb8b7}
+.folio.cover h1{font-size:32px}
+.folio.cover p{color:#ffdbba}
+.folio .plan{background:#ffdbb8;border-radius:15px;padding:16px}
 </style>
 
 </head>
@@ -1225,6 +1272,175 @@ function playAwards(){
   }
   setup();
 }
+/* A two-person keepsake. All private inputs stay in this route's closure. */
+function bookLink(){
+  return `<button class="prize-link love-link" data-go-hash="#/book" data-hcta="book">
+    <svg viewBox="0 0 84 72" aria-hidden="true" stroke="#351632" stroke-width="3" stroke-linejoin="round">
+      <path fill="#a3475b" d="M6 15Q26 10 42 20Q60 10 78 15V63Q59 59 42 67Q24 59 6 63Z"/>
+      <path fill="#fff2cd" d="M10 10Q27 6 42 17Q56 7 74 10V57Q58 54 42 63Q26 54 10 57Z"/>
+      <path d="M42 17V62M17 24L29 26M17 31L34 34M17 39L30 41" stroke-linecap="round"/>
+      <path fill="#fa6360" d="M58 46Q40 33 50 27Q54 24 58 30Q63 22 68 27Q74 33 58 46Z"/>
+    </svg><span><b>Бид хоёрын ном</b><small>Хоёулангийн дурсамжаар бүтэх 5 хуудас</small></span>${I("arrowUR")}</button>`;
+}
+function nightArt(){
+  const towers=[46,70,38,53,81,42,57,33,54,74,49,67,42,83,61,38];
+  return `<svg class="pair-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 196" aria-hidden="true">
+    <defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#29204a"/><stop offset=".56" stop-color="#b76484"/><stop offset="1" stop-color="#ffb475"/></linearGradient></defs>
+    <path fill="url(#dusk)" d="M0 0H400V196H0Z"/>
+    <circle cx="200" cy="92" r="57" fill="#ffe3ac"/>
+    <g fill="#ffedcb">${[[22,58],[90,22],[121,68],[157,19],[261,38],[320,17],[378,61],[284,82],[54,39]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0-6L1-1L5 0L1 1L0 6L-1 1L-5 0L-1-1Z"/>`).join("")}</g>
+    <path fill="#80517a" d="M0 86L31 76L60 91L107 81L158 111L185 99L220 114L294 72L327 84L369 67L400 83V196H0Z"/>
+    <path fill="#543656" d="M0 109L44 94L99 117L155 105L220 133L297 103L347 117L400 81V196H0Z"/>
+    <g fill="#302147">${towers.map((h,i)=>`<g transform="translate(${i*25} ${206-h})"><rect width="26" height="${h}"/>${Array.from({length:Math.floor(h/12)-1},(_,j)=>`<rect x="${4+((i+j)%3)*7}" y="${5+j*11}" width="4" height="6" fill="#ffc480"/>`).join("")}</g>`).join("")}
+    <path d="M71 159V83L93 72V159ZM80 86V64H82V86M277 157Q281 103 306 92V157Z"/>
+    <path fill="#f59c88" d="M287 133Q291 112 302 102V107Q294 115 287 133"/>
+    <path fill="#201731" d="M0 196Q190 147 400 196Z"/>
+    <circle cx="185" cy="132" r="14"/><circle cx="214" cy="135" r="14"/>
+    <path d="M157 180Q160 138 184 143Q195 143 201 156Q210 139 224 148Q238 154 241 180Z"/>
+    </g><path fill="#df465c" d="M200 100C194 94 180 86 188 78Q193 73 200 81Q207 73 212 78C220 86 206 94 200 100"/>
+  </svg>`;
+}
+function startKeepsake(){
+  setGlow("#fb8296");
+  const prompts=[
+    ["Хоёулаа хаанаас эхлэх вэ?",["Гэртээ тухлах","Гадаа алхах","Кафед суух"],["Гэртээ тухтай булан бэлдээрэй.","Хоёуланд танил замаар хамт алхаарай.","Дуртай кафедаа цонхны дэргэд суугаарай."]],
+    ["Хамтдаа юу хиймээр байна?",["Дуу сонсох","Зураг авах","Дурсамжаа ярих"],["Бие биедээ зориулах нэг нэг дуу сонгоод хамт сонсоорой.","Өнөө оройг санагдуулах нэг нэг зураг дараарай.","Анх уулзсан өдрөө ээлжлэн яриарай. Хэн нь ямар жижиг зүйлийг санадаг бол?"]],
+    ["Болзооны төгсгөлд юу үлдээх вэ?",["Бяцхан захиа","Хамтын зураг","Дараагийн амлалт"],["Нөгөө хүндээ маргааш унших хоёр мөр захиа бичээрэй.","Хоёулаа нэг зурагт багтаад өнөөдрийн огноог тайлбар дээр нь бичээрэй.","Дараагийн удаа хамт хийх нэг зүйлээ яг хэзээ хийхээ товлоорой."]]
+  ];
+  const id=s=>document.getElementById(s);
+  let names=[],person=0;
+  const answers=[[],[]], notes=[[],[]];
+  function show(body,guard=true){
+    app.innerHTML=`<section class="view prizes book-game">${topBar("home",guard?"Зогсоох":"Нүүр")}${body}</section>`;
+    const h=app.querySelector("h1");
+    h.tabIndex=-1;
+    h.focus({preventScroll:true});
+  }
+  function intro(){
+    show(`<div class="book-intro"><span class="stamp">Нэг утас · Хоёр хүн</span><h1>Бид хоёрын ном</h1>
+      <p>Дурсамжаа бичиж, нэг нэгэндээ зурвас үлдээгээрэй. Хоёулангийн сонголтоор дараагийн болзоогоо төлөвлөе.</p>${nightArt()}</div>
+      <button id="bkSample" class="btn ghost">Жишээ ном унших →</button>
+      <form id="bkStart" class="book-fields" autocomplete="off">
+        <div class="people">${[1,2].map(i=>`<label>${i===1?"Эхний":"Хоёр дахь"} хүн<input required id="bk${i}" maxlength="18" placeholder="Нэр"></label>`).join("")}</div>
+        <p class="alert" role="alert" id="bkError"></p>
+        <button class="btn">Номоо бүтээе</button>
+      </form>
+      <p class="quiet">Үнэгүй · Тус бүр 3 сонголт, 2 богино зурвас. Хоёулаа дуусахад бүх хариулт номонд харагдана. Хуудсаас гарвал хадгалаагүй ном арилна.</p>`,false);
+    id("bkSample").onclick=()=>{
+      const draft=[id("bk1").value,id("bk2").value];
+      track("book_sample");
+      readBook({
+        names:["Тэмүүлэн","Ану"],
+        answers:[[1,0,1],[2,2,1]],
+        notes:[
+          ["Анхны цас орж байсан. Чи миний халаасанд халуун лаазтай кофе хийгээд «Одоо гар чинь даарахгүй» гэж билээ.","Чи миний яриаг сонсож байхдаа утсаа доош нь харуулж тавьдаг. Тэр жижигхэн үйлдэлд би их дуртай."],
+          ["Бид хоёр буудлаа андуураад бүтэн цаг алхсан. Үнэндээ би замаа мэдэж байсан ч жаахан удаан хамт баймаар санагдсан юм.","Дараагийн удаа төөрөхөөрөө яарахгүй шүү. Хоёулаа дахиад жаахан алхъя."]
+        ],
+        back:()=>{intro();id("bk1").value=draft[0];id("bk2").value=draft[1]}
+      });
+    };
+    id("bkStart").onsubmit=e=>{
+      e.preventDefault();
+      names=[id("bk1"),id("bk2")].map(field=>field.value.trim().replace(/\s+/g," "));
+      if(names.includes("") || names[0].toLowerCase()===names[1].toLowerCase()){
+        id("bkError").textContent="Хоёр өөр нэр эсвэл хоч оруулаарай.";return;
+      }
+      track("game_start",{game_id:"book",mood:"couples"});
+      handoff();
+    };
+  }
+  function handoff(){
+    show(`<div class="ticket"><span class="stamp">${person+1} / 2</span><h1>${esc(names[person])}, чиний ээлж</h1>
+      <p>${person?"Утсаа аваад өөрийнхөөрөө хариулаарай.":"Эхлээд өөрийнхөөрөө хариулаад дараа нь утсаа дамжуулаарай."}</p></div>
+      <button id="bkReady" class="btn">Би бэлэн</button>`);
+    id("bkReady").onclick=()=>question(0);
+  }
+  function question(q){
+    const [title,options]=prompts[q];
+    const picked=answers[person];
+    show(`<div class="step"><i style="width:${(q+1)*25}%"></i></div>
+      <div class="ticket"><span class="stamp">${esc(names[person])} · ${q+1} / 4</span><h1>${title}</h1></div>
+      <div class="choices">${options.map((opt,i)=>`<button class="pick" data-choice="${i}" aria-pressed="${picked[q]===i}">${opt}</button>`).join("")}</div>
+      <button id="bkNext" class="btn" ${picked[q]===undefined?"disabled":""}>Үргэлжлүүлэх →</button>
+      ${q?'<button id="bkPrev" class="btn ghost">Өмнөх асуулт</button>':""}`);
+    const buttons=app.querySelectorAll("[data-choice]");
+    buttons.forEach(b=>b.onclick=()=>{
+      picked[q]=Number(b.dataset.choice);
+      buttons.forEach(other=>other.setAttribute("aria-pressed",String(b===other)));
+      id("bkNext").disabled=false;
+    });
+    id("bkNext").onclick=()=>q===2?writeNotes():question(q+1);
+    if(q) id("bkPrev").onclick=()=>question(q-1);
+  }
+  function writeNotes(){
+    show(`<div class="ticket"><span class="stamp">${esc(names[person])} · 4 / 4</span><h1>Зөвхөн бид хоёрын мэдэх зүйл</h1></div>
+      <form id="bkLetters" class="book-fields" autocomplete="off">
+      <label>Хамгийн тод үлдсэн дурсамж чинь юу вэ?<textarea id="bkMemory" rows="3" required maxlength="220" placeholder="Тэр өдөр хоёулаа…"></textarea></label>
+      <label>Нөгөө хүндээ хэлэх хэдэн үг<textarea id="bkLetter" rows="3" required maxlength="220" placeholder="Чамд баярладаг нэг зүйл минь…"></textarea></label>
+      <p id="bkError" class="alert" role="alert"></p>
+      <button class="btn">${person?"Хариултаа батлах":"Батлаад утсаа дамжуулах"}</button>
+      <button type="button" class="btn ghost" id="bkPrev">Өмнөх асуулт</button></form>
+      <p class="quiet">Баталсны дараа хариултаа засах боломжгүй.</p>`);
+    const fields=[id("bkMemory"),id("bkLetter")];
+    fields.forEach((field,i)=>field.value=notes[person][i]||"");
+    const collect=()=>notes[person]=fields.map(field=>field.value.trim());
+    id("bkPrev").onclick=()=>{collect();question(2)};
+    id("bkLetters").onsubmit=e=>{
+      e.preventDefault();
+      if(collect().includes("")){id("bkError").textContent="Хоёр хэсэгт хоёуланд нь бичээрэй.";return}
+      if(!person){person=1;handoff();return}
+      show(`<div class="book-intro"><span class="stamp">5 хуудас · 2 зохиогч</span><h1>Ном бэлэн боллоо!</h1><p>Одоо хоёулаа хамт уншаарай.</p>${nightArt()}</div><button class="btn" id="bkRead">Номоо нээх</button>`);
+      id("bkRead").onclick=()=>{track("book_complete");readBook({names,answers,notes})};
+    };
+  }
+  function readBook({names,answers,notes,back}){
+    const pair=names.map(esc);
+    const now=new Date();
+    const date=now.getFullYear()+" оны "+(now.getMonth()+1)+" сарын "+now.getDate();
+    const same=prompts.map((_,i)=>answers[0][i]===answers[1][i]);
+    const letters=k=>pair.map((name,i)=>`<div class="entry"><b>${name}</b><p>${esc(notes[i][k])}</p></div>`).join("");
+    const compare=prompts.map(([title,opts],i)=>`<div><b>${title}</b>${same[i]?`<p>♥ Хоёулаа · ${opts[answers[0][i]]}</p>`:pair.map((n,j)=>`<p>${n} · ${opts[answers[j][i]]}</p>`).join("")}</div>`).join("");
+    let turn=0;
+    const plan=prompts.map(([,opts,tips],i)=>{
+      const author=same[i]?0:turn++%2;
+      const index=answers[author][i];
+      return `<div><b>${i+1}. ${opts[index]} · ${same[i]?"Хоёулангийн сонголт":pair[author]}</b><p>${tips[index]}</p></div>`;
+    }).join("");
+    const pages=[
+      `<h1>${pair[0]} &amp; ${pair[1]}</h1><p>Бид хоёрын ном</p>${nightArt()}<p>${esc(date)}</p>`,
+      `<h1>Бидний санаанд үлдсэн мөч</h1>${letters(0)}`,
+      `<h1>${same.some(Boolean)?`Гурван сонголтоос ${same.filter(Boolean).length} нь таарлаа`:"Өөр өөрөөр төсөөлсөн орой"}</h1>${compare}`,
+      `<h1>Дараагийн болзоо</h1>${plan}${turn?'<p class="plan">Дараагийн удаа үлдсэн сонголтуудаа туршаарай.</p>':""}`,
+      `<h1>Чамдаа хэлэх үг</h1>${letters(1)}`
+    ].map((content,i)=>`<article class="folio${i?"":" cover"}"><header>ХАМТДАА <span>♥</span></header>${content}<footer>БИД ХОЁРЫН НОМ <span>0${i+1} / 05</span></footer></article>`);
+    function openPage(i){
+      const reader=`${back?'<p class="quiet">Жишээ ном · Зохиомол хосын түүх</p>':""}${pages[i]}<div class="mini"><button id="bkLeft" ${i?"":"disabled"}>← Өмнөх</button><span>${i+1} / 5</span><button id="bkRight">${i===4?"Эхнээс нь":"Дараах →"}</button></div>`;
+      if(back){
+        show(reader+'<button class="btn" id="bkReturn">Өөрсдийн номоо бүтээе</button>',false);
+        id("bkReturn").onclick=back;
+      }else show(`${reader}
+        <button class="btn" id="bkSave">Номоо татах · HTML</button>
+        <p class="quiet" id="bkStatus" role="status">Файлд бүх зурвас багтана. Хувийн төхөөрөмждөө хадгалаарай. Номыг браузераар интернэтгүй уншиж болно.</p>`);
+      if(i) id("bkLeft").onclick=()=>openPage(i-1);
+      id("bkRight").onclick=()=>openPage((i+1)%5);
+      if(back) return;
+      id("bkSave").onclick=()=>{
+        const html=`<!doctype html><html lang="mn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Бид хоёрын ном</title><style>${id("keepsakeStyle").textContent}
+        body{margin:0 auto;background:#181125;padding:20px 12px;max-width:480px}article{margin-bottom:28px}
+        @media print{body{background:white;padding:0}article{break-after:page;print-color-adjust:exact}article:last-child{break-after:auto}}</style><body>${pages.join("")}</body></html>`;
+        const link=document.createElement("a");
+        link.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
+        link.download="hamtdaa-book.html";
+        document.body.append(link);link.click();link.remove();
+        setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        id("bkStatus").textContent="Татсан файлуудаас hamtdaa-book.html файлаа шалгаарай. Дотор нь хоёулангийн зурвас бий.";
+        track("book_download_click");
+      };
+    }
+    openPage(0);
+  }
+  intro();
+}
 /* ---------- Home ---------- */
 const homeDeck = [
   "«Одоо гарлаа» гэж биччихээд орондоо хэвтэж байдаг нь хэн бэ?",
@@ -1252,6 +1468,7 @@ function home(){
     <p class="deck-help">Гурав тоолоод нэгнээ заа. Нууцаар санал өгөх бол өрөө нээгээд кодоо найзууддаа явуулаарай.</p>
       <div class="hbtns"><button class="btn" data-go-hash="#/party/room/friends" data-hcta="create">${I("play")}Өрөө нээх</button><button class="btn hjoin" data-go-hash="#/room" data-hcta="join">${I("qr")}Нэгдэх</button></div>
     ${prizeLink()}
+    ${bookLink()}
     <button class="hcouple" data-go-hash="#/party/wish/couples" data-hcta="couples_remote"><span class="mic">${I("heart")}</span><span class="tx"><b>Бидний хүсэл таарах уу?</b><small>Хоёр утсаар · Зайнаас тоглоно</small></span><span class="chev" aria-hidden="true">${I("chev")}</span></button>
     <div class="hsec"><h4>Хэнтэй тоглох вэ?</h4><span class="launch">Үнэгүй · Бүртгэлгүй</span></div>
     <div class="moods">${Object.entries(MOODS).map(([k,m])=>`
@@ -1285,7 +1502,7 @@ function mood(k){
   stopTimer(); const m = MOODS[k]; setGlow(m.c);
   app.innerHTML = `<section class="view catalog">${topBar("home","Нүүр")}
     <div class="hero"><span class="eyebrow mood-eb" style="--c:${m.c}">${I(MOOD_IC[k])}${m.name}</span><h1 style="margin-top:6px">Тоглоомоо сонго</h1></div>${k==="couples"?`<div class="launch">💎 Нээлтийн хугацаанд үнэгүй</div>`:""}
-    ${k==="friends"?prizeLink():""}
+    ${k==="friends"?prizeLink():k==="couples"?bookLink():""}
     ${(k==="couples"||k==="friends")?stakesPanel():""}
     ${(m.groups||[[null,m.games]]).map(([title,ids])=>`${title?`<h4 class="ghead">${title}</h4>`:""}<div class="games">${ids.map(g=>{const G=GAMES[g];return `
       <button class="game" data-game="${g}" data-from="${k}"><span class="ic">${G.ic}</span><div><h3>${G.name}${tagsHTML(G)}</h3><p>${(m.desc&&m.desc[g])||G.desc}</p></div><span class="chev" aria-hidden="true">${I("chev")}</span></button>`}).join("")}
@@ -4164,7 +4381,12 @@ function nav(hash){ if(location.hash===hash) route(); else location.hash=hash; }
 /* Leaving a running game (in-app back, phone back/swipe) asks first. A screen is "running" when its back button says Зогсоох/Гарах. */
 const leaveEl=document.getElementById("leave"); let leaveGo=null, curHash=location.hash, skipHash=false;
 const inGame=()=>!!app.querySelector(".top .back[data-guard]") && leaveEl.hidden;
-function askLeave(go){ leaveGo=go; leaveEl.hidden=false; document.getElementById("leaveNo").focus(); }
+function askLeave(go){
+  const book=!!app.querySelector(".book-game");
+  document.getElementById("leaveTitle").textContent=book?"Номоос гарах уу?":"Тоглолтоос гарах уу?";
+  document.getElementById("leaveText").textContent=book?"Хариулт болон татаж аваагүй ном устна.":"Одоогийн тоглолт, оноо устна.";
+  leaveGo=go; leaveEl.hidden=false; document.getElementById("leaveNo").focus();
+}
 document.getElementById("leaveNo").onclick=()=>{ leaveEl.hidden=true; leaveGo=null; };
 document.getElementById("leaveYes").onclick=()=>{ leaveEl.hidden=true; const g=leaveGo; leaveGo=null; if(g) g(); };
 function onHash(){
@@ -4191,6 +4413,7 @@ function route(){
   routedOnce=true;
   if(r[0]==="mood" && MOODS[r[1]]) mood(r[1]);
   else if(r[0]==="awards") playAwards();
+  else if(r[0]==="book") startKeepsake();
   else if(r[0]==="privacy") privacy();
   else if(r[0]==="guide") guide();
   else if(/^room=\d{4}$/.test(r[0])) partyEntry(r[0].slice(5), false);
