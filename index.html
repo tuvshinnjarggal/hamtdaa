@@ -658,6 +658,30 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
 @keyframes endPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 .endbadge{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin:0 auto 6px;background:rgba(242,180,90,.14);color:var(--amber);box-shadow:0 0 0 8px rgba(242,180,90,.06)}
 .endbadge .i{width:28px;height:28px}
+/* Home — a pocket deck */
+.deck-home{gap:15px;--paper:#fff2cd;--stamp:#201434}
+.deck-home .brand{font-size:24px;letter-spacing:-1px;transform:rotate(-3deg)}
+.deck-home .brand b{color:#ffbd39}
+.ticket{background:var(--paper);color:var(--stamp);border-radius:22px;position:relative;margin:8px 2px 5px;isolation:isolate}
+.ticket:before,.ticket:after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-2;background:#a58aff;transform:rotate(-2.4deg)}
+.ticket:after{background:var(--paper);transform:none;z-index:-1}
+.ticket-head,.ticket-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 18px}
+.ticket-head{padding-top:14px;font-size:13px;font-weight:900;letter-spacing:.07em}
+.ticket-head svg{width:108px;height:65px;transform:rotate(7deg)}
+.ticket h1{font-size:clamp(23px,6.8vw,31px);font-weight:900;line-height:1.14;letter-spacing:-.03em;color:inherit;padding:0 18px;margin:5px 0 10px;min-height:3.42em;text-wrap:balance}
+.ticket-tools{border-top:2px dashed #20143444;padding-block:6px}
+.ticket-tools button{color:inherit;font-size:14px;font-weight:800;min-height:44px;display:flex;align-items:center;gap:6px}
+.ticket-tools button:last-child{background:var(--stamp);color:white;border-radius:24px;padding:0 15px}
+.ticket-tools .i{width:16px;height:16px}
+.deck-home .hbtns{margin:0}
+.deck-home .hbtns .btn:first-child{background:#ffbd39}
+.deck-home .hbtns .btn{font-size:15px;padding-inline:7px}
+.deck-help{font-size:14px;line-height:1.45;text-align:center;margin:0;color:var(--ink-soft)}
+.deck-home .mood{border-radius:16px;border-color:transparent;background:color-mix(in srgb,var(--c) 17%,#161221)!important}
+.deck-home .mood .mic{border-radius:50%;color:var(--stamp);background:var(--c);transform:rotate(-9deg)}
+.deck-home .mood .arr{color:var(--c);opacity:1}
+.deck-home .mood h3{margin-top:8px!important}
+@media(max-width:360px){.deck-home .mood{padding:10px}.ticket-tools{padding-inline:10px}.ticket-tools button{font-size:13px}}
 </style>
 
 </head>
@@ -1020,19 +1044,33 @@ let adultOk = false;
 try{ adultOk = sessionStorage.getItem("adult")==="1"; }catch(e){}
 
 /* ---------- Home ---------- */
+const homeDeck = [
+  "«Одоо гарлаа» гэж биччихээд орондоо хэвтэж байдаг нь хэн бэ?",
+  "Аяллаа ганцаараа төлөвлөөд, бүгдийг нь авч явдаг нь хэн бэ?",
+  "Найзуудынхаа төрсөн өдрийг хэзээ ч мартдаггүй нь хэн бэ?",
+  "Караокед дуулахгүй гэчихээд микрофоноо өгдөггүй нь хэн бэ?",
+  "Таван минут уулзъя гээд таван цаг ярьдаг нь хэн бэ?",
+  "Шөнө гуравт залгахад шууд ирж авах хүн чинь хэн бэ?"
+];
 function home(){
   stopTimer(); setGlow("var(--coral)");
-  app.innerHTML = `<section class="view">
-    <div class="top"><span class="brand">Хамт<b>даа</b></span><div class="tr"><span class="eyebrow">Нэг утас · олон хүн</span>${sndBtn()}${authBtn()}</div></div>
-    <div class="hcard">
-      <span class="eyebrow">${I("users")}Олон утсаар · 3–10 хүн</span>
-      <h1>Найзуудтайгаа<br>одоо тогло</h1>
-      <p>Нэг хүн өрөө нээж, бусад нь утсаараа кодоор нэгдэнэ. Юу ч татах, бүртгүүлэх хэрэггүй.</p>
-      <ol class="hsteps"><li><i>1</i>Сонго</li><li><i>2</i>Кодоор нэгд</li><li><i>3</i>Тогло</li></ol>
-      <div class="hbtns"><button class="btn" data-go-hash="#/party/room/friends" data-hcta="create">${I("play")}Өрөө нээх</button><button class="btn hjoin" data-go-hash="#/room" data-hcta="join">${I("qr")}Нэгдэх</button></div>
+  app.innerHTML = `<section class="view deck-home">
+    <div class="top"><span class="brand">Хамт<b>даа</b></span><div class="tr">${sndBtn()}${authBtn()}</div></div>
+    <div class="ticket">
+      <div class="ticket-head"><span>ХЭН НЬ ВЭ? · <span id="deckNo">01</span></span>
+        <svg viewBox="0 0 120 72" aria-hidden="true" fill="#ffb428" stroke="#201434" stroke-width="3.5" stroke-linecap="round">
+          <path d="M4 17l11 5M15 6l6 10M107 51l9 5M101 58l5 10"/>
+          <g transform="rotate(-14 42 40)"><circle cx="42" cy="40" r="27"/><path d="M34 29v6m13-6v6m-18 7q9 23 25 1" fill="none"/></g>
+          <g transform="rotate(12 79 31)"><circle cx="79" cy="31" r="27" fill="#ff8066"/><path d="M69 22v6m11-2q4-6 9 0m-24 9q12 28 28 0Z" fill="#201434"/></g>
+        </svg>
+      </div>
+      <h1 id="deckQuestion" aria-live="polite">${homeDeck[0]}</h1>
+      <div class="ticket-tools"><button id="deckStory">${I("camera")}Story бэлдэх</button><button id="deckNext">Дараагийнх →</button></div>
     </div>
-    <button class="hcouple" data-go-hash="#/party/wish/couples" data-hcta="couples_remote"><span class="mic">${I("heart")}</span><span class="tx"><b>Хол байгаа ч хамтдаа тогло</b><small>Хосууд · хоёулаа өөр өөрийн утаснаас</small></span><span class="chev" aria-hidden="true">${I("chev")}</span></button>
-    <div class="hsec"><h4>Эсвэл оройгоо сонго</h4><span class="launch">${I("gem")}Одоохондоо бүгд <b>үнэгүй</b></span></div>
+    <p class="deck-help">Гурав тоолоод нэгнээ заа. Нууцаар санал өгөх бол өрөө нээгээд кодоо найзууддаа явуулаарай.</p>
+      <div class="hbtns"><button class="btn" data-go-hash="#/party/room/friends" data-hcta="create">${I("play")}Өрөө нээх</button><button class="btn hjoin" data-go-hash="#/room" data-hcta="join">${I("qr")}Нэгдэх</button></div>
+    <button class="hcouple" data-go-hash="#/party/wish/couples" data-hcta="couples_remote"><span class="mic">${I("heart")}</span><span class="tx"><b>Бид хоёрын хүсэл таарах болов уу?</b><small>Хоёр утсаар · Хол байсан ч тоглоно</small></span><span class="chev" aria-hidden="true">${I("chev")}</span></button>
+    <div class="hsec"><h4>Хэнтэй тоглох вэ?</h4><span class="launch">Үнэгүй · Бүртгэлгүй</span></div>
     <div class="moods">${Object.entries(MOODS).map(([k,m])=>`
       <button class="mood" style="--c:${m.c}" data-mood="${k}"><span class="mic">${I(MOOD_IC[k])}</span><span class="arr">${I("arrowUR")}</span><h3>${m.name}</h3><small>${m.sub}</small></button>`).join("")}
     </div>
@@ -1042,6 +1080,17 @@ function home(){
     <div class="foot-links"><a href="#/privacy">Нууцлалын бодлого</a><span aria-hidden="true">·</span><button class="linkbtn" id="clrSeen">Асуултын түүх цэвэрлэх</button></div>
     <a class="fbk" href="https://www.instagram.com/hamtdaa.app/" target="_blank" rel="noopener noreferrer">Алдаа / санал мэдэгдэх · @hamtdaa.app</a></div>
   </section>`;
+  let card=0;
+  document.getElementById("deckNext").onclick=()=>{
+    card=(card+1)%homeDeck.length;
+    document.getElementById("deckNo").textContent=String(card+1).padStart(2,"0");
+    document.getElementById("deckQuestion").textContent=homeDeck[card];
+    track("home_cta",{cta:"next_card"});
+  };
+  document.getElementById("deckStory").onclick=()=>{
+    track("home_cta",{cta:"question_story"});
+    shareStory({game:"Хэн нь вэ?",who:{name:""},ic:"👀",line:homeDeck[card],sub:"Найзуудаасаа асуугаарай",question:true});
+  };
   document.getElementById("clrSeen").onclick=e=>{ clearSeen(); e.target.textContent="Түүх цэвэрлэгдлээ"; };
   document.getElementById("sgHome").onclick=openSuggest;
   app.querySelectorAll("[data-hcta]").forEach(b=>b.addEventListener("click",()=>track("home_cta",{cta:b.dataset.hcta}),{capture:true}));
@@ -2098,6 +2147,17 @@ async function renderStory(o, st){
   x.fillStyle="#71717A"; x.font=`600 27px ${B}`; x.fillText("Бүртгэлгүй · Нэг утсаар", tx, cy0+188);
   x.textAlign="center";
   // everything between the pill and the QR card is drawn on its own layer, then centred in that space
+  if(o.question){
+    x.textAlign="center";
+    x.font=`800 80px ${D}`;
+    const lines=wrapLines(x,o.line,W-170);
+    x.fillStyle=T.ink;
+    lines.forEach((line,i)=>x.fillText(line,W/2,890+(i-(lines.length-1)/2)*98,W-170));
+    x.fillStyle=T.hi;
+    x.font=`700 44px ${B}`;
+    x.fillText(o.sub,W/2,1350,W-170);
+    return cv;
+  }
   const top=270, room=cy0-60-top, lc=document.createElement("canvas"); lc.width=W; lc.height=1500; const main=x; { const x=lc.getContext("2d"); x.textAlign="center";
   // avatar(s)
   const pair=(st.pair||[]).filter(Boolean), pic=await cachedImg(o.img);
@@ -2151,6 +2211,7 @@ function shareStory(o){
     <div class="studio-row"><select id="stTitle" aria-label="Цол">${titles.map(t=>`<option${t===st.title?" selected":""}>${esc(t)}</option>`).join("")}</select><button class="pill-btn" id="stDice">🎲 Цол солих</button></div>
     <p class="note" style="margin:0">Зураг зөвхөн таны утсан дээр зурагдана, хаашаа ч илгээгдэхгүй.</p>
     <button class="btn story" id="stGo">📲 Story-д хуваалцах / хадгалах</button></div>`;
+  if(o.question) ov.querySelectorAll(".studio-row").forEach(row=>row.style.display="none");
   document.body.appendChild(ov);
   const prev=ov.querySelector("#stPrev"), px=prev.getContext("2d"); let ticket=0;
   const draw=async()=>{ const my=++ticket; const cv=await renderStory(o, st); if(my!==ticket) return; px.clearRect(0,0,540,960); px.drawImage(cv,0,0,540,960); };
@@ -3868,7 +3929,7 @@ function partyCreateView(from, gid){
       <div class="panel names"><label for="pName"><b>Таны нэр</b></label><input id="pName" maxlength="16" autocomplete="nickname" value="${esc(partyNameVal())}" placeholder="Нэрээ бич">
         <button type="button" class="btn" id="pHost">Өрөө нээх</button></div>
       <div class="panel"><b>Найзынхаа өрөөнд нэгдэх</b><div class="names"><input id="pCode" class="code-in" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" aria-label="Өрөөний код"></div><button type="button" class="btn ghost" id="pJoin">Нэгдэх</button></div>
-      <p class="note" id="pMsg" style="margin:0">Бүгд интернэттэй байх хэрэгтэй. 2–12 хүн.</p></section>`;
+      <p class="note" id="pMsg" style="margin:0">Бүгд интернэттэй байх хэрэгтэй. ${sel==="wish"?"2":sel==="photo"?"3–10":"2–12"} хүн.</p></section>`;
     const nameIn=document.getElementById("pName"), codeIn=document.getElementById("pCode"), msg=document.getElementById("pMsg");
     const getName=()=>{ const n=nameIn.value.trim().slice(0,16); if(!n){ msg.className="note bad"; msg.textContent="Эхлээд нэрээ бич"; nameIn.focus(); return null; } return n; };
     codeIn.oninput=()=>{ codeIn.value=codeIn.value.replace(/\D/g,"").slice(0,4); };
