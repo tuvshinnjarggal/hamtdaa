@@ -682,6 +682,65 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
 .deck-home .mood .arr{color:var(--c);opacity:1}
 .deck-home .mood h3{margin-top:8px!important}
 @media(max-width:360px){.deck-home .mood{padding:10px}.ticket-tools{padding-inline:10px}.ticket-tools button{font-size:13px}}
+/* Friends' awards */
+.prize-link{display:flex;align-items:center;text-align:left;gap:12px;background:#b79bff;color:#201434;padding:11px 15px;border-radius:18px;position:relative;overflow:hidden}
+.prize-link .cup{width:70px;flex:none;transform:rotate(-10deg)}
+.prize-link b,.prize-link small{display:block}
+.prize-link b{font:900 clamp(16px,4.7vw,20px)/1.16 var(--display);letter-spacing:-.03em}
+.prize-link small{margin-top:4px;font-size:13px;line-height:1.3;font-weight:650}
+.prize-link .i{margin-left:auto;flex:none}
+.prizes{--gold:#ffc448;--paper:#fff2cd;--stamp:#201434;gap:15px;overflow-wrap:anywhere}
+.prizes .btn{flex:none;background:var(--gold);color:var(--stamp)}
+.prizes .btn.ghost{background:#2b223e;color:white}
+.prizes .btn:disabled{opacity:.5}
+.prizes .brand b{color:var(--gold)}
+.prizes .ticket{padding:22px 16px;display:grid;justify-items:center;text-align:center;gap:12px}
+.prizes .ticket h1{padding:0;min-height:0;margin:0;max-width:100%;overflow-wrap:anywhere}
+.prizes .ticket p{margin:0;font-size:15px;line-height:1.42}
+.prizes .cup{width:125px}
+.prizes .stamp{font-size:12px;letter-spacing:.1em;font-weight:900;text-transform:uppercase}
+.prizes .capsule{background:#201434;color:#fff2cd;border-radius:30px;padding:6px 14px;font-weight:800;font-size:13px}
+.prizes .people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.prizes input,.prizes .pick{box-sizing:border-box;min-width:0;width:100%;padding:13px 12px;border-radius:14px;color:white;background:#241c32;border:1px solid #473956;font:inherit}
+.prizes .pick,.prizes .winners button,.prizes .btn{overflow-wrap:anywhere;max-width:100%;white-space:normal}
+.prizes .ticket{grid-template-columns:minmax(0,1fr)}
+.prizes form{grid-template-columns:minmax(0,1fr)}
+.prizes .mini{flex-wrap:wrap}
+.prizes .pick{font-weight:800}
+.prizes .pick[aria-pressed=true]{background:#c3a5ff;color:#201434;box-shadow:inset 0 0 0 2px #201434;outline:2px solid #c3a5ff}
+.prizes label,.prizes legend{font-weight:800;font-size:15px}
+.prizes label input{display:block;margin-top:8px;font-weight:400;font-size:16px}
+.prizes fieldset{border:0;padding:0;margin:0;min-width:0}
+.prizes legend{margin-bottom:8px}
+.prizes .quiet{font-size:14px;color:#d2c8df;line-height:1.45;margin:0;text-align:center}
+.prizes .alert{color:#ffae99;font-weight:700;margin:0}
+.prizes .alert:empty{display:none}
+.prizes .mini{display:flex;align-items:center;justify-content:center;gap:12px}
+.prizes .mini button{padding:10px;color:#ceb6ff;font-weight:800}
+.prizes .mini button:disabled{opacity:.35}
+.prizes .winners{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:100%}
+.prizes .winners button{border-radius:12px;padding:10px 14px;background:#5638a6;color:white;font-weight:850;font-size:19px}
+.prizes .winners button[aria-pressed=true]{outline:3px solid #201434;outline-offset:2px}
+.prizes .winners button:only-child{font-size:28px}
+.prizes .step{height:6px;border-radius:8px;background:#362852;overflow:hidden}
+.prizes .step i{display:block;height:100%;background:#be9dff}
+.catalog .game{border-radius:16px!important;background:color-mix(in srgb,var(--glow) 8%,#191526)!important}
+.catalog .game .ic{background:color-mix(in srgb,var(--glow) 20%,#191526)!important;border-radius:50%;transform:rotate(-7deg)}
+.catalog .hero h1{letter-spacing:-.04em}
+@media(min-width:850px){
+  #app:has(.deck-home){max-width:940px;padding-top:5vh}
+  .deck-home{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;align-content:start;align-items:center}
+  .deck-home .top,.deck-home .homefoot{grid-column:1/-1}
+  .deck-home .ticket{grid-column:1;grid-row:2/5;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+  .deck-home .ticket h1{font-size:34px}
+  .deck-home .deck-help{grid-column:1;grid-row:5}
+  .deck-home .hbtns{grid-column:1;grid-row:6}
+  .deck-home .prize-link{grid-column:2;grid-row:2}
+  .deck-home .hcouple{grid-column:2;grid-row:3}
+  .deck-home .hsec{grid-column:2;grid-row:4}
+  .deck-home .moods{grid-column:2;grid-row:5/8}
+  .deck-home .guide{grid-column:1;grid-row:7}
+}
 </style>
 
 </head>
@@ -1043,6 +1102,129 @@ function topBar(backTo, label){
 let adultOk = false;
 try{ adultOk = sessionStorage.getItem("adult")==="1"; }catch(e){}
 
+const awardCup = `<svg class="cup" xmlns="http://www.w3.org/2000/svg" width="160" height="144" viewBox="0 0 160 144" style="height:auto" aria-hidden="true" stroke="#201434" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M42 32H14Q15 76 57 76M118 32H146Q145 76 103 76" fill="#ff9e37"/>
+  <path d="M40 43H27Q29 59 48 64M120 43H133Q131 59 112 64" fill="#fff2cd"/>
+  <path d="M71 82h18l3 26 15 6v10H53v-10l15-6Z" fill="#ff9e37"/>
+  <path d="M37 22H123Q121 95 80 95Q39 95 37 22Z" fill="#ffc448"/>
+  <rect x="33" y="16" width="94" height="13" rx="6" fill="#ffe37b"/>
+  <path d="M49 38q1 21 10 31" stroke="#fff2cd" fill="none" stroke-width="6"/>
+  <path d="M70 47v7m21-7v7M68 64q12 19 25 0" fill="none"/>
+  <rect x="45" y="117" width="70" height="17" rx="6" fill="#ff8066"/>
+  <path d="m13 84 4 10 11 4-11 4-4 11-4-11-8-4 8-4Zm125-7 4 11 13 4-13 5-4 13-5-13-11-5 11-4Z" fill="#fff2cd" stroke-width="3"/>
+</svg>`;
+function prizeLink(){
+  return `<button class="prize-link" data-go-hash="#/awards" data-hcta="awards">${awardCup}<span><b>Манайхны шагнал</b><small>Нууцаар саналаа өгөөд найзууддаа цол олгоё</small></span>${I("arrowUR")}</button>`;
+}
+function playAwards(){
+  setGlow("#b79bff");
+  const rounds=[
+    ["Инээдний эзэн","Хэний ганц үг бүх ширээг инээлгэдэг вэ?"],
+    ["Яг одоо очлоо","«Таван минут» гээд хамгийн сүүлд ирдэг нь хэн бэ?"],
+    ["Манайхны түшиг","Хэрэгтэй үед хамгийн түрүүнд хүрээд ирдэг нь хэн бэ?"]
+  ];
+  let names=[], votes=[], voter=0, picks=[];
+  const el=id=>document.getElementById(id);
+  function screen(html,guard=true){
+    app.innerHTML=`<section class="view prizes">${topBar("home",guard?"Зогсоох":"Нүүр")}${html}</section>`;
+    const title=app.querySelector("h1");
+    title.tabIndex=-1;
+    title.focus({preventScroll:true});
+  }
+  function setup(){
+    screen(`<div class="ticket">${awardCup}<h1>Манайхны шагнал</h1>
+      <p>Нэг утсаа дамжуулж, гурван төрөлд нууцаар санал өгнө. Ялагч бүр нэртэй өргөмжлөл авна.</p>
+      <span class="capsule">3–8 хүн · Нэг утас · Үнэгүй</span></div>
+      <form id="awStart" class="prizes" style="display:grid">
+      <fieldset><legend>Хэн хэн тоглох вэ?</legend><div class="people" id="awNames"></div></fieldset>
+      <div class="mini"><button type="button" id="awLess">− Хасах</button><button type="button" id="awMore">＋ Хүн нэмэх</button></div>
+      <label>Өөрсдийн цол нэмэх (заавал биш)<input id="awCustom" maxlength="30" placeholder="Жишээ нь, Буузны аварга" autocomplete="off"></label>
+      <p role="alert" id="awError" class="alert"></p>
+      <button class="btn">Санал хураалтаа эхэлье</button></form>`,false);
+    const list=el("awNames");
+    function resize(delta){
+      const n=list.childElementCount;
+      if(delta>0 && n<8) list.insertAdjacentHTML("beforeend",`<input required maxlength="14" aria-label="Тоглогч ${n+1}" placeholder="Нэр ${n+1}" autocomplete="off">`);
+      if(delta<0 && n>3) list.lastElementChild.remove();
+      el("awLess").disabled=list.childElementCount<=3;
+      el("awMore").disabled=list.childElementCount>=8;
+      el("awError").textContent="";
+    }
+    for(let i=0;i<3;i++) resize(1);
+    el("awMore").onclick=()=>{resize(1);list.lastElementChild.focus()};
+    el("awLess").onclick=()=>resize(-1);
+    el("awStart").onsubmit=e=>{
+      e.preventDefault();
+      names=Array.from(list.children,i=>i.value.trim().replace(/\s+/g," "));
+      if(names.includes("") || new Set(names.map(n=>n.toLowerCase())).size!==names.length){
+        el("awError").textContent="Хүн бүрт ялгаатай нэр оруулаарай.";return;
+      }
+      const extra=el("awCustom").value.trim();
+      if(extra) rounds.push([extra,"Энэ цолыг хэнд өгөх вэ?"]);
+      votes=rounds.map(()=>names.map(()=>0));
+      track("game_start",{game_id:"awards",mood:"friends",players:names.length,custom:!!extra});
+      pass();
+    };
+  }
+  function pass(){
+    picks=[];
+    screen(`<div class="ticket"><span class="stamp">${voter+1} / ${names.length}</span>${awardCup}
+      <h1>${esc(names[voter])}, чиний ээлж!</h1><p>Утсаа аваад бусдад харуулалгүй сонгоорой. Өөртөө санал өгөхгүй.</p></div>
+      <button class="btn" id="awReady">Би бэлэн</button><p class="quiet">Хэн хэнд санал өгснийг харуулахгүй.</p>`);
+    el("awReady").onclick=ballot;
+  }
+  function ballot(){
+    const r=picks.length;
+    screen(`<div class="step"><i style="width:${100*(r+1)/rounds.length}%"></i></div>
+      <div class="ticket"><span class="stamp">${esc(names[voter])} · ${r+1} / ${rounds.length}</span>
+      <h1>${esc(rounds[r][0])}</h1><p>${esc(rounds[r][1])}</p></div>
+      <div class="people">${names.map((n,i)=>i===voter?"":`<button class="pick" data-pick="${i}" aria-pressed="false">${esc(n)}</button>`).join("")}</div>
+      <button class="btn" id="awVote" disabled>${r+1===rounds.length?"Саналаа батлах":"Дараагийн цол →"}</button>
+      ${r?'<button class="btn ghost" id="awUndo">Өмнөх цол</button>':""}`);
+    let selected;
+    const buttons=app.querySelectorAll("[data-pick]");
+    buttons.forEach(b=>b.onclick=()=>{
+      selected=Number(b.dataset.pick);
+      buttons.forEach(other=>other.setAttribute("aria-pressed",String(b===other)));
+      el("awVote").disabled=false;
+    });
+    if(r) el("awUndo").onclick=()=>{picks.pop();ballot()};
+    el("awVote").onclick=()=>{
+      picks.push(selected);
+      if(picks.length<rounds.length) return ballot();
+      picks.forEach((id,k)=>votes[k][id]++);
+      picks=[];
+      if(++voter<names.length) return pass();
+      track("awards_complete",{players:names.length,rounds:rounds.length});
+      screen(`<div class="ticket">${awardCup}<h1>Бүгд саналаа өглөө!</h1><p>Утсаа голдоо тавиад ялагчдаа хамтдаа тодруулъя.</p></div><button class="btn" id="awShow">Шагнал гардуулах</button>`);
+      el("awShow").onclick=()=>{result(0);confetti()};
+    };
+  }
+  function result(r){
+    const best=Math.max(...votes[r]);
+    const winners=names.filter((_,i)=>votes[r][i]===best);
+    const last=r===rounds.length-1;
+    screen(`<div class="ticket"><span class="stamp">Манайхны шагнал · ${r+1} / ${rounds.length}</span>
+      ${awardCup}<h1>${esc(rounds[r][0])}</h1>
+      <div class="winners">${winners.map((n,i)=>`<button data-win="${i}" aria-pressed="${!i}">${esc(n)}</button>`).join("")}</div>
+      <p>${winners.length>1?"Тэнцлээ! Хүн бүр "+best+" санал авлаа.":"Нийт "+names.length+" саналаас "+best+" санал авлаа."}</p></div>
+      ${winners.length>1?'<p class="quiet">Өргөмжлөл бэлдэх хүнийхээ нэрийг сонгоорой.</p>':""}
+      <button id="awSave" class="btn"></button>
+      <div class="mini">${r?'<button id="awPrev">← Өмнөх</button>':""}${last?'<button id="awRestart">Дахин тоглох</button>':'<button id="awNext">Дараагийн шагнал →</button>'}</div>`,false);
+    const buttons=app.querySelectorAll("[data-win]");
+    function select(i){
+      buttons.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.win)===i)));
+      el("awSave").textContent=winners[i]+" · Өргөмжлөл бэлдэх";
+      el("awSave").onclick=()=>shareStory({game:"Манайхны шагнал",award:true,who:{name:winners[i]},line:rounds[r][0]});
+    }
+    buttons.forEach(b=>b.onclick=()=>select(Number(b.dataset.win)));
+    select(0);
+    if(r) el("awPrev").onclick=()=>result(r-1);
+    if(last) el("awRestart").onclick=playAwards;
+    else el("awNext").onclick=()=>result(r+1);
+  }
+  setup();
+}
 /* ---------- Home ---------- */
 const homeDeck = [
   "«Одоо гарлаа» гэж биччихээд орондоо хэвтэж байдаг нь хэн бэ?",
@@ -1069,7 +1251,8 @@ function home(){
     </div>
     <p class="deck-help">Гурав тоолоод нэгнээ заа. Нууцаар санал өгөх бол өрөө нээгээд кодоо найзууддаа явуулаарай.</p>
       <div class="hbtns"><button class="btn" data-go-hash="#/party/room/friends" data-hcta="create">${I("play")}Өрөө нээх</button><button class="btn hjoin" data-go-hash="#/room" data-hcta="join">${I("qr")}Нэгдэх</button></div>
-    <button class="hcouple" data-go-hash="#/party/wish/couples" data-hcta="couples_remote"><span class="mic">${I("heart")}</span><span class="tx"><b>Бид хоёрын хүсэл таарах болов уу?</b><small>Хоёр утсаар · Хол байсан ч тоглоно</small></span><span class="chev" aria-hidden="true">${I("chev")}</span></button>
+    ${prizeLink()}
+    <button class="hcouple" data-go-hash="#/party/wish/couples" data-hcta="couples_remote"><span class="mic">${I("heart")}</span><span class="tx"><b>Бидний хүсэл таарах уу?</b><small>Хоёр утсаар · Зайнаас тоглоно</small></span><span class="chev" aria-hidden="true">${I("chev")}</span></button>
     <div class="hsec"><h4>Хэнтэй тоглох вэ?</h4><span class="launch">Үнэгүй · Бүртгэлгүй</span></div>
     <div class="moods">${Object.entries(MOODS).map(([k,m])=>`
       <button class="mood" style="--c:${m.c}" data-mood="${k}"><span class="mic">${I(MOOD_IC[k])}</span><span class="arr">${I("arrowUR")}</span><h3>${m.name}</h3><small>${m.sub}</small></button>`).join("")}
@@ -1100,8 +1283,9 @@ function tagsHTML(G){ return [G.tag,G.tag2].filter(Boolean).map(t=>`<span class=
 function mood(k){
   curFrom=k;
   stopTimer(); const m = MOODS[k]; setGlow(m.c);
-  app.innerHTML = `<section class="view">${topBar("home","Нүүр")}
+  app.innerHTML = `<section class="view catalog">${topBar("home","Нүүр")}
     <div class="hero"><span class="eyebrow mood-eb" style="--c:${m.c}">${I(MOOD_IC[k])}${m.name}</span><h1 style="margin-top:6px">Тоглоомоо сонго</h1></div>${k==="couples"?`<div class="launch">💎 Нээлтийн хугацаанд үнэгүй</div>`:""}
+    ${k==="friends"?prizeLink():""}
     ${(k==="couples"||k==="friends")?stakesPanel():""}
     ${(m.groups||[[null,m.games]]).map(([title,ids])=>`${title?`<h4 class="ghead">${title}</h4>`:""}<div class="games">${ids.map(g=>{const G=GAMES[g];return `
       <button class="game" data-game="${g}" data-from="${k}"><span class="ic">${G.ic}</span><div><h3>${G.name}${tagsHTML(G)}</h3><p>${(m.desc&&m.desc[g])||G.desc}</p></div><span class="chev" aria-hidden="true">${I("chev")}</span></button>`}).join("")}
@@ -2147,6 +2331,21 @@ async function renderStory(o, st){
   x.fillStyle="#71717A"; x.font=`600 27px ${B}`; x.fillText("Бүртгэлгүй · Нэг утсаар", tx, cy0+188);
   x.textAlign="center";
   // everything between the pill and the QR card is drawn on its own layer, then centred in that space
+  if(o.award){
+    const cup=await cachedImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(awardCup));
+    if(cup) x.drawImage(cup,300,345,480,432);
+    x.textAlign="center";
+    x.fillStyle=T.hi;
+    x.font=`800 ${fitFont(x,st.name,800,D,128,W-160)}px ${D}`;
+    x.fillText(st.name,W/2,950,W-160);
+    x.fillStyle=T.ink;
+    x.font=`800 76px ${D}`;
+    wrapLines(x,o.line,W-160).forEach((line,i)=>x.fillText(line,W/2,1100+i*86,W-160));
+    x.fillStyle=T.soft;
+    x.font=`700 38px ${B}`;
+    x.fillText("Найзуудынхаа саналаар шалгарлаа",W/2,1410,W-160);
+    return cv;
+  }
   if(o.question){
     x.textAlign="center";
     x.font=`800 80px ${D}`;
@@ -2211,7 +2410,7 @@ function shareStory(o){
     <div class="studio-row"><select id="stTitle" aria-label="Цол">${titles.map(t=>`<option${t===st.title?" selected":""}>${esc(t)}</option>`).join("")}</select><button class="pill-btn" id="stDice">🎲 Цол солих</button></div>
     <p class="note" style="margin:0">Зураг зөвхөн таны утсан дээр зурагдана, хаашаа ч илгээгдэхгүй.</p>
     <button class="btn story" id="stGo">📲 Story-д хуваалцах / хадгалах</button></div>`;
-  if(o.question) ov.querySelectorAll(".studio-row").forEach(row=>row.style.display="none");
+  if(o.question || o.award) ov.querySelectorAll(".studio-row").forEach(row=>row.style.display="none");
   document.body.appendChild(ov);
   const prev=ov.querySelector("#stPrev"), px=prev.getContext("2d"); let ticket=0;
   const draw=async()=>{ const my=++ticket; const cv=await renderStory(o, st); if(my!==ticket) return; px.clearRect(0,0,540,960); px.drawImage(cv,0,0,540,960); };
@@ -3991,6 +4190,7 @@ function route(){
   if(routedOnce){ try{ gtag("event","page_view",{page_title:document.title, page_location:location.href, page_path:location.pathname+location.hash}); }catch(e){} }
   routedOnce=true;
   if(r[0]==="mood" && MOODS[r[1]]) mood(r[1]);
+  else if(r[0]==="awards") playAwards();
   else if(r[0]==="privacy") privacy();
   else if(r[0]==="guide") guide();
   else if(/^room=\d{4}$/.test(r[0])) partyEntry(r[0].slice(5), false);
