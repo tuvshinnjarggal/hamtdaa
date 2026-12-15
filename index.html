@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Найз нөхөд, хосууд, гэр бүлээрээ тоглох монгол party тоглоомууд. Бүртгэлгүй, нэг утсаар эсвэл 4 оронтой кодоор шууд тогло.">
+<meta name="description" content="Найзуудтайгаа тоглож, хосын ном бүтээж, гэр бүлээрээ хөгжилдөөрэй. Нэг утсаар эсвэл өрөөний кодоор бүртгэлгүй тоглоно.">
 <title>Хамтдаа — Найзууд, хосууд, гэр бүлийн монгол тоглоомууд</title>
-<meta name="theme-color" content="#100D18">
+<meta name="theme-color" content="#100F23">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Хамтдаа">
 <meta property="og:locale" content="mn_MN">
 <meta property="og:title" content="Хамтдаа — Найзууд, хосууд, гэр бүлийн монгол тоглоомууд">
-<meta property="og:description" content="Найз нөхөд, хосууд, гэр бүлээрээ тоглох монгол party тоглоомууд. Бүртгэлгүй, нэг утсаар эсвэл 4 оронтой кодоор шууд тогло.">
+<meta property="og:description" content="Найзуудтайгаа тоглож, хосын ном бүтээж, гэр бүлээрээ хөгжилдөөрэй. Нэг утсаар эсвэл өрөөний кодоор бүртгэлгүй тоглоно.">
 <link rel="canonical" href="https://hamtdaa.app/">
 <meta property="og:url" content="https://hamtdaa.app/">
-<meta property="og:image" content="https://hamtdaa.app/og-image.jpg?v=33">
+<meta property="og:image" content="https://hamtdaa.app/og-image.jpg?v=36">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Хамтдаа — 20+ монгол тоглоом. Нэг утас, олон хүн.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Хамтдаа — Найзууд, хосууд, гэр бүлийн монгол тоглоомууд">
-<meta name="twitter:description" content="Найз нөхөд, хосууд, гэр бүлээрээ тоглох монгол party тоглоомууд. Бүртгэлгүй, нэг утсаар эсвэл 4 оронтой кодоор шууд тогло.">
-<meta name="twitter:image" content="https://hamtdaa.app/og-image.jpg?v=33">
+<meta name="twitter:description" content="Найзуудтайгаа тоглож, хосын ном бүтээж, гэр бүлээрээ хөгжилдөөрэй. Нэг утсаар эсвэл өрөөний кодоор бүртгэлгүй тоглоно.">
+<meta name="twitter:image" content="https://hamtdaa.app/og-image.jpg?v=36">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -58,7 +58,7 @@ if(/^G-[A-Z0-9]+$/.test(GA_ID)){
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
 <style>
-/* Brand "Design B": clean flat dark (no glows, no glass). Base #0A0A0C, flat cards #16161A with crisp 1.5px #26262C borders.
+/* Base controls and legacy game styles.
    Brand accents: coral #FF3B5C (logo "даа", 18+, main CTA) and electric yellow #FFD60A (room codes, highlights, winners).
    Each mood swaps --glow to its own accent: couples coral, friends yellow, family green, strangers sky. */
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -667,9 +667,6 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
 .endbadge{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin:0 auto 6px;background:rgba(242,180,90,.14);color:var(--amber);box-shadow:0 0 0 8px rgba(242,180,90,.06)}
 .endbadge .i{width:28px;height:28px}
 /* Home — a pocket deck */
-.deck-home{gap:15px;--paper:#fff2cd;--stamp:#201434}
-.deck-home .brand{font-size:24px;letter-spacing:-1px;transform:rotate(-3deg)}
-.deck-home .brand b{color:#ffbd39}
 .ticket{background:var(--paper);color:var(--stamp);border-radius:22px;position:relative;margin:8px 2px 5px;isolation:isolate}
 .ticket:before,.ticket:after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-2;background:#a58aff;transform:rotate(-2.4deg)}
 .ticket:after{background:var(--paper);transform:none;z-index:-1}
@@ -681,15 +678,7 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
 .ticket-tools button{color:inherit;font-size:14px;font-weight:800;min-height:44px;display:flex;align-items:center;gap:6px}
 .ticket-tools button:last-child{background:var(--stamp);color:white;border-radius:24px;padding:0 15px}
 .ticket-tools .i{width:16px;height:16px}
-.deck-home .hbtns{margin:0}
-.deck-home .hbtns .btn:first-child{background:#ffbd39}
-.deck-home .hbtns .btn{font-size:15px;padding-inline:7px}
 .deck-help{font-size:14px;line-height:1.45;text-align:center;margin:0;color:var(--ink-soft)}
-.deck-home .mood{border-radius:16px;border-color:transparent;background:color-mix(in srgb,var(--c) 17%,#161221)!important}
-.deck-home .mood .mic{border-radius:50%;color:var(--stamp);background:var(--c);transform:rotate(-9deg)}
-.deck-home .mood .arr{color:var(--c);opacity:1}
-.deck-home .mood h3{margin-top:8px!important}
-@media(max-width:360px){.deck-home .mood{padding:10px}.ticket-tools{padding-inline:10px}.ticket-tools button{font-size:13px}}
 /* Friends' awards */
 .prize-link{display:flex;align-items:center;text-align:left;gap:12px;background:#b79bff;color:#201434;padding:11px 15px;border-radius:18px;position:relative;overflow:hidden}
 .prize-link .cup{width:70px;flex:none;transform:rotate(-10deg)}
@@ -735,23 +724,9 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
 .catalog .game{border-radius:16px!important;background:color-mix(in srgb,var(--glow) 8%,#191526)!important}
 .catalog .game .ic{background:color-mix(in srgb,var(--glow) 20%,#191526)!important;border-radius:50%;transform:rotate(-7deg)}
 .catalog .hero h1{letter-spacing:-.04em}
-@media(min-width:850px){
-  #app:has(.deck-home){max-width:940px;padding-top:5vh}
-  .deck-home{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;align-content:start;align-items:center}
-  .deck-home .top,.deck-home .homefoot{grid-column:1/-1}
-  .deck-home .ticket{grid-column:1;grid-row:2/5;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
-  .deck-home .ticket h1{font-size:34px}
-  .deck-home .deck-help{grid-column:1;grid-row:5}
-  .deck-home .hbtns{grid-column:1;grid-row:6}
-  .deck-home .prize-link{grid-column:2;grid-row:2}
-  .deck-home .hcouple{grid-column:2;grid-row:3}
-  .deck-home .hsec{grid-column:2;grid-row:4}
-  .deck-home .moods{grid-column:2;grid-row:5/8}
-  .deck-home .guide{grid-column:1;grid-row:7}
-}
+
 .love-link{background:#ffb8b7}
 .love-link svg:first-child{width:70px;flex:none;transform:rotate(-8deg)}
-.deck-home .love-link{grid-row:3}
 .book-game{--gold:#ffb8b7;--paper:#ffe3d1}
 .book-game .ticket:before{background:#e46172}
 .book-game .step i{background:#ff939e}
@@ -771,16 +746,7 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
 .book-game .book-intro p{margin:0 auto;padding:0 22px 20px;line-height:1.45;font-size:15px;color:#ffe2d8}
 .book-game .book-intro svg{display:block;width:100%}
 .book-game .book-intro .stamp{display:block;color:#ffc79b;margin-top:18px}
-@media(min-width:850px){
-  .deck-home .love-link{grid-row:3}
-  .deck-home .hcouple{grid-row:4}
-  .deck-home .hsec{grid-row:5}
-  .deck-home .moods{grid-row:6/9}
-  .deck-home .ticket{grid-row:2/6}
-  .deck-home .deck-help{grid-row:6}
-  .deck-home .hbtns{grid-row:7}
-  .deck-home .guide{grid-row:8}
-}
+
 </style>
 <style>
 .book-game .book-extras{padding:15px;background:#241b30;border-radius:20px;border:1px solid #53344f}
@@ -823,6 +789,135 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
 .folio .days{font-weight:800;font-size:21px}
 </style>
 
+<style>
+/* Hamtdaa • star & cloud */
+:root{--night:#100f23;--night-2:#1e1d38;--pill:#292845;--hover:#333155;--line:#393856;--ink:#fffaf0;--ink-soft:#c5c4de;--edge:#ffffff16;--amber:#ffda57;--rose:#ff91ac;--teal:#79e4c6;--lilac:#a6caff;--coral:#ff8975}
+body{background:#100f23}
+body:before{background:radial-gradient(85% 65% at 50% -8%,#38306d88,transparent)}
+:focus-visible:not(h1){outline:3px solid #ffd954;outline-offset:4px}
+.skybrand{display:inline-flex;align-items:center;gap:6px;letter-spacing:-.055em;line-height:1;color:#fff7e6}
+.skybrand b,.prizes .skybrand b{color:#ffdb52}
+.skybrand .duo{width:2em;display:block}
+.sky-home .skybrand{font-size:clamp(22px,3vw,30px)}
+.sky-home .login,.sky-home .snd,.view .top .back{background:#ffffff0b;border:1px solid #ffffff24;color:#fff9ea}
+#app:has(.sky-home){max-width:1110px;padding:20px 0 34px}
+.sky-home{--paper:#fff2cf;--stamp:#191632;gap:18px}
+.sky-home .top{margin-bottom:4px}
+.sky-hero{position:relative;isolation:isolate;background:linear-gradient(115deg,#443497 0%,#5247be 56%,#9383e9 100%);border-radius:32px;overflow:hidden;box-shadow:inset 0 1px #ffffff42}
+.sky-scene{position:absolute;bottom:-1px;right:-1px;width:55%;z-index:-1;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 15%)}
+.sky-copy{padding:clamp(28px,4vw,54px)}
+.sky-copy h1{font:800 clamp(38px,4.45vw,56px)/1.075 var(--display);letter-spacing:-.05em;margin:0;color:#fff7e4}
+.sky-copy em{color:#ffdf64;font-style:normal}
+.sky-copy p{color:#f2eeff;font-size:clamp(14px,1.4vw,17px);line-height:1.5;font-weight:600;margin:18px 0 26px}
+.sky-actions{display:flex;gap:12px}
+.sky-actions button,.ask-star{min-height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;padding:0 23px}
+.sky-actions button{border:2px solid #ede7ff88;background:#22175455}
+.sky-actions button:first-child{background:#ffda50;color:#191735;border-color:#ffda50;box-shadow:0 4px #c7763a}
+.sky-actions .i{width:20px;height:20px}
+.sky-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:14px}
+.sky-heading h2{font-size:clamp(20px,2.3vw,27px);letter-spacing:-.035em;margin:0}
+.ask-star{color:#d5caff;min-height:40px;background:#282545;padding:0 14px;font-size:14px;border-radius:24px}
+.ask-star .i{color:#ffda52}
+.sky-moods,.sky-special,.sky-extras{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sky-moods{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sky-mood,.sky-remote,.sky-category{--panel:#ffacae;background:var(--panel);border-radius:24px;color:var(--stamp);padding:0;overflow:hidden;position:relative}
+.friends{--panel:#ffd068}.family{--panel:#87e4c2}.strangers{--panel:#a3cfff}
+.sky-mood{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:20px;box-shadow:inset 0 -5px #17143218}
+.sky-tile{display:block;width:100%}
+.sky-mood span,.sky-remote b{display:block;margin:6px 5px 2px;font-size:clamp(16px,1.65vw,21px);letter-spacing:-.04em;font-weight:800;line-height:1.2}
+.sky-mood small,.sky-remote small{display:block;font-size:clamp(12px,1.2vw,14px);padding:3px 6px 0;color:#302649;font-weight:600;line-height:1.35}
+.sky-special .prize-link,.catalog .prize-link{border-radius:20px;padding:18px 22px;gap:18px;background:#323055;color:#fef7ec;border:1px solid #9782e05c}
+.sky-special .love-link,.catalog .love-link{background:#412339;border-color:#fd94ac55}
+.sky-special small,.catalog .prize-link small{color:#e0d8ed;font-weight:500}
+.sky-special .prize-link svg:first-child{width:82px}
+.sky-remote{background:#f4bce3;padding:14px 0 22px}
+.sky-remote .sky-tile{max-width:320px;margin:auto}
+.sky-extras{margin-top:12px;align-items:stretch}
+.sky-home .ticket{display:flex;flex-direction:column;margin:6px}
+.sky-home .ticket h2{font-size:clamp(19px,2.2vw,26px);letter-spacing:-.03em;padding:0 20px;margin:0;line-height:1.23;text-wrap:balance}
+.sky-home .ticket p{margin:10px 20px 16px;font-size:14px}
+.sky-home .ticket-tools{margin-top:auto}
+.sky-home .ticket-head{padding-top:5px}
+.sky-home .homefoot{padding-top:24px;margin-top:18px;border-top:1px solid var(--edge)}
+#app:has(.catalog){max-width:850px}
+.catalog{--stamp:#191632;gap:15px}
+.sky-category{display:flex;align-items:center;justify-content:space-between;padding:10px 0 10px 24px}
+.sky-category .sky-tile{width:44%;max-width:270px;flex:none}
+.sky-category h1{font-size:clamp(23px,3vw,34px);line-height:1.1;letter-spacing:-.04em;color:var(--stamp);margin:0}
+.sky-category p{margin:6px 0 0;font-size:14px;font-weight:600}
+.catalog .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.catalog .game{align-items:flex-start;gap:12px;background:#201f3b!important;border:1px solid #ffffff14!important;padding:18px 14px;border-radius:20px!important}
+.catalog .game h3{font-size:17px;color:#fff8ee}
+.catalog .game p{margin:6px 0 0;color:#cecae2;font-size:14px}
+.catalog .ghead{color:var(--glow);margin:10px 0 0}
+.catalog .game .chev{align-self:center}
+.catalog .game .ic,.party .pgame .ic{background:none!important;transform:none;width:56px!important;height:56px!important;flex:none}
+.sky-piece{display:block;width:100%}
+.view .panel{border-radius:20px}
+.view .front{background:radial-gradient(110% 130% at 50% 0%,color-mix(in srgb,var(--glow) 22%,#211e42),#1c1933);box-shadow:inset 0 0 0 2px #ffffff14}
+.view .front:after{content:"";position:absolute;inset:10px;border-radius:20px;border:1px dashed #fff3;pointer-events:none}
+.sky-mood,.sky-special button,.sky-actions button,.ask-star,.sky-remote,.catalog .game{transition:transform .18s ease,filter .18s ease}
+@media(hover:hover){
+:is(.sky-mood,.sky-special button,.sky-actions button,.ask-star,.sky-remote,.catalog .game):hover{transform:translateY(-4px);filter:brightness(1.065)}
+}
+@media(prefers-reduced-motion:no-preference){
+.sky-stars{animation:skyTwinkle 3.5s ease-in-out infinite alternate}
+.sky-float{animation:skyBob 4s ease-in-out infinite}
+@keyframes skyTwinkle{to{opacity:.45}}
+@keyframes skyBob{50%{transform:translateY(-5px)}}
+}
+@media(max-width:900px){
+.sky-copy h1{font-size:4.6vw}
+.sky-copy{padding:32px 26px}
+.sky-actions button{padding:0 16px}
+.sky-copy p{font-size:13px}
+.sky-moods,.sky-special,.sky-extras{gap:12px}
+.sky-special .prize-link{padding:12px;gap:10px}
+.sky-special .prize-link svg:first-child{width:60px}
+.sky-mood small{font-size:12px}
+}
+@media(max-width:740px){
+#app:has(.sky-home){max-width:540px;padding-top:12px}
+.sky-home{gap:13px}
+.sky-home .top{margin-bottom:0}
+.sky-hero{border-radius:24px}
+.sky-scene{width:100%;position:relative;display:block;mask-image:none;margin:0 auto -1px;bottom:0;right:auto;z-index:0}
+.sky-copy{padding:18px 15px 20px;text-align:center;background:#202052;position:relative}
+.sky-copy h1{font-size:clamp(21px,6.2vw,34px);letter-spacing:-.045em}
+.sky-copy h1 br{display:none}
+
+.sky-copy p{font-size:clamp(12px,3.4vw,15px);margin:10px 0 15px}
+.sky-actions{gap:9px}
+.sky-actions button{padding:0 6px;min-height:46px;font-size:15px;flex:1.25;gap:5px;border-radius:14px}
+.sky-actions button+button{flex:1}
+.sky-moods{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.sky-mood{border-radius:18px;padding-bottom:15px}
+.sky-mood span{font-size:clamp(14px,4vw,19px)}
+.sky-heading{margin-top:6px}
+.ask-star{font-size:12px;gap:4px;padding:0 10px;min-height:38px}
+.sky-heading h2{font-size:clamp(17px,5vw,22px)}
+.sky-special,.sky-extras,.catalog .games{grid-template-columns:1fr}
+.sky-special .prize-link,.catalog .prize-link{padding:14px;gap:12px}
+.sky-remote .sky-tile{max-width:200px}
+.sky-category{padding-left:16px;border-radius:20px}
+.sky-category p{font-size:12px}
+.catalog .game{padding:14px 12px}
+.catalog .game .ic{width:48px!important;height:48px!important}
+.catalog .game h3{font-size:16px}
+.skybrand{font-size:16px}
+.party .pgame .ic{width:38px!important;height:38px!important}
+}
+@media(max-width:390px){
+.sky-home .skybrand{font-size:20px}
+.sky-home .login{padding:9px 10px;font-size:13px}
+.sky-home .tr{gap:6px}
+.sky-mood small{font-size:11px}
+.sky-home .ticket-tools{padding-inline:10px}
+.top .tr .skybrand .duo{display:none}
+.sky-actions button{font-size:14px}
+}
+
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1177,7 +1272,7 @@ function topBar(backTo, label){
   let extra="";
   if(party && party.view==="game" && /^mood:/.test(backTo||"")){ backTo="pexit"; label="Гарах"; extra=`<div class="pbar" id="pbar">${partyBarInner()}</div>${iabHTML()}`; }
   const guard = label==="Зогсоох" || label==="Гарах";
-  return `<div class="top">${backTo?`<button class="back" data-go="${backTo}"${guard?" data-guard":""}>‹ ${esc(label||"Буцах")}</button>`:`<span></span>`}<div class="tr">${sndBtn()}${user?authBtn():""}<span class="brand">Хамт<b>даа</b></span></div></div>${extra}`;
+  return `<div class="top">${backTo?`<button class="back" data-go="${backTo}"${guard?" data-guard":""}>‹ ${esc(label||"Буцах")}</button>`:`<span></span>`}<div class="tr">${sndBtn()}${user?authBtn():""}${skyBrand()}</div></div>${extra}`;
 }
 let adultOk = false;
 try{ adultOk = sessionStorage.getItem("adult")==="1"; }catch(e){}
@@ -1313,7 +1408,7 @@ function bookLink(){
       <path fill="#fff2cd" d="M10 10Q27 6 42 17Q56 7 74 10V57Q58 54 42 63Q26 54 10 57Z"/>
       <path d="M42 17V62M17 24L29 26M17 31L34 34M17 39L30 41" stroke-linecap="round"/>
       <path fill="#fa6360" d="M58 46Q40 33 50 27Q54 24 58 30Q63 22 68 27Q74 33 58 46Z"/>
-    </svg><span><b>Бид хоёрын ном</b><small>Хоёулангийн дурсамжаар бүтэх 5 хуудас</small></span>${I("arrowUR")}</button>`;
+    </svg><span><b>Бид хоёрын ном</b><small>Зураг, дурсамжаа таван хуудастай ном болгоорой</small></span>${I("arrowUR")}</button>`;
 }
 function nightArt(){
   const towers=[46,70,38,53,81,42,57,33,54,74,49,67,42,83,61,38];
@@ -1765,31 +1860,116 @@ const homeDeck = [
   "Таван минут уулзъя гээд таван цаг ярьдаг нь хэн бэ?",
   "Шөнө гуравт залгахад шууд ирж авах хүн чинь хэн бэ?"
 ];
+/* Hamtdaa after dark. Vector artwork is shared by the lobby and games. */
+const skyInk="#181634";
+const skySVG=(body,box,cls)=>`<svg class="${cls}" viewBox="${box}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke="${skyInk}" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" fill="none">${body}</svg>`;
+const skyAt=(x,y,k,a,body)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${body}</g>`;
+function sparkle(x,y,k,c="#fff3bf"){
+  return skyAt(x,y,k,0,`<path fill="${c}" stroke="none" d="M0-15Q2-2 11 0Q2 2 0 15Q-2 2-11 0Q-2-2 0-15"/>`);
+}
+function buddy(kind,x,y,size,angle,face="smile"){
+  const form=kind==="star"?
+    `<path fill="#ffad35" d="M-14-42Q0-71 14-42L24-23L47-20Q71-17 53 3L35 20L39 43Q43 65 20 54L0 43L-25 55Q-46 64-40 38L-36 18L-54-1Q-70-19-44-21L-24-23Z"/>
+     <path stroke="none" fill="#ffdb52" d="M-12-42Q0-66 12-42L23-21L47-18Q63-16 51-2L32 15L34 33Q36 49 22 44L2 35L-26 48Q-39 53-36 36L-33 17L-52-3Q-65-17-42-19L-22-21Z"/>
+     <path stroke="#fff3a2" stroke-width="5" d="M-14-29L-6-43M-45-12L-32-13"/>`:
+    `<path fill="#babaff" d="M-39 39C-77 38-78-10-50-16Q-48-41-22-37C-4-66 31-51 34-28Q57-29 58-5C83 9 65 44 40 39Q25 55 6 44Q-12 58-27 40Z"/>
+     <path fill="#fffbec" stroke="none" d="M-39 32C-73 32-77-7-48-14Q-46-39-21-34C-3-64 29-49 32-26Q55-27 55-4C75 5 61 33 38 29Q24 44 6 32Q-10 48-27 31Z"/>`;
+  const eyes=face==="happy"?'<path d="M-24-1q6-11 12 0M12-1q6-11 12 0"/>':`<ellipse cx="-17" cy="-1" rx="3.9" ry="7" fill="${skyInk}" stroke="none"/>${face==="wink"?'<path d="M12 0l10-4m-10 4 11 2"/>':`<ellipse cx="17" cy="-1" rx="3.9" ry="7" fill="${skyInk}" stroke="none"/>`}`;
+  return skyAt(x,y,size,angle,`${form}<g transform="translate(0 ${kind==="star"?6:2})"><g stroke="none" fill="#ff8b7d"><ellipse cx="-28" cy="9" rx="7.5" ry="4.2"/><ellipse cx="28" cy="9" rx="7.5" ry="4.2"/></g>${eyes}${face==="happy"?`<path fill="${skyInk}" d="M-11 8Q0 12 11 8Q2 34-11 8Z"/><path d="M-4 15L4 15Q0 21-4 15" fill="#fe8d87" stroke="none"/>`:'<path d="M-7 9q7 10 14 0"/>'}</g>`);
+}
+function skyBrand(){
+  return `<span class="brand skybrand">${skySVG(buddy("star",37,38,.56,-12)+buddy("cloud",80,44,.5,10,"happy"),"0 0 117 76","duo")}<span>Хамт<b>даа</b></span></span>`;
+}
+const heartArt=`<path d="M0-12C-21-41-56-8 0 28C56-8 21-41 0-12Z" fill="#ff6d89"/><path d="M-19-10q2-6 8-5" stroke="#ffbcc3"/>`;
+function playCard(x,y,s,a,color,heart=false){
+  return skyAt(x,y,s,a,`<rect x="-23" y="-33" width="46" height="66" rx="7" fill="${color}"/>${heart?skyAt(0,0,.55,0,heartArt):`<path d="M0-17L12 0L0 17L-12 0Z" fill="#fff2bf" stroke-width="2"/>`}<path stroke-width="3" d="M-16-24h2m28 48h2"/>`);
+}
+function skyline(){
+  return `<path fill="#7267c7" stroke="none" d="M0 222L70 172L104 181L166 140L246 198L318 166L390 196L498 97L530 117L570 82L620 132V310H0Z"/>
+    <path fill="#c6bffc" stroke="none" d="M453 138L498 97L530 117L570 82L610 122L571 104L553 120L550 113L531 132L499 115L480 135L479 125Z"/>
+    <path stroke="none" fill="#474294" d="M0 259Q100 166 233 218T460 198T650 175V320H0Z"/>
+    <path fill="#333078" stroke="none" d="M0 277Q74 223 139 243T373 252Q472 216 620 194V320H0Z"/>`;
+}
+function ger(x,y,k){
+  return skyAt(x,y,k,0,`<path fill="#fff0ce" d="M-55-5L-12-29H12L55-5V26Q0 40-55 26Z"/><path stroke="#b74d54" d="M-52 2Q0 14 52 2M-52 21Q0 32 52 21"/><path fill="#f17e46" d="M-9 8H12V32H-9Z"/><path d="M1 12v18m-51-36q50 13 100 0M-15-29Q0-34 15-29" /><path d="M23-23V-45" stroke-width="6"/>`);
+}
+function nightGame(){
+  const stars=[[55,81,.63],[129,42,.95],[370,27,.7],[530,68,1],[484,159,.55],[235,22,.48],[64,173,.9],[565,32,.46]];
+  return skySVG(`<g class="sky-stars">${stars.map(a=>sparkle(...a)).join("")}</g>
+    <path stroke="#bcb6ff" stroke-width="2" d="M309 41l52-32m-249 90L53 125M440 39l29-18"/>${sparkle(309,41,.75)}
+    <path fill="#ffe7a2" stroke="none" d="M497 13a31 31 0 1 0 30 45Q491 62 497 13"/>
+    ${skyline()}${ger(527,204,.67)}
+    <path stroke="none" fill="#202052" d="M0 327L33 303Q166 242 355 258Q518 244 620 281V335Z"/>
+    <g stroke-width="5">
+      <path fill="#f6a931" d="M132 279Q132 184 211 178Q268 184 297 268Z"/>
+      <path fill="#aba5ff" d="M319 266Q337 170 405 181Q472 195 489 285Z"/>
+    </g>
+    <g class="sky-float">${buddy("star",212,134,1.67,-12,"happy")}</g>
+    ${buddy("cloud",390,134,1.54,11,"wink")}
+    <ellipse cx="298" cy="330" rx="282" ry="86" fill="#8672ec" stroke-width="5"/>
+    <ellipse cx="298" cy="333" rx="267" ry="80" fill="#6351be" stroke="#b3a3ff" stroke-width="2"/>
+    ${playCard(160,221,1.12,-30,"#ff7891")}${playCard(188,215,1.12,-10,"#fffae9",true)}${playCard(218,218,1.12,11,"#83e5d4")}
+    <path d="M135 264c-43-19-16-67 5-48q10-6 16 5c23 3 10 50-21 43Z" fill="#ffdb52" stroke-width="5"/>
+    ${playCard(352,213,1.16,-12,"#ffc64b")}${playCard(383,218,1.16,9,"#fff2df",true)}${playCard(410,226,1.16,25,"#ff7891")}
+    <path d="M445 263c38-25 5-65-12-44q-12-3-16 7c-22 12 7 54 28 37Z" fill="#fff9e9" stroke-width="5"/>
+    ${skyAt(294,283,1,-6,`<g transform="scale(1.35 .57)">${playCard(0,9,1,65,"#fff1db")}${playCard(0,0,1,65,"#ff8297")}</g>`)}
+    ${sparkle(279,210,1.1)}${sparkle(495,110,.85)}${sparkle(88,256,1.05)}
+    <path d="M95 100L81 89m20 31-23-5M453 52l8-17m6 27 16-10" stroke="#ffe58e" stroke-width="5"/>`,"0 0 610 316","sky-scene");
+}
+function sceneTile(k){
+  const scene={
+    couples:`${buddy("star",94,68,.83,-14,"happy")}${buddy("cloud",198,69,.8,13)}${skyAt(148,85,.92,0,heartArt)}${skyAt(152,18,.4,10,heartArt)}`,
+    friends:`${playCard(104,63,1.36,-23,"#ff8091",true)}${playCard(149,57,1.4,3,"#eff4ff")}${playCard(193,66,1.35,24,"#9181ff")}${buddy("star",143,73,.47,-9,"wink")}`,
+    family:`<path d="M0 104L59 53L78 69L134 27L200 72L233 46L290 90V126H0Z" fill="#62c4a1" stroke="none"/><path d="M0 97Q91 78 145 93T290 86V126H0Z" fill="#48ae91" stroke="none"/>${buddy("star",182,46,.58,12,"happy")}${ger(130,76,1.12)}<path d="M155 20q-8-9 1-14" stroke="#f6ffeb" stroke-width="5"/>`,
+    strangers:`<path fill="#cec0ff" d="M82 80Q54 45 87 25Q126 4 158 30Q191 68 141 84L100 101L103 84Z"/><path d="M94 48h1m16 0h1m16 0h1" stroke-width="8"/>${buddy("cloud",184,71,.8,8,"happy")}`
+  }[k];
+  return skySVG(`${sparkle(48,45,.8,"#fffbe4")}${sparkle(235,22,.85,"#fffbe4")}${scene}${sparkle(247,83,.56,"#fffbe4")}${sparkle(54,91,.45,"#fffbe4")}`,"0 0 290 122","sky-tile");
+}
+function gamePiece(id){
+  const ink=skyInk,rose="#ff839d",gold="#ffcf4d",jade="#80e2c0",violet="#aca2ff",cream="#fff1ce";
+  const framed=(fill,art)=>`<rect x="-32" y="-30" width="64" height="60" rx="15" fill="${fill}"/>${art}`;
+  const badge=(icon,fill)=>framed(fill,`<g transform="translate(-21 -21) scale(1.75)" stroke-width="2.3">${ICONS[icon]}</g>`);
+  const pieces={
+    room:framed(violet,`<path fill="${cream}" d="M-22-23L5-35L20-7L-9 6Z"/><path d="M-10-17l8 3 5-11M-18 8h36"/><path fill="${gold}" d="M-15 15H15V23H-15Z"/>`),
+    photo:`<path d="M-18-17l6-12h23l6 12" fill="${cream}"/><rect x="-35" y="-19" width="70" height="48" rx="9" fill="${gold}"/><circle r="17" cy="5" fill="${cream}"/><circle r="10" cy="5" fill="${violet}"/><path d="M20-11h6"/>`,
+    draw:`<path fill="${cream}" d="M-28 28c25-8 32 12 58-6"/><path d="M-28 20l5-20 34-34q10-5 18 14L-5 14Z" fill="${gold}"/><path d="M-23 0l18 14-23 6Z" fill="${cream}"/><path d="M-25 10l6 7-9 3ZM1-23l17 16"/>`,
+    nandin:badge("flower",rose),spicy:badge("flame","#ff9567"),wheel:badge("rotate",rose),picker:badge("hand",jade),
+    shagai:badge("bone",cream),wave:badge("radio",violet),bomb:badge("timer",gold),missions:badge("flag",jade),
+    match:`<circle r="32" fill="${rose}"/><circle r="22" fill="${cream}"/><circle r="11" fill="${rose}"/><path d="M0 0l31-31m-12 3v9h9" stroke-width="5"/>`,
+    wish:`<rect x="-34" y="-22" width="68" height="47" rx="6" fill="${cream}"/><path d="M-31-19L0 7L31-19"/>${skyAt(0,5,.63,0,heartArt)}`,
+    spy:badge("glasses",violet),headsup:badge("phone",gold),charades:buddy("star",0,0,.57,0,"happy"),
+    familyDeck:ger(0,4,.63),neverDeck:badge("glass",rose),iceDeck:badge("snow","#98d6ff"),
+    whisper:buddy("cloud",0,0,.53,0,"wink"),couplesDeck:skyAt(0,0,1,0,heartArt),ai:badge("sparkles",gold)
+  };
+  return skySVG(skyAt(44,44,1,-8,pieces[id==="never"?"neverDeck":id==="tod"?"spicy":id]||pieces.ai)+sparkle(75,12,.66),"0 0 88 88","sky-piece");
+}
 function home(){
   stopTimer(); setGlow("var(--coral)");
-  app.innerHTML = `<section class="view deck-home">
-    <div class="top"><span class="brand">Хамт<b>даа</b></span><div class="tr">${sndBtn()}${authBtn()}</div></div>
-    <div class="ticket">
-      <div class="ticket-head"><span>ХЭН НЬ ВЭ? · <span id="deckNo">01</span></span>
-        <svg viewBox="0 0 120 72" aria-hidden="true" fill="#ffb428" stroke="#201434" stroke-width="3.5" stroke-linecap="round">
-          <path d="M4 17l11 5M15 6l6 10M107 51l9 5M101 58l5 10"/>
-          <g transform="rotate(-14 42 40)"><circle cx="42" cy="40" r="27"/><path d="M34 29v6m13-6v6m-18 7q9 23 25 1" fill="none"/></g>
-          <g transform="rotate(12 79 31)"><circle cx="79" cy="31" r="27" fill="#ff8066"/><path d="M69 22v6m11-2q4-6 9 0m-24 9q12 28 28 0Z" fill="#201434"/></g>
-        </svg>
+  app.innerHTML = `<section class="view sky-home">
+    <div class="top">${skyBrand()}<div class="tr">${sndBtn()}${authBtn()}</div></div>
+    <div class="sky-hero">
+      ${nightGame()}
+      <div class="sky-copy">
+        <h1>Оройгоо <br><em>хамтдаа</em> өнгөрөө</h1>
+        <p>Өрөө нээгээд кодоо найзууддаа явуулаарай.<br>Апп татахгүй, бүртгэлгүй тоглоно.</p>
+        <div class="sky-actions"><button data-go-hash="#/party/room/friends" data-hcta="create">${I("play")}Өрөө нээх</button><button data-go-hash="#/room" data-hcta="join">${I("qr")}Нэгдэх</button></div>
       </div>
-      <h1 id="deckQuestion" aria-live="polite">${homeDeck[0]}</h1>
-      <div class="ticket-tools"><button id="deckStory">${I("camera")}Story бэлдэх</button><button id="deckNext">Дараагийнх →</button></div>
     </div>
-    <p class="deck-help">Гурав тоолоод нэгнээ заа. Нууцаар санал өгөх бол өрөө нээгээд кодоо найзууддаа явуулаарай.</p>
-      <div class="hbtns"><button class="btn" data-go-hash="#/party/room/friends" data-hcta="create">${I("play")}Өрөө нээх</button><button class="btn hjoin" data-go-hash="#/room" data-hcta="join">${I("qr")}Нэгдэх</button></div>
-    ${prizeLink()}
-    ${bookLink()}
-    <button class="hcouple" data-go-hash="#/party/wish/couples" data-hcta="couples_remote"><span class="mic">${I("heart")}</span><span class="tx"><b>Бидний хүсэл таарах уу?</b><small>Хоёр утсаар · Зайнаас тоглоно</small></span><span class="chev" aria-hidden="true">${I("chev")}</span></button>
-    <div class="hsec"><h4>Хэнтэй тоглох вэ?</h4><span class="launch">Үнэгүй · Бүртгэлгүй</span></div>
-    <div class="moods">${Object.entries(MOODS).map(([k,m])=>`
-      <button class="mood" style="--c:${m.c}" data-mood="${k}"><span class="mic">${I(MOOD_IC[k])}</span><span class="arr">${I("arrowUR")}</span><h3>${m.name}</h3><small>${m.sub}</small></button>`).join("")}
+    <div class="sky-heading"><h2>Хэнтэй тоглох вэ?</h2><button class="ask-star" data-go-hash="#/guide">${I("sparkles")}Санал авах</button></div>
+    <div class="sky-moods">${Object.entries(MOODS).map(([k,m])=>`
+      <button class="sky-mood ${k}" data-mood="${k}">${sceneTile(k)}<span>${k==="friends"?"Найзуудтайгаа":m.name}</span><small>${m.sub}</small></button>`).join("")}
     </div>
-    <button class="btn soft guide" data-go-hash="#/guide" style="flex:none"><span class="spark">${I("sparkles")}</span>Юу тоглох вэ? <span class="sub">AI Хөтчөөс асуу</span></button>
+    <div class="sky-heading"><h2>Хамтдаа бүтээе</h2></div>
+    <div class="sky-special">${bookLink()}${prizeLink()}</div>
+    <div class="sky-extras">
+      <div class="ticket">
+        <div class="ticket-head"><span>ХЭН НЬ ВЭ? · <span id="deckNo">01</span></span>${skySVG(buddy("star",70,34,.53,10,"wink"),"0 0 108 68","mini-sun")}</div>
+        <h2 id="deckQuestion" aria-live="polite">${homeDeck[0]}</h2>
+        <p>Гурав тоолоод нэгнээ заагаарай.</p>
+        <div class="ticket-tools"><button id="deckStory">${I("camera")}Story бэлдэх</button><button id="deckNext">Дараагийнх →</button></div>
+      </div>
+      <button class="sky-remote" data-go-hash="#/party/wish/couples" data-hcta="couples_remote">${sceneTile("couples")}<b>Бидний хүсэл таарах уу?</b><small>Хоёр утсаар · Зайнаас тоглоно</small></button>
+    </div>
     <div class="homefoot"><p class="note">Нэг утсыг дамжуулж ч, хүн бүр өөрийн утсаар ч тоглоно. Бүртгэл хэрэггүй.</p>
     <button class="sgbtn" id="sgHome">${I("bulb")}Асуулт, шийтгэл санал болгох</button>
     <div class="foot-links"><a href="#/privacy">Нууцлалын бодлого</a><span aria-hidden="true">·</span><button class="linkbtn" id="clrSeen">Асуултын түүх цэвэрлэх</button></div>
@@ -1816,11 +1996,11 @@ function mood(k){
   curFrom=k;
   stopTimer(); const m = MOODS[k]; setGlow(m.c);
   app.innerHTML = `<section class="view catalog">${topBar("home","Нүүр")}
-    <div class="hero"><span class="eyebrow mood-eb" style="--c:${m.c}">${I(MOOD_IC[k])}${m.name}</span><h1 style="margin-top:6px">Тоглоомоо сонго</h1></div>${k==="couples"?`<div class="launch">💎 Нээлтийн хугацаанд үнэгүй</div>`:""}
+    <div class="sky-category ${k}"><div><h1>${m.name}</h1><p>${m.sub}</p></div>${sceneTile(k)}</div>
     ${k==="friends"?prizeLink():k==="couples"?bookLink():""}
     ${(k==="couples"||k==="friends")?stakesPanel():""}
     ${(m.groups||[[null,m.games]]).map(([title,ids])=>`${title?`<h4 class="ghead">${title}</h4>`:""}<div class="games">${ids.map(g=>{const G=GAMES[g];return `
-      <button class="game" data-game="${g}" data-from="${k}"><span class="ic">${G.ic}</span><div><h3>${G.name}${tagsHTML(G)}</h3><p>${(m.desc&&m.desc[g])||G.desc}</p></div><span class="chev" aria-hidden="true">${I("chev")}</span></button>`}).join("")}
+      <button class="game" data-game="${g}" data-from="${k}"><span class="ic">${gamePiece(g)}</span><div><h3>${G.name}${tagsHTML(G)}</h3><p>${(m.desc&&m.desc[g])||G.desc}</p></div><span class="chev" aria-hidden="true">${I("chev")}</span></button>`}).join("")}
     </div>`).join("")}</section>`;
   app.querySelectorAll("[data-stake]").forEach(b=>b.onclick=()=>{ const v=b.dataset.stake; stakes.has(v)?stakes.delete(v):stakes.add(v); b.setAttribute("aria-pressed",stakes.has(v)); try{sessionStorage.setItem("stakes",JSON.stringify([...stakes]))}catch(e){} });
 }
@@ -4608,7 +4788,7 @@ function renderParty(){
     return; }
   if(P.view!=="lobby") return;
   const on=partyRosterList().filter(p=>!p.away).length, hostAway=!P.host && !partyOnline().some(p=>p.host);
-  const games=PARTY_GAMES.map(g=>`<button type="button" class="pgame${P.sel===g?" on":""}" data-psel="${g}" aria-pressed="${P.sel===g}"${P.host?"":" disabled"}><span class="ic">${I(PARTY_IC[g])}</span><div><h3>${esc(PARTY_NAMES[g])}</h3><p>${PARTY_DESC[g]}</p>${g==="wish"&&on>2?`<span class="lim">Зөвхөн 2 хүн</span>`:""}</div><span class="rd">${P.sel===g?I("check"):""}</span></button>`).join("");
+  const games=PARTY_GAMES.map(g=>`<button type="button" class="pgame${P.sel===g?" on":""}" data-psel="${g}" aria-pressed="${P.sel===g}"${P.host?"":" disabled"}><span class="ic">${gamePiece(g)}</span><div><h3>${esc(PARTY_NAMES[g])}</h3><p>${PARTY_DESC[g]}</p>${g==="wish"&&on>2?`<span class="lim">Зөвхөн 2 хүн</span>`:""}</div><span class="rd">${P.sel===g?I("check"):""}</span></button>`).join("");
   const need=PARTY_MIN[P.sel]||2, wishBad=P.sel==="wish"&&on>2;
   app.innerHTML=`<section class="view party">${topBar("pexit","Гарах")}${iabHTML()}
     <div class="hero" style="text-align:center"><span class="eyebrow">Нэгдсэн өрөө · код</span></div>
@@ -4656,7 +4836,7 @@ function partyCreateView(from, gid){
     app.innerHTML=`<section class="view party">${topBar("mood:"+from, MOODS[from].name)}${iabHTML()}
       <h2 style="font-size:22px;display:flex;align-items:center;gap:10px">${I("users")}Олон утсаар тоглох</h2>
       <p style="margin:0;color:var(--ink-soft)">Нэг өрөө нээгээд найзууд чинь нэг л удаа нэгдэнэ. Дараа нь 6 тоглоомыг код дахин оруулалгүй сольж тоглоно.</p>
-      <div class="panel"><b>Эхний тоглоом</b><div class="pgames g2">${PARTY_GAMES.map(g=>`<button type="button" class="pgame${sel===g?" on":""}" data-psel="${g}" aria-pressed="${sel===g}"><span class="ic">${I(PARTY_IC[g])}</span><div><h3>${esc(PARTY_NAMES[g])}</h3><p>${PARTY_DESC[g]}</p></div><span class="rd">${sel===g?I("check"):""}</span></button>`).join("")}</div></div>
+      <div class="panel"><b>Эхний тоглоом</b><div class="pgames g2">${PARTY_GAMES.map(g=>`<button type="button" class="pgame${sel===g?" on":""}" data-psel="${g}" aria-pressed="${sel===g}"><span class="ic">${gamePiece(g)}</span><div><h3>${esc(PARTY_NAMES[g])}</h3><p>${PARTY_DESC[g]}</p></div><span class="rd">${sel===g?I("check"):""}</span></button>`).join("")}</div></div>
       <div class="panel names"><label for="pName"><b>Таны нэр</b></label><input id="pName" maxlength="16" autocomplete="nickname" value="${esc(partyNameVal())}" placeholder="Нэрээ бич">
         <button type="button" class="btn" id="pHost">Өрөө нээх</button></div>
       <div class="panel"><b>Найзынхаа өрөөнд нэгдэх</b><div class="names"><input id="pCode" class="code-in" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" aria-label="Өрөөний код"></div><button type="button" class="btn ghost" id="pJoin">Нэгдэх</button></div>
