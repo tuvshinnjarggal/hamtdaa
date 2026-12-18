@@ -1,6 +1,6 @@
 /* Хамтдаа service worker: the app shell works offline; the page itself is network-first so updates show up right away. */
-const VERSION = "hamtdaa-v38";
-const SHELL = ["./assets/mark.svg","./assets/night.css","./assets/night-sprite.png","./assets/montserrat-cyrillic.woff2","./assets/montserrat-cyrillic-ext.woff2","./assets/montserrat-latin.woff2","./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./qr.png", "./vendor/supabase.js", "./vendor/qrcode.js"];
+const VERSION = "hamtdaa-v39";
+const SHELL = ["./assets/games.png","./assets/social.png","./assets/mark.svg","./assets/night.css","./assets/night-sprite.png","./assets/montserrat-cyrillic.woff2","./assets/montserrat-cyrillic-ext.woff2","./assets/montserrat-latin.woff2","./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./qr.png", "./vendor/supabase.js", "./vendor/qrcode.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

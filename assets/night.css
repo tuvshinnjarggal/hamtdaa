@@ -109,3 +109,170 @@ body:before{background:none}
   .night-question .ticket-tools{margin-top:auto}
   .night-bonus .prize-link{height:100%}
 }
+
+/* The same art is used in the catalog, lobby and game title. */
+.game-piece{display:inline-block;flex:none;vertical-align:middle;width:48px;aspect-ratio:1;background:url(games.png) no-repeat;background-size:400% 400%;pointer-events:none}
+.game-piece.social{background-image:url(social.png);background-size:300% 300%}
+#app .game .ic:has(.game-piece),#app .pgame .ic:has(.game-piece){background:none!important;width:54px!important;height:54px!important}
+#app .ic .game-piece{display:block;width:100%}
+.catalog .game{align-items:center;gap:14px}
+.catalog .game .chev{color:#c9c4d2}
+.catalog .game p{line-height:1.45;font-size:13px}
+.catalog .night-category h1{letter-spacing:-.045em}
+.catalog .game h3,.night-category h1,.game-title{font-family:var(--display);font-weight:750}
+.prize-link .game-piece{width:44px}
+#app:has(.view:not(.night-home,.catalog)){max-width:546px;padding-block:14px 28px}
+.view:not(.night-home),.gate,.touchpad,.studio,.legal{--glow:#ff86d0;--glow-ink:#230c20;--ink-soft:#c2bfcb;--rim:#33323c;--accent:#f779d1;--tint:#302036;--faint:#a6a3b0;--body:Montserrat,system-ui,sans-serif;font-family:var(--body);letter-spacing:-.015em}
+.view:not(.night-home){gap:16px;min-width:0}
+.view:not(.night-home) :where(input,button,textarea,select){font-family:inherit}
+.view:not(.night-home) .top{min-height:44px;gap:8px}
+.view:not(.night-home) .top .tr{gap:12px;flex:none}
+.view:not(.night-home) .top .snd{background:none;border:none;color:#d1cdd9;width:38px}
+.view:not(.night-home) .top .snd .i{width:21px;height:21px}
+.view:not(.night-home) .top .back,.touchpad .close,.studio .back{min-width:0;max-width:100%;min-height:42px;border:1px solid var(--rim);border-radius:14px;color:#e3e1ea;background:#17171d;font-weight:650;font-size:13px;line-height:1.25;text-align:left}
+.top .back .i{transform:rotate(180deg);width:18px;height:18px}
+.top .back span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-title{display:flex;align-items:center;gap:14px;font-size:clamp(22px,5.7vw,29px);letter-spacing:-.045em;line-height:1.14;margin:4px 0}
+.game-title .game-piece{width:clamp(56px,16vw,78px)}
+.game-title>span:last-child{min-width:0;overflow-wrap:anywhere}
+.view:not(.night-home) :is(h1,h2):not(.game-title){letter-spacing:-.035em}
+.view:not(.night-home) :is(.hero,.qline,.prompt,.word,.mission,.wh-q,.who){overflow-wrap:anywhere}
+.view:not(.night-home) .hero .eyebrow,.stamp,.prizes .stamp{color:#f192d4}
+.view:not(.night-home) .hero h1{font-weight:800}
+.view:not(.night-home) :is(.note,.rules,.panel p,.howto p,.who-line){line-height:1.5}
+.view:not(.night-home) .note:not(.bad){opacity:1;color:#aaa8b6}
+.view:not(.night-home)>p:not([class]){font-size:15px;line-height:1.55}
+.view:not(.night-home)>.rules{list-style:none;padding:0;gap:9px;counter-reset:rule}
+.view:not(.night-home)>.rules li{position:relative;padding:1px 0 1px 33px;counter-increment:rule;min-height:22px}
+.view:not(.night-home)>.rules li:before{content:counter(rule);position:absolute;top:0;left:0;color:#f7a3df;background:#2b1b2a;font-size:12px;font-weight:750;width:23px;height:23px;border-radius:8px;display:grid;place-items:center}
+:is(.view:not(.night-home),.gate,.touchpad,.studio) .btn{border-radius:15px;font-weight:740;letter-spacing:-.022em;min-width:0;line-height:1.25;min-height:48px;overflow-wrap:anywhere}
+:is(.view:not(.night-home),.gate,.touchpad,.studio) .btn:not(.ghost,.soft,.story,.good,.skip,.join){background:var(--flair);color:#fff;border:none}
+.view:not(.night-home) .btn.join{background:var(--flair)!important;color:#fff!important}
+:is(.view:not(.night-home),.gate,.touchpad,.studio) .btn:is(.ghost,.soft,.story,.skip){color:#f3f0f7;background:#27272e;box-shadow:inset 0 0 0 1px #ffffff0b}
+:is(.view:not(.night-home),.gate,.touchpad,.studio) .btn:disabled{opacity:.45}
+.view .row>.btn{padding-inline:12px}
+.view .btn.story .ei,.btn.story .i,.mpopen .i{color:#ff8bd0}
+#app .row{min-width:0}
+.panel,.howto,.gate .panel,.studio-in .pill-btn,.party .prow,.mitem,.view .tdcard{background-color:#18181e;border-color:#32313b;border-radius:18px}
+.panel :is(.panel,.howto){background-color:#111116}
+.panel>label,.stepper>span,.names label,.panel>b,.howto>b{font-size:15px;font-weight:700}
+:is(.names,.prizes,.custom,.book-fields,.pkname,.view,.gate) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea),.view .ai-in,.prizes .book-fields textarea{box-sizing:border-box;min-width:0;color:white;background:#111116;border:1px solid #3b3944;border-radius:13px;font-size:16px;line-height:1.4;padding:12px 13px}
+.names input::placeholder,.view textarea::placeholder,.view input::placeholder{color:#96939f;opacity:1}
+.view :is(input,textarea):focus-visible,.prizes .book-fields textarea:focus{outline:2px solid #ff7bc9;outline-offset:1px}
+.view .names .rm,.view .stepper button{background:#292930;border:1px solid #3c3a45;color:#fff;border-radius:13px;flex:none}
+.view .stepper output{font-weight:800}
+.view .toggle input:checked+.sw,.mprog i,.prizes .step i,.view .swapbar{background:var(--flair)}
+.view .toggle .sw{background-color:#42404e}
+.view .toggle{font-size:14px}
+.view .chip,.studio .chip,.pkname .chip,.touchpad .chip{background:#23232a;border:1px solid #393842;border-radius:13px;font-size:14px;color:#e3e0ea;line-height:1.35;min-height:40px;padding:9px 12px;letter-spacing:-.015em;font-weight:650;box-sizing:border-box}
+.view .tabs,.touchpad .pktabs,.touchpad .pkmodes{background:#19191f!important;border:1px solid #32323a;border-radius:16px;padding:4px}
+.view .tabs button,.touchpad :is(.pktabs,.pkmodes) button{border-radius:12px;min-width:0;font-size:13px;min-height:38px;padding:8px;font-weight:700;line-height:1.25}
+.view .tabs button[aria-selected=true],.touchpad :is(.pktabs,.pkmodes) button[aria-pressed=true]{background:#403048;color:#ffb9e6;box-shadow:inset 0 0 0 1px #d16fbd}
+:is(.view,.studio,.touchpad) .chip[aria-pressed=true],.view .wm.on,.party .pgame.on,.prizes .pick[aria-pressed=true],.prizes .winners button[aria-pressed=true]{border-color:#dc69bb;background:linear-gradient(125deg,#392035,#2c203e);color:#fff;outline:none;box-shadow:inset 0 0 0 1px #ff83c926}
+.view .chip[aria-pressed=true]{color:#ffb2e0}
+.view .chip:focus-visible,.prizes .pick:focus-visible,.prizes .winners button:focus-visible{outline:2px solid white;outline-offset:3px}
+.view .stepper,.view .toggle{gap:10px}
+.view .mpopen{background:#281c30;color:#ffa7da;border-radius:12px;border:1px solid #653859;min-height:40px;padding-inline:14px}
+.view .chips,.wh-names{gap:7px}
+.view .stage{min-height:min(265px,38dvh);padding-block:4px}
+.view .stage .card{max-height:clamp(290px,50dvh,430px);width:100%}
+.card .face,.view .reveal,.view .ai-card,.view .wishcard,.view .mpcard,.view .hu-word,.view .reel,.view .panel:has(>.wh-q),.prizes .ticket{
+  background:radial-gradient(ellipse at 90% 0%,#a53b9821,transparent 57%),linear-gradient(140deg,#1d1923,#151519 78%);
+  border:1px solid #423547;border-radius:23px;box-shadow:inset 0 1px #ffffff08;color:var(--ink)
+}
+.card .back-face{padding:22px;gap:18px;overflow:hidden}
+.card .back-face .kind,.view .ai-card .k{display:flex;align-items:center;gap:9px;font-size:12px;color:#ff9dd9;letter-spacing:.06em;line-height:1.35}
+.card .kind:before{content:"";width:7px;height:7px;border-radius:50%;background:#f843ae;flex:none}
+.card .foot,.view .reel small{color:#c6b8d3;letter-spacing:.01em;gap:8px}
+.card .foot{font-size:12px;border-top:1px solid #ffffff1a;padding-top:15px}
+.card .foot span:first-child{flex:none}
+.card .foot span:last-child{text-align:right}
+.card .back-face .q,.view .ai-card .q,.view .wishcard,.view .wh-q,.view .mission,.view .qline,.view .mpcard .q{font-size:clamp(19px,5.5vw,25px);color:#fff;font-weight:650;line-height:1.36;letter-spacing:-.027em;overflow-wrap:anywhere;text-wrap:pretty}
+.card .back-face .q{overflow:auto;min-height:0}
+.card[data-tone=hot] .kind{color:#ff939f}
+.card[data-tone=hot] .kind:before{background:#ff4967}
+.card[data-tone=hot] .back-face{background:radial-gradient(ellipse at 90% 0%,#a633442f,transparent 70%),#1d151d;border-color:#633347}
+.view .front .game-piece{width:100px}
+.view .front span:not(.game-piece){color:#ddd4ec}
+.view .front .eyebrow{color:#ff96d3!important}
+.view .ai-card .t{color:#fff}
+.view .hero:has(.pct),.view .reveal{padding:24px 14px;min-width:0}
+.view .reveal .word,.view .reveal .who{font-weight:750;line-height:1.15;letter-spacing:-.04em}
+.view .pct,.view .timer,.view .room-code{font-weight:800;color:#ff8bce;font-variant-numeric:tabular-nums}
+.view .timer.low{color:#ff555f}
+.view .hu-word{font-weight:750;line-height:1.18;letter-spacing:-.035em;overflow-wrap:anywhere}
+.view .cat,.view .opt,.view .mitem,.view .phopt,.view .pick,.view .winners button{background:#1b1b21;border:1px solid #34343e;color:white;border-radius:16px;overflow-wrap:anywhere}
+.view .opt.right,.view .mitem[aria-pressed=true]{color:#bcffda;background:#133b31;border-color:#43c08b}
+.view .opt.wrong{color:#ffd6db;background:#481d2d;border-color:#ff607e}
+.view .cat span{color:#fb7dcf}
+.view .bomb{background:radial-gradient(circle,#4c2644,#19151f 70%);box-shadow:0 0 0 2px #fe5fc3,0 0 36px #ab30da21}
+.view .bomb .game-piece{width:75%}
+.view .bone{background:linear-gradient(135deg,#faf8ff,#a7a3bf);color:#211b32;box-shadow:inset 0 -4px 1px #756790}
+.view .bone small{color:#211b32}
+.view .reel{border-radius:18px;min-width:0;overflow-wrap:anywhere}
+.view .reel b{color:#fff}
+.view .dial .arc{fill:#211b2d;stroke:#9e6fa6}
+.view .range{accent-color:#ed50ba}
+.touchpad{background:radial-gradient(ellipse at 50% 10%,#211727,#0a0a0d 67%)}
+.picker-title{display:flex;align-items:center;gap:6px;font-weight:750;position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;pointer-events:none}
+.picker-title .game-piece{width:38px}
+.touchpad .pktabs button,.touchpad .pkmodes button{font-size:12px}
+.touchpad .hint{font-size:15px}
+.touchpad .pkmodes{max-width:calc(100vw - 36px)}
+.prizes .ticket:before,.prizes .ticket:after{display:none}
+.prizes .ticket{gap:14px;margin:0;padding:24px 18px}
+.prizes .ticket .game-piece{width:96px}
+.prizes .ticket p,.prizes .quiet,.view .ai-card p{color:#c8c5d4}
+.prizes .capsule{background:#352138;color:#ffade1}
+.prizes .step{background:#302b3b}
+.prizes .mini button,.book-game .bkSub{color:#f9a2d8}
+.prizes .pick,.prizes .winners button{font-size:16px}
+.prizes .winners button:only-child{font-size:24px}
+.book-game .book-extras,.book-game .uploadCell{background:#201b26;border-color:#48384a}
+.book-game .book-extras summary,.book-game .book-intro .stamp{color:#ffb8e6}
+.book-game .choices button[aria-pressed=true]:before{background:#fff;border-color:#302036;outline-color:#ff8bd4}
+.book-game .folio{letter-spacing:normal}
+.party-select{display:grid;gap:12px}
+.party-select>h3{font-size:16px}
+.party .pgames .pgame{border:1px solid #383641;border-radius:17px;background:#18181e}
+.party .pgames .pgame.on{border:1px solid #ef65c1;background:linear-gradient(135deg,#372038,#211b2c)}
+.party .pgame .rd{border-color:#65606e}
+.party .pgame.on .rd{background:var(--flair);color:white;border-color:transparent}
+.party .pgame .rd .i{color:inherit}
+.party .g2 .pgame{gap:8px;padding:14px;min-height:142px}
+.party .pgame h3{line-height:1.22;font-weight:740;letter-spacing:-.025em;overflow-wrap:anywhere}
+.party .pgame p{line-height:1.37;margin-top:5px}
+.view .pbar .pa,.view .pbar .pb,.view .room-code{color:#ff9bdd}
+.view .pbar .pb{background:#322238}
+.view .dtools,.view .dchat,.view .phrow,.view .mpturn{background-color:#1a191f;border-color:#37353f}
+.view .dtools .dbtn,.view .dbr{border-color:#43404a}
+.view .dtimer{font-weight:750}
+.view .phimg,.view .phgrid img{border-radius:16px}
+@media(max-width:420px){
+  .view:not(.night-home) .top .tr{gap:5px}
+  .view:not(.night-home) .top .tr .wordmark{font-size:15px}
+  .view:not(.night-home) .top .tr .wordmark img{display:none}
+  #app .game .ic:has(.game-piece){width:43px!important;height:43px!important}
+  .catalog .game{gap:10px}
+  .view .panel{padding:15px}
+  .view .row>.btn{font-size:14px;padding-inline:8px}
+  .view .wbtns .btn{font-size:13px;padding-inline:4px}
+  .view .chip{font-size:13px;padding:8px 10px}
+  .party .g2 .pgame{padding:11px;min-height:132px}
+  .view .stepper .ctl{gap:8px}
+  .card .back-face{padding:19px}
+  .view .stepper>span{font-size:14px}
+}
+@media(max-width:360px){
+  .view:not(.night-home) .top .tr .wordmark{font-size:0}
+  .view:not(.night-home) .top .tr .wordmark img{display:block;width:24px}
+  .view .tabs button{font-size:12px;padding:6px}
+  .view .opts,.view .cats,.party .pgames.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .party .pgame .rd{width:18px;height:18px}
+  .view .stepper .ctl{gap:6px}
+  .view .stepper button{width:38px;height:38px}
+  .touchpad .pktabs button,.touchpad .pkmodes button{padding:7px 5px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .view .stage,.view .reveal,.view .front,.view .card,.view .bone,.view .bomb,.view .gaze,.view .prompt,.view .ai-load .sp{animation:none!important;transition:none!important}
+}
