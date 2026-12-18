@@ -1,0 +1,111 @@
+/* Hamtdaa — night */
+@font-face{font-family:Montserrat;src:url(montserrat-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Montserrat;src:url(montserrat-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Montserrat;src:url(montserrat-cyrillic-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0460-052F}
+:root{
+  --night:#0a0a0d;--night-2:#19191e;--pill:#26262d;--hover:#303038;--edge:#ffffff1a;--line:#34343b;
+  --ink:#fafafd;--ink-soft:#bbb9c3;--rose:#fc81cd;--lilac:#c29cfa;--amber:#ffb477;--teal:#81dfcc;--coral:#ff7397;
+  --display:Montserrat,"Manrope",system-ui,sans-serif;--flair:linear-gradient(110deg,#f82bb6 4%,#922fe2 100%);
+}
+body{background:var(--night)}
+body:before{background:none}
+:focus-visible:not(h1){outline:2px solid #ff97d6;outline-offset:3px}
+.brand.wordmark{display:inline-flex;align-items:center;gap:.25em;font:800 18px/1 var(--display);letter-spacing:-.05em;color:white}
+.wordmark img{width:1.35em;display:block}
+#app:has(.night-home){max-width:520px;padding:12px 0 26px}
+.night-home{font-family:var(--display);gap:0;container-type:inline-size}
+.night-home .wordmark{font-size:6.25cqw}
+.night-home .top{min-height:44px}
+.night-home .tr{gap:2px}
+.night-home .top .login,.night-home .top .snd{background:none;border:0;width:44px;height:44px;padding:0;display:grid;place-items:center;color:#d3d1da}
+.night-home .top .login{margin-right:-7px}
+.night-home .top .login span{display:none}
+.night-home .login .i,.night-home .snd .ei .i{width:26px;height:26px;stroke-width:1.6}
+.night-intro{margin-top:6cqw}
+.night-intro h1{margin:0;font:800 12cqw/1.02 var(--display);letter-spacing:-.032em}
+.night-intro h1 span{margin-left:.04em;color:#f425ad}
+.night-actions{display:grid;grid-template-columns:1.29fr 1fr;gap:2.3cqw;margin-top:7cqw}
+.night-actions button{display:flex;align-items:center;justify-content:center;gap:2.2cqw;border-radius:3.5cqw;font-size:max(15px,5cqw);min-height:max(46px,14cqw);font-weight:750;letter-spacing:-.035em;background:#27272e;color:#fff;box-shadow:inset 0 0 0 1px #ffffff0f;padding:0}
+.night-actions button:first-child{background:var(--flair)}
+.night-actions svg,.night-guide svg{width:1.35em;height:1.35em;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+.night-choose{margin-top:8cqw}
+.night-home h2{font:750 5.2cqw/1.18 var(--display);letter-spacing:-.038em;margin:0 0 4cqw}
+.night-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25cqw}
+.night-mood{background:#18181e;border:1px solid #35353d;border-radius:3.6cqw;position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:3cqw 3.6cqw 3.9cqw;gap:1.6cqw;justify-content:space-between;color:white}
+.night-mood b{font-size:4.55cqw;font-weight:750;letter-spacing:-.04em;line-height:1.15;white-space:nowrap}
+.night-mood .i{position:absolute;top:2.75cqw;right:2.8cqw;color:#9897a2;width:6.2cqw;height:6.2cqw;stroke-width:1.7}
+/* Artwork only: each crop is a background sprite; the interface is native HTML. */
+.night-art{display:block;flex:none;width:26cqw;aspect-ratio:232/194;background-image:url(night-sprite.png);background-size:387.07% auto;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.art-couples{background-position:8.11% 47.52%}
+.art-friends{background-position:74.92% 47.52%}
+.art-family{background-position:8.11% 67.85%}
+.art-strangers{background-position:74.92% 67.85%}
+.night-features{margin-top:6.2cqw}
+.night-book{box-sizing:border-box;width:100%;display:flex;gap:1.1em;align-items:center;text-align:left;background:linear-gradient(103deg,#211923,#1d1823);border-radius:1em;padding:.6em 1.1em .6em .9em;color:white;font:600 16px/1.25 var(--display)}
+.night-home .night-book{font-size:max(14px,4.35cqw)}
+.night-book b,.night-book small{display:block}
+.night-book b{font-weight:750;letter-spacing:-.03em;font-size:1.08em}
+.night-book small{color:#bbb6c3;font-size:.87em;margin-top:.25em;font-weight:500;letter-spacing:-.015em}
+.night-book .i{margin-left:auto;stroke-width:2.2;width:1.45em;height:1.45em}
+.art-book{width:5em;aspect-ratio:195/166;background-size:460.51% auto;background-position:7.4% 88.9%;mask-image:radial-gradient(ellipse,#000 52%,transparent 76%)}
+.night-guide{display:flex;align-items:center;justify-content:center;gap:.55em;margin:4cqw auto 0;min-height:44px;color:#e6e3eb;font-size:max(14px,3.85cqw);letter-spacing:-.02em;font-weight:550}
+.night-guide svg{color:#ff9de1;stroke-width:1.6}
+.night-bonus{border-top:1px solid var(--line);padding-top:24px;margin-top:26px;display:grid;gap:12px}
+:is(.night-bonus,.catalog) .prize-link{padding:16px 14px;gap:14px;background:var(--night-2);color:white;border:1px solid var(--edge)}
+:is(.night-bonus,.catalog) .prize-link b{font-weight:700;font-size:16px}
+:is(.night-bonus,.catalog) .prize-link small{color:var(--ink-soft);font-weight:500}
+:is(.night-bonus,.catalog) .prize-link .i:first-child{color:#f585d6;width:26px;height:26px;margin:0 4px}
+.night-question{padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#241929,#17161c)}
+.night-count{color:#e09ee3;letter-spacing:.06em;font-size:12px;font-weight:700;margin-bottom:12px}
+.night-question h2{font-size:20px;line-height:1.3;margin-bottom:4px}
+.night-question p{margin:6px 0 16px;color:var(--ink-soft);font-size:14px}
+.night-question .ticket-tools{padding:12px 0 0;border-top:1px solid var(--line)}
+.night-question .ticket-tools button{font-size:13px;padding-inline:6px}
+.night-question .ticket-tools button:last-child{background:#363040;padding-inline:14px}
+.night-home .homefoot{margin:28px 0 10px}
+.night-home .homefoot .note{max-width:36em}
+.night-home button,.catalog button{transition:filter .16s,transform .16s,border-color .16s}
+@media(hover:hover){
+  :is(.night-mood,.night-book,.night-guide,.night-actions button,.catalog .game,.prize-link):hover{filter:brightness(1.16);transform:translateY(-2px);border-color:#986398!important}
+}
+@media(prefers-reduced-motion:reduce){.night-home button,.catalog button{transition:none}}
+.night-home button:active,.catalog button:active{transform:scale(.978)}
+#app:has(.catalog){max-width:850px}
+.catalog{gap:16px}
+.night-category{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;background:#18181e;border-radius:20px;border:1px solid #34343a}
+.night-category .night-art{width:clamp(75px,20vw,136px)}
+.night-category h1{letter-spacing:-.04em;font-size:clamp(21px,4.5vw,34px);line-height:1.15}
+.night-category p{color:#c0bdc7;margin:6px 0 0;font-size:14px}
+.catalog .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.catalog .game{align-items:flex-start;border-radius:18px!important;background:var(--night-2)!important;gap:12px;padding:16px;border:1px solid var(--edge)!important}
+.catalog .game .ic,.party .pgame .ic{background:#ffffff08!important;color:var(--glow);border-radius:12px;transform:none}
+.catalog .game h3{font-size:16px;color:white}
+.catalog .game p{color:var(--ink-soft);margin-top:6px}
+.catalog .game .chev{align-self:center}
+.catalog .ghead{color:var(--glow)}
+@media(max-width:740px){.catalog .games{grid-template-columns:1fr}}
+@media(max-width:410px){.top .tr .wordmark img{display:none}.top .tr .wordmark{font-size:15px}.top .tr{gap:5px}.catalog .game{padding:13px}}
+@media(min-width:860px){
+  #app:has(.night-home){max-width:1056px;padding-top:32px}
+  .night-home{display:grid;grid-template-columns:1fr 1.05fr;gap:0 7%;align-content:start;align-items:start;flex:0 0 auto}
+  .night-home .top,.night-bonus,.night-home .homefoot{grid-column:1/-1}
+  .night-home .wordmark{font-size:29px}
+  .night-intro{grid-column:1;grid-row:2;margin-top:7cqw}
+  .night-intro h1{font-size:7.25cqw}
+  .night-actions{gap:12px;margin-top:4.25cqw}
+  .night-actions button{min-height:58px;border-radius:16px;gap:10px;font-size:19px}
+  .night-choose{grid-column:2;grid-row:2/4;margin-top:7cqw}
+  .night-choose h2{font-size:2.48cqw;margin-bottom:2cqw}
+  .night-grid{gap:1.45cqw}
+  .night-mood{padding:1.7cqw;gap:1cqw;border-radius:2cqw}
+  .night-mood .night-art{width:12.6cqw}
+  .night-mood b{font-size:2.1cqw}
+  .night-mood .i{width:3cqw;height:3cqw;top:1.35cqw;right:1.3cqw}
+  .night-features{grid-column:1;grid-row:3;margin-top:3.7cqw}
+  .night-home .night-book{font-size:1.8cqw}
+  .night-guide{font-size:16px;margin-top:1.4cqw}
+  .night-bonus{grid-template-columns:1fr 1fr;gap:16px;margin-top:4cqw;padding-top:3cqw}
+  .night-question{grid-column:2;grid-row:1/3;display:flex;flex-direction:column}
+  .night-question .ticket-tools{margin-top:auto}
+  .night-bonus .prize-link{height:100%}
+}
