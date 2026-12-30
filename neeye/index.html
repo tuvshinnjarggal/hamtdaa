@@ -6,10 +6,10 @@
 <!-- An invitation (#KEY) goes straight into the app. The key sits after # so it is never sent to the server. -->
 <script>
 var k=location.hash.slice(1);
-if(/^[a-z0-9]{10}$/.test(k)) location.replace("../#/neeye/"+k);
+if(/^[a-z0-9]{10}$|^[a-z2-9]{22}(\.[0-9a-f]{20})?$/.test(k)) location.replace("../#/neeye/"+k);
 </script>
-<title>Нэгнээ нээе — Юу ярихаа мэдэхгүй байна уу? | Хамтдаа</title>
-<meta name="description" content="Хоёулаа нэг асуултад хариулна. Хариултууд зэрэг нээгдэнэ. Шинэ танил, таалагдсан хүн, хостойгоо линкээр тоглоорой. Бүртгэлгүй, үнэгүй.">
+<title>Нэгнээ нээе — Нэг асуултаас бүх зүйл эхэлж болно | Хамтдаа</title>
+<meta name="description" content="Нэг асуултад хоёулаа хариулна. Хариултууд зэрэг нээгдэж, яриа тэндээс үргэлжилнэ. Шинэ танил, таалагдсан хүн, хостойгоо. Бүртгэлгүй, үнэгүй.">
 <meta name="theme-color" content="#0a0a0d">
 <link rel="canonical" href="https://hamtdaa.app/neeye/">
 <meta property="og:type" content="website">
@@ -25,7 +25,7 @@ if(/^[a-z0-9]{10}$/.test(k)) location.replace("../#/neeye/"+k);
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/night.css?v=40">
+<link rel="stylesheet" href="../assets/night.css?v=41">
 <style>
 body{margin:0;background:#0a0a0d;color:#fafafd;font-family:Montserrat,system-ui,sans-serif}
 main{box-sizing:border-box;max-width:520px;min-height:100dvh;margin:auto;padding:22px 20px 30px;display:flex;flex-direction:column;gap:18px}
@@ -42,13 +42,13 @@ ol{margin:6px 0;padding-left:1.3em;color:#e3e1ea;line-height:1.55;display:grid;g
 <main>
   <a class="logo" href="../"><img src="../assets/mark.svg" alt="">hamtdaa</a>
   <h1>Нэгнээ нээе</h1>
-  <p>Юу ярихаа мэдэхгүй байна уу? Хоёулаа нэг асуултад хариулна. Хариултууд зэрэг нээгдэнэ.</p>
+  <p>Нэг асуултаас бүх зүйл эхэлж болно. Хоёр хариулт зэрэг нээгдэж, яриа тэндээс үргэлжилнэ.</p>
   <ol>
-    <li>Нэрээ бичээд линкээ явуул.</li>
-    <li>Нөгөө хүн чинь бүртгэлгүй орж, ижил асуултад хариулна.</li>
-    <li>Гурван асуулт тутамд илүү гүнзгий рүү орох эсэхээ хоёулаа шийднэ.</li>
+    <li>Нэг асуултад хариулаад линкээ явуул.</li>
+    <li>Нөгөө хүн чинь бүртгэлгүй орж, ижил асуултад хариулна. Нэг цагт байх албагүй.</li>
+    <li>Хариултынхаа доор шууд чатлаарай. Яриа зогсвол дараагийн асуултаа гарга.</li>
   </ol>
-  <a class="go" href="../#/neeye">Тоглох</a>
+  <a class="go" href="../#/neeye">Асуултаа үзэх</a>
   <a class="more" href="../">Бусад тоглоом үзэх</a>
 </main>
 </body>

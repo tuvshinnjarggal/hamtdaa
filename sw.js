@@ -1,6 +1,6 @@
 /* Хамтдаа service worker: the app shell works offline; the page itself is network-first so updates show up right away. */
-const VERSION = "hamtdaa-v40";
-const SHELL = ["./assets/games.png","./assets/social.png","./assets/mark.svg","./assets/night.css?v=40","./assets/night-sprite.png","./assets/montserrat-cyrillic.woff2","./assets/montserrat-cyrillic-ext.woff2","./assets/montserrat-latin.woff2","./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./qr.png", "./vendor/supabase.js", "./vendor/qrcode.js"];
+const VERSION = "hamtdaa-v41";
+const SHELL = ["./assets/games.png","./assets/social.png","./assets/mark.svg","./assets/night.css?v=41","./assets/night-sprite.png","./assets/montserrat-cyrillic.woff2","./assets/montserrat-cyrillic-ext.woff2","./assets/montserrat-latin.woff2","./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./qr.png", "./vendor/supabase.js", "./vendor/qrcode.js"];
 
 const shellPage = url => { const base = new URL("./", self.location).pathname; return url.pathname === base || url.pathname === base + "index.html"; };
 
