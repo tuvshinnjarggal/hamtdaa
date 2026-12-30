@@ -33,6 +33,11 @@ create table if not exists public.ny_items (
 );
 create unique index if not exists ny_items_cid on public.ny_items (room, cid);
 
+-- V3
+alter table public.ny_rooms add column if not exists sk int[] not null default '{}';     -- сольсон асуултууд, дахин гарахгүй
+alter table public.ny_rooms add column if not exists x0 boolean not null default false;  -- тасалбарыг нөгөө хүн нь авсан эсэх
+alter table public.ny_rooms add column if not exists x1 boolean not null default false;
+
 alter table public.ny_rooms enable row level security;
 alter table public.ny_items enable row level security;
 revoke all on public.ny_rooms, public.ny_items from anon, authenticated;
@@ -45,7 +50,7 @@ $$ select q between 100 and 199 or (q between 200 and 299 and (r.o0 & r.o1 & 2) 
 
 -- Нэг суудлаас харагдах байдал. Нөгөө хүний хариулт хоёулаа хариулсны дараа л гарна.
 create or replace function public.ny_view(r public.ny_rooms, s int, since int) returns jsonb language sql stable set search_path = '' as $$
-  select jsonb_build_object('rev',r.rev,'seat',s,'n',jsonb_build_array(r.n0,r.n1),'opt',case s when 0 then r.o0 else r.o1 end,'both',r.o0 & r.o1,'items',
+  select jsonb_build_object('rev',r.rev,'seat',s,'n',jsonb_build_array(r.n0,r.n1),'opt',case s when 0 then r.o0 else r.o1 end,'both',r.o0 & r.o1,'sk',to_jsonb(r.sk),'items',
     coalesce((select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('n',i.n,'v',i.rev,'k',i.k,'by',i.by,'q',i.q,'b',i.b,'at',floor(extract(epoch from i.at)*1000),
       'a',case s when 0 then i.a0 else i.a1 end,
       'od',(case s when 0 then i.a1 else i.a0 end) is not null,
@@ -91,12 +96,21 @@ begin
   if coalesce(length(p_token),0) not between 16 and 64 then return '{"e":"bad"}'; end if;
   select * into r from public.ny_rooms where id=p_room and seen >= now()-interval '7 days' for update;
   if not found then return '{"e":"gone"}'; end if;
+  delete from public.ny_rooms where id in (select id from public.ny_rooms where seen < now()-interval '7 days' limit 50);
   s := public.ny_seat(r,p_token); h := public.ny_hash(p_token);
   if s is not null then return public.ny_view(r,s,0); end if;
-  if p_ticket is not null and p_ticket = r.k0 then
-    update public.ny_rooms set t0=h, k0=null, seen=now() where id=r.id returning * into r; return public.ny_view(r,0,0);
-  elsif p_ticket is not null and p_ticket = r.k1 then
-    update public.ny_rooms set t1=h, k1=null, seen=now() where id=r.id returning * into r; return public.ny_view(r,1,0);
+  if p_ticket is not null and p_ticket in (r.k0,r.k1) then
+    s := case when p_ticket = r.k0 then 0 else 1 end;
+    -- Тасалбарыг нөгөө хүн нь авсан бол тэр өөрөө энэ суудалд орж болзошгүй.
+    -- Тиймээс хараахан нээгдээгүй хариулт болон ганцаараа өгсөн зөвшөөрлийг арилгана.
+    if (case s when 0 then r.x0 else r.x1 end) then
+      update public.ny_items x set rev=r.rev+1, a0=case when s=0 then null else x.a0 end, a1=case when s=1 then null else x.a1 end
+        where x.room=r.id and x.k='q' and (x.a0 is null) <> (x.a1 is null) and (case s when 0 then x.a0 else x.a1 end) is not null;
+      update public.ny_rooms set o0=case when s=0 then o0 & o1 else o0 end, o1=case when s=1 then o1 & o0 else o1 end where id=r.id;
+    end if;
+    update public.ny_rooms set t0=case when s=0 then h else t0 end, t1=case when s=1 then h else t1 end,
+      k0=case when s=0 then null else k0 end, k1=case when s=1 then null else k1 end, rev=rev+1, seen=now() where id=r.id returning * into r;
+    return public.ny_view(r,s,0);
   end if;
   if r.t1 is not null then return '{"e":"full"}'; end if;
   if coalesce(length(p_name),0) not between 1 and 300 then return '{"e":"bad"}'; end if;
@@ -127,8 +141,12 @@ begin
   if p_op='tick' then
     if p->>'w'='me' then v := s; else v := 1-s; end if;
     if v=1 and r.t1 is null then return '{"e":"bad"}'; end if;
-    tk := coalesce(case v when 0 then r.k0 else r.k1 end, left(replace(gen_random_uuid()::text,'-',''),20));
-    update public.ny_rooms set k0=case v when 0 then tk else k0 end, k1=case v when 1 then tk else k1 end where id=r.id returning * into r;
+    -- нөгөө хүний авсан тасалбарыг эзэн нь өөрөө авсан гэж андуурахгүйн тулд эзэн нь авбал шинийг гаргана
+    tk := case when v=s and (case v when 0 then r.x0 else r.x1 end) then null else case v when 0 then r.k0 else r.k1 end end;
+    if v<>s and tk is not null and not (case v when 0 then r.x0 else r.x1 end) then tk := null; end if;
+    tk := coalesce(tk, left(replace(gen_random_uuid()::text,'-',''),20));
+    update public.ny_rooms set k0=case v when 0 then tk else k0 end, k1=case v when 1 then tk else k1 end,
+      x0=case v when 0 then v<>s else x0 end, x1=case v when 1 then v<>s else x1 end where id=r.id returning * into r;
     return public.ny_view(r,s,coalesce(p_since,0)) || jsonb_build_object('tk',tk);
   end if;
 
@@ -140,16 +158,21 @@ begin
       if coalesce(length(p->>'b'),0) not between 1 and 4000 then return '{"e":"bad"}'; end if;
       insert into public.ny_items(room,n,rev,k,by,b,cid) values (r.id,r.nn+1,r.rev+1,'m',s,p->>'b',txt);
     else
-      v := (p->>'q')::int; if v is null or not public.ny_level(r,v) then return '{"e":"lock"}'; end if;
-      if exists (select 1 from public.ny_items x where x.room=r.id and x.k='q' and (x.a0 is null or x.a1 is null)) then return public.ny_view(r,s,coalesce(p_since,0)); end if;
-      insert into public.ny_items(room,n,rev,k,by,q,cid) values (r.id,r.nn+1,r.rev+1,'q',s,v,txt);
+      v := (p->>'q')::int;
+      if v=0 then      -- өөрийнх нь бичсэн, шифрлэсэн асуулт
+        if r.t1 is null or coalesce(length(p->>'b'),0) not between 1 and 1800 then return '{"e":"bad"}'; end if;
+      elsif v is null or not public.ny_level(r,v) then return '{"e":"lock"}'; end if;
+      -- хариулаагүй асуулт гурваас олон болохгүй, нэг асуулт хоёр удаа гарахгүй
+      if (select count(*) from public.ny_items x where x.room=r.id and x.k='q' and (x.a0 is null or x.a1 is null)) >= 3
+        or (v>0 and exists (select 1 from public.ny_items x where x.room=r.id and x.k='q' and x.q=v)) then return public.ny_view(r,s,coalesce(p_since,0)); end if;
+      insert into public.ny_items(room,n,rev,k,by,q,b,cid) values (r.id,r.nn+1,r.rev+1,'q',s,v,case when v=0 then p->>'b' end,txt);
     end if;
     update public.ny_rooms set nn=nn+1 where id=r.id;
     if r.nn > 1500 then delete from public.ny_items x where x.room=r.id and x.n <= r.nn-1500; end if;
 
   elsif p_op in ('ans','skip','rx') then
     n_ := (p->>'n')::int;
-    select * into i from public.ny_items x where x.room=r.id and x.n=n_ and x.k='q';
+    select * into i from public.ny_items x where x.room=r.id and x.n=n_ and (x.k='q' or (p_op='rx' and x.k='m'));
     if not found then return '{"e":"bad"}'; end if;
     if p_op='ans' then
       if coalesce(length(p->>'a'),0) not between 1 and 1800 then return '{"e":"bad"}'; end if;
@@ -158,10 +181,12 @@ begin
       update public.ny_items x set rev=r.rev+1, a0=case s when 0 then p->>'a' else x.a0 end, a1=case s when 1 then p->>'a' else x.a1 end where x.room=r.id and x.n=n_;
     elsif p_op='skip' then
       v := (p->>'nq')::int; if v is null or r.t1 is null or not public.ny_level(r,v) then return '{"e":"lock"}'; end if;
-      if i.q is distinct from (p->>'q')::int or (i.a0 is not null and i.a1 is not null) then return public.ny_view(r,s,coalesce(p_since,0)); end if;
-      update public.ny_items x set rev=r.rev+1, q=v, a0=null, a1=null where x.room=r.id and x.n=n_;
+      if i.q is distinct from (p->>'q')::int or (i.a0 is not null and i.a1 is not null)
+        or exists (select 1 from public.ny_items x where x.room=r.id and x.k='q' and x.q=v) then return public.ny_view(r,s,coalesce(p_since,0)); end if;
+      update public.ny_items x set rev=r.rev+1, q=v, b=null, a0=null, a1=null where x.room=r.id and x.n=n_;
+      if i.q>0 then update public.ny_rooms set sk=array_append(sk,i.q) where id=r.id and not (i.q = any(sk)) and cardinality(sk)<300; end if;
     else
-      if i.a0 is null or i.a1 is null or coalesce(p->>'r','') !~ '^[a-e]?$' then return '{"e":"bad"}'; end if;
+      if (i.k='q' and (i.a0 is null or i.a1 is null)) or (i.k='m' and i."by"=s) or coalesce(p->>'r','') !~ '^[a-h]?$' then return '{"e":"bad"}'; end if;
       txt := nullif(p->>'r','');
       update public.ny_items x set rev=r.rev+1, r0=case s when 0 then txt else x.r0 end, r1=case s when 1 then txt else x.r1 end where x.room=r.id and x.n=n_;
     end if;
@@ -181,6 +206,20 @@ begin
   return public.ny_view(r,s,coalesce(p_since,0));
 end $$;
 
+-- Устгал үнэхээр ажиллаж байгааг шалгах: хугацаа нь дууссан ч үлдсэн өрөөний тоо, цагийн ажлын төлөв. Хувийн мэдээлэл буцаахгүй.
+create or replace function public.ny_health() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare c boolean := false; j text;
+begin
+  begin
+    execute 'select exists (select 1 from cron.job where jobname=''ny-clean'' and active)' into c;
+    execute 'select status from cron.job_run_details d join cron.job b using (jobid) where b.jobname=''ny-clean'' order by d.start_time desc limit 1' into j;
+  exception when others then null; end;
+  return jsonb_build_object('v',3,'hourly',c,'last',j,'late',(select count(*) from public.ny_rooms where seen < now()-interval '7 days 2 hours'));
+end $$;
+revoke all on function public.ny_health() from public;
+grant execute on function public.ny_health() to anon, authenticated;
+
 revoke all on function public.ny_hash(text), public.ny_level(public.ny_rooms,int), public.ny_view(public.ny_rooms,int,int), public.ny_seat(public.ny_rooms,text) from public, anon, authenticated;
 revoke all on function public.ny_new(text,text,text,int,text), public.ny_peek(text,text), public.ny_join(text,text,text,text), public.ny_get(text,text,int), public.ny_do(text,text,int,text,jsonb) from public;
 grant execute on function public.ny_new(text,text,text,int,text), public.ny_peek(text,text), public.ny_join(text,text,text,text), public.ny_get(text,text,int), public.ny_do(text,text,int,text,jsonb) to anon, authenticated;
@@ -192,4 +231,4 @@ do $$ begin
 exception when others then raise notice 'pg_cron: %', sqlerrm; end $$;
 
 notify pgrst, 'reload schema';
-select 'Бэлэн' as "Нэгнээ нээе", case when exists (select 1 from pg_extension where extname='pg_cron') then 'цаг тутам' else 'шинэ өрөө нээгдэх бүрд' end as "Хуучин яриаг устгах";
+select 'V3 бэлэн' as "Нэгнээ нээе", case when exists (select 1 from pg_extension where extname='pg_cron') then 'цаг тутам' else 'шинэ өрөө нээгдэх бүрд' end as "Хуучин яриаг устгах";
