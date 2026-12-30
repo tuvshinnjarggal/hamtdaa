@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Найзуудтайгаа тоглож, хосын ном бүтээж, гэр бүлээрээ хөгжилдөөрэй. Нэг утсаар эсвэл өрөөний кодоор бүртгэлгүй тоглоно.">
-<title>Хамтдаа — Найзууд, хосууд, гэр бүлийн монгол тоглоомууд</title>
+<meta name="description" content="Юу ярихаа мэдэхгүй байна уу? Нэг асуултад хоёулаа хариулж, нэгнээ нээ. Хосууд, найзууд, гэр бүл, шинэ танилуудад зориулсан монгол тоглоомууд. Бүртгэлгүй.">
+<title>Хамтдаа — Хүмүүсийг ойртуулдаг яриа, тоглоом</title>
 <meta name="theme-color" content="#0a0a0d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Хамтдаа">
 <meta property="og:locale" content="mn_MN">
-<meta property="og:title" content="Хамтдаа — Найзууд, хосууд, гэр бүлийн монгол тоглоомууд">
-<meta property="og:description" content="Найзуудтайгаа тоглож, хосын ном бүтээж, гэр бүлээрээ хөгжилдөөрэй. Нэг утсаар эсвэл өрөөний кодоор бүртгэлгүй тоглоно.">
+<meta property="og:title" content="Хамтдаа — Хүмүүсийг ойртуулдаг яриа, тоглоом">
+<meta property="og:description" content="Юу ярихаа мэдэхгүй байна уу? Нэг асуултад хоёулаа хариулж, нэгнээ нээ. Хосууд, найзууд, гэр бүл, шинэ танилуудад зориулсан монгол тоглоомууд. Бүртгэлгүй.">
 <link rel="canonical" href="https://hamtdaa.app/">
 <meta property="og:url" content="https://hamtdaa.app/">
 <meta property="og:image" content="https://hamtdaa.app/og-image.jpg?v=37">
@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Хамтдаа — 20+ монгол тоглоом. Нэг утас, олон хүн.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Хамтдаа — Найзууд, хосууд, гэр бүлийн монгол тоглоомууд">
-<meta name="twitter:description" content="Найзуудтайгаа тоглож, хосын ном бүтээж, гэр бүлээрээ хөгжилдөөрэй. Нэг утсаар эсвэл өрөөний кодоор бүртгэлгүй тоглоно.">
+<meta name="twitter:title" content="Хамтдаа — Хүмүүсийг ойртуулдаг яриа, тоглоом">
+<meta name="twitter:description" content="Юу ярихаа мэдэхгүй байна уу? Нэг асуултад хоёулаа хариулж, нэгнээ нээ. Хосууд, найзууд, гэр бүл, шинэ танилуудад зориулсан монгол тоглоомууд. Бүртгэлгүй.">
 <meta name="twitter:image" content="https://hamtdaa.app/og-image.jpg?v=37">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -38,18 +38,19 @@ function takeBookInvite(){
   return data || "invalid";
 }
 let pendingBookInvite=takeBookInvite();
+const cleanHash=()=>location.hash.replace(/^#\/neeye\/.+/,"#/neeye/room");   // invitation keys stay out of analytics
 window.GA_ID = "G-4BQTKPVZE0";
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
 (function(){ let n=0; const seen={};
   function report(msg){ try{ msg=String(msg||"unknown").slice(0,150); if(seen[msg]||n>=10) return; seen[msg]=1; n++;
-    if(typeof gtag==="function") gtag("event","app_error",{error_message:msg, page:location.hash||"#/"}); }catch(e){} }
+    if(typeof gtag==="function") gtag("event","app_error",{error_message:msg, page:cleanHash()||"#/"}); }catch(e){} }
   window.addEventListener("error", e=>{ if(!e||!e.message) return; report(e.message+(e.lineno?" @"+e.lineno+":"+(e.colno||0):"")); });
   window.addEventListener("unhandledrejection", e=>{ const r=e&&e.reason; report("promise: "+((r&&(r.message||r.name))||r)); });
 })();
 if(/^G-[A-Z0-9]+$/.test(GA_ID)){
   const s=document.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID; document.head.appendChild(s);
-  gtag("js", new Date()); gtag("config", GA_ID, {page_location:location.href, page_path:location.pathname+location.hash, page_title:document.title});
+  gtag("js", new Date()); gtag("config", GA_ID, {page_location:location.origin+location.pathname+location.search+cleanHash(), page_path:location.pathname+cleanHash(), page_title:document.title});
 }
 </script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -779,7 +780,7 @@ body.inparty .room-code,body.inparty .qrbox,body.inparty #rmShare,body.inparty #
 .folio .days{font-weight:800;font-size:21px}
 </style>
 
-<link rel="stylesheet" href="assets/night.css">
+<link rel="stylesheet" href="assets/night.css?v=40">
 </head>
 <body>
 <div id="app"></div>
@@ -914,12 +915,13 @@ new MutationObserver(ms=>{ for(const m of ms){ if(m.type==="characterData"){ con
 /* Story canvas: text never carries emoji either. */
 (()=>{ const P=CanvasRenderingContext2D.prototype, f=P.fillText, mt=P.measureText; P.fillText=function(t,...a){ return f.call(this, noEmo(t), ...a); }; P.measureText=function(t){ return mt.call(this, noEmo(t)); }; })();
 const MOODS = {
-  couples:{name:"Хосуудын орой", ic:"💞", c:"var(--rose)", bg:"#2B141B", sub:"Дулаан, ойртуулах яриа", games:["nandin","spicy","wheel","match","wish","wave","picker"], desc:{wave:"Нэг нь нууц цэгийг хараад ганц үгээр санаа өгнө, нөгөө нь зүүг тааруулна. Хэр нэг долгион дээр байгаагаа шалгаарай.", picker:"Хоёулаа дэлгэц дээр хуруугаа тавь. Утас хэн нь эхлэхийг сонгох эсвэл Үнэн үү, Зориг уу асууна."}},
+  couples:{name:"Хосуудын орой", ic:"💞", c:"var(--rose)", bg:"#2B141B", sub:"Дулаан, ойртуулах яриа", games:["neeye","nandin","spicy","wheel","match","wish","wave","picker"], desc:{wave:"Нэг нь нууц цэгийг хараад ганц үгээр санаа өгнө, нөгөө нь зүүг тааруулна. Хэр нэг долгион дээр байгаагаа шалгаарай.", picker:"Хоёулаа дэлгэц дээр хуруугаа тавь. Утас хэн нь эхлэхийг сонгох эсвэл Үнэн үү, Зориг уу асууна."}},
   friends:{name:"Найзуудын цугларалт", ic:"🎉", c:"var(--amber)", bg:"#261F10", sub:"Инээд, өрсөлдөөн, сэжиг", games:["room","photo","draw","whisper","neverDeck","bomb","spy","headsup","missions","wave","picker","shagai"], groups:[["Олон утсаар · Өрөөний код",["room","photo","draw"]],["Нэг утсаар дамжуулах",["whisper","neverDeck","bomb","spy","headsup","missions","wave","picker"]],["Уламжлалт тоглоом",["shagai"]]]},
   family:{name:"Гэр бүл, хүүхдүүд", ic:"🏡", c:"var(--teal)", bg:"#11241A", sub:"Бүх насныханд хөгжилтэй", games:["familyDeck","bomb","charades","picker","draw","photo","shagai"], groups:[["Нэг утсаар дамжуулах",["familyDeck","bomb","charades","picker"]],["Олон утсаар · Өрөөний код",["draw","photo"]],["Уламжлалт тоглоом",["shagai"]]], desc:{picker:"Бүгд дэлгэц дээр хуруугаа тавь. Утас хэн эхлэхийг сонгох эсвэл хоёр баг болгон хуваана."}},
-  strangers:{name:"Шинэ танилууд", ic:"🤝", c:"var(--lilac)", bg:"#111F2E", sub:"Мөс хайлуулах асуултууд", games:["iceDeck","missions","picker"]},
+  strangers:{name:"Шинэ танилууд", ic:"🤝", c:"var(--lilac)", bg:"#111F2E", sub:"Мөс хайлуулах асуултууд", games:["neeye","iceDeck","missions","picker"]},
 };
 const GAMES = {
+  neeye:{name:"Нэгнээ нээе", ic:"💞", desc:"Хоёр утсаар: хоёулаа ижил асуултад хариулна, хариултууд зэрэг нээгдэнэ. Линкээр урина, бүртгэлгүй.", tag:"Шинэ", tag2:"2 утас"},
   room:{name:"Хэн нь вэ?", ic:"🗳️", desc:"Олон утсаар: асуулт бүх утсан дээр зэрэг гарч, хүн бүр нууцаар санал өгнө. Хэн хэдэн санал авсан нь бүгдэд зэрэг илэрнэ.", tag:"Шинэ", tag2:"Олон утас"},
   ai:{name:"AI Хувийн багц", ic:"✨", desc:"Нэрс, бүлгийнхээ онцлогийг бич. AI зөвхөн танай бүлэгт зориулсан 15 карт зохионо.", tag:"AI"},
   photo:{name:"Зураг таах рулет", ic:"📸", desc:"Олон утсаар: хүн бүр утаснаасаа хэдэн зураг сонгоно. Зураг бүх утсан дээр 8 секунд гарахад хэнийх болохыг хамгийн хурдан таасан нь ялна. Зураг серверт хадгалагдахгүй.", tag:"Шинэ", tag2:"Олон утас"},
@@ -1726,7 +1728,7 @@ const gameArt = [
   ["iceDeck","neverDeck","familyDeck","headsup","missions","shagai","ai","couplesDeck","join"]
 ];
 function gamePiece(id){
-  const key=({never:"neverDeck",tod:"spicy",guide:"ai"})[id]||id;
+  const key=({never:"neverDeck",tod:"spicy",guide:"ai",neeye:"couplesDeck"})[id]||id;
   const sheet=gameArt[0].includes(key)?0:1,cell=gameArt[sheet].indexOf(key);
   if(cell<0)return I("sparkles");
   const size=sheet?3:4;
@@ -1743,10 +1745,11 @@ function home(){
   app.innerHTML = `<section class="view night-home">
     <div class="top">${wordmark()}<div class="tr">${sndBtn()}${authBtn()}</div></div>
     <div class="night-intro">
-      <h1>Өнөө орой<br>яах уу<span>?</span></h1>
+      <h1>Юу ярихаа мэдэхгүй байна уу<span>?</span></h1>
+      <p>Хоёулаа нэг асуултад хариулна. Хариултууд зэрэг нээгдэнэ.</p>
       <div class="night-actions">
-        <button data-go-hash="#/party/room/friends" data-hcta="create"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Өрөө нээх</button>
-        <button data-go-hash="#/room" data-hcta="join"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5Q3 3 5 3H8M16 3h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3"/></svg>Нэгдэх</button>
+        <button data-go-hash="#/neeye" data-hcta="neeye">Нэгнээ нээе</button>
+        <button data-go-hash="#/room" data-hcta="join">Кодоор нэгдэх</button>
       </div>
     </div>
     <div class="night-choose">
@@ -1796,7 +1799,7 @@ function mood(k){
   stopTimer(); const m = MOODS[k]; setGlow(m.c);
   app.innerHTML = `<section class="view catalog">${topBar("home","Нүүр")}
     <div class="night-category"><div><h1>${m.name}</h1><p>${m.sub}</p></div>${moodArt(k)}</div>
-    ${k==="friends"?prizeLink():k==="couples"?bookLink():""}
+    ${k==="friends"?`<button class="btn night-room" data-go-hash="#/party/room/friends" data-hcta="create">${I("users")}<span>Өрөө нээх</span></button>`+prizeLink():k==="couples"?bookLink():""}
     ${(k==="couples"||k==="friends")?stakesPanel():""}
     ${(m.groups||[[null,m.games]]).map(([title,ids])=>`${title?`<h4 class="ghead">${title}</h4>`:""}<div class="games">${ids.map(g=>{const G=GAMES[g];return `
       <button class="game" data-game="${g}" data-from="${k}"><span class="ic">${gamePiece(g)}</span><div><h3>${G.name}${tagsHTML(G)}</h3><p>${(m.desc&&m.desc[g])||G.desc}</p></div><span class="chev" aria-hidden="true">${I("chev")}</span></button>`}).join("")}
@@ -3370,6 +3373,8 @@ function privacy(){
       <h3>Өрөөний тоглоом</h3>
       <p>«Хэн нь вэ?», «Утасны зураач», «Зураг таах рулет» өрөөнд таны бичсэн нэр, санал, зурсан зураг, таамаг Supabase Realtime-аар зөвхөн тухайн өрөөний утаснууд руу шууд дамжина. Өрөө хаагдахад устах ба өгөгдлийн санд хадгалагдахгүй. «Хэн нь вэ?»-д хэн хэнд санал өгсөн нь дэлгэц дээр харагдахгүй.</p>
       <p>«Зураг таах рулет»-д сонгосон зургууд утсан дээрээ жижигрээд (400px) зөвхөн өөрийн ээлж ирэхэд нэг нэгээр нь өрөөний бусад утас руу дамжина. Манай серверт ч, Story зурагт ч хадгалагдахгүй, тоглоом дуусахад санах ойгоос устна. Нэвтэрсэн бол таны профайл зураг өрөөний бусад тоглогчдод харагдана.</p>
+      <h3>Нэгнээ нээе</h3>
+      <p>Бичсэн хариулт чинь нөгөө хүн бас хариулсны дараа л түүний утас руу илгээгдэнэ. Хариулт Supabase Realtime-аар дамжин өнгөрөх ба манай өгөгдлийн санд хадгалагдахгүй. Тоглолтоо үргэлжлүүлж болохын тулд нэр, одоогийн хариулт, явц чинь зөвхөн хоёр хүний утсан дээр 24 цаг хүртэл үлдэнэ. Урилгын линктэй хүн орж чадах тул линкээ зөвхөн тоглох хүндээ явуулаарай.</p>
       <h3>Асуулт санал болгох</h3>
       <p>«Асуулт, шийтгэл санал болгох» цонхоор, эсвэл өөрийн асуулт нэмэхдээ «хуваалцах»-ыг чагталсан үед тэр бичвэр (ангилал, тоглоомын нэртэй) манай Supabase өгөгдлийн санд хадгалагдана. Бид шалгаад тоглоомдоо нэмж болно. Хэн бичсэнийг хадгалахгүй тул хувийн мэдээлэл, нэр бүү бич.</p>
       <h3>Аналитик</h3>
@@ -4665,10 +4670,292 @@ new MutationObserver(()=>{
   b.textContent="Өөр тоглоом сонгох (Өрөөндөө үлдэх)"; again.after(b);
 }).observe(app,{childList:true, subtree:true});
 
+/* ---------- Нэгнээ нээе: two phones, one question, both answers open together ----------
+   Peer to peer over Realtime channel neeye:KEY. There is no host logic: both phones hold the same step state S and the one that is ahead wins,
+   so a reload, a late guest or a lost message heals itself. An answer leaves the phone only after the other side has also answered. */
+const NY_Q = [
+  [["Өдөржин чатлах уу, арван минут залгаж ярих уу?", "Чи хэнтэй хамгийн удаан утсаар ярьдаг вэ?", ["Өдөржин чатлах", "Арван минут залгаж ярих"]],
+    ["Бүгдийг нь төлөвлөсөн аялал уу, замаараа шийдээд явдаг аялал уу?", "Төлөвлөснөөр болоогүй ч гоё болсон аялал бий юу?", ["Бүгдийг нь төлөвлөсөн аялал", "Замаараа шийдээд явдаг аялал"]],
+    ["Олон хүнтэй үдэшлэг үү, хоёр гурван найзтайгаа суух уу?", "Тийм үед чи их ярьдаг уу, сонсдог уу?", ["Олон хүнтэй үдэшлэг", "Хоёр гурван найзтайгаа суух"]],
+    ["Кино театр уу, гэртээ хөнжилтэйгөө кино үзэх үү?", "Киноны дундуур ярьдаг хүнд чи дургүйцдэг үү?", ["Кино театр", "Гэртээ хөнжилтэйгөө"]],
+    ["Мессежид шууд хариулдаг уу, дараа хариулъя гээд мартчихдаг уу?", "Удаан хариу ирэхгүй бол чи юу гэж боддог вэ?", ["Шууд хариулдаг", "Дараа гээд мартчихдаг"]],
+    ["Дуртай зүйлээ давтаж хийх үү, үргэлж шинийг турших уу?", "Хамгийн олон удаа давтсан зүйл чинь юу вэ?", ["Дуртай зүйлээ давтах", "Шинийг турших"]],
+    ["Хэнтэй ч уулзахгүй, юу ч амлаагүй өдөр таарвал чи яаж өнгөрөөх вэ?", "Ийм өдөр чамд сүүлд хэзээ таарсан бэ?"],
+    ["Чамайг хамгийн амархан инээлгэдэг зүйл юу вэ?", "Зохисгүй үед инээд чинь хүрч байсан уу?"],
+    ["Яг одоо онгоцонд суучихсан байвал хаана буумаар байна?", "Буугаад хамгийн түрүүнд юу хийх вэ?"],
+    ["Сүүлийн үед давтаж сонсоод байгаа дуу чинь юу вэ?", "Энэ дуу чамд юуг санагдуулдаг вэ?"],
+    ["Чи юуны тухай хэдэн цаг ч ярьж чадах вэ?", "Яаж сонирхож эхэлсэн бэ?"],
+    ["Утсандаа хамгийн сүүлд авсан гоё зураг чинь юуны зураг вэ?", "Тэр үед юу болж байсан бэ?"],
+    ["Шинэ хүнтэй анх уулзахдаа чи ямар болчихдог вэ?", "Одоо яг ямар байна?"],
+    ["Бусдад хачин санагддаг ч чиний их дуртай зүйл юу вэ?", "Намайг уриад хамт үзүүлэх үү?"],
+    ["Өдрийг чинь шууд гоё болгочихдог жижигхэн зүйл юу вэ?", "Өнөөдөр тийм юм болсон уу?"],
+    ["Хотдоо байнга очдог дуртай газар чинь хаана вэ?", "Тэнд юу нь чамд таалагддаг вэ?"],
+    ["Чиний хамгийн сайн хийдэг хоол юу вэ? Бэлэн гоймон ч тооцно.", "Хэн хамгийн их магтсан бэ?"],
+    ["Бүгд гоё гээд байдаг ч чамд таалагддаггүй зүйл юу вэ?", "Би дуртай гэвэл намайг ятгах уу?"],
+    ["Найзууд чинь чамаас ихэвчлэн юуны талаар зөвлөгөө авдаг вэ?", "Чи өөрөө тэр зөвлөгөөгөө дагадаг уу?"],
+    ["Чамд тохиолдсон хамгийн инээдтэй андуурал юу байсан бэ?", "Тэр үед чи яаж мултарсан бэ?"]],
+  [["Бага насны чинь хамгийн сайхан дурсамж юу вэ?", "Тэр дурсамжид хэн хэн байдаг вэ?"],
+    ["Чи ямар үед хамгийн өөрийнхөөрөө байдаг вэ?", "Хэний дэргэд тийм байж чаддаг вэ?"],
+    ["Хүмүүс чиний талаар юуг буруу ойлгодог гэж боддог вэ?", "Би ч бас тэгж бодсон болов уу?"],
+    ["Багадаа чи хэнтэй адилхан болохыг хүсдэг байсан бэ?", "Одоо ч тэгж боддог уу?"],
+    ["Хэцүү өдрийн дараа чи ганцаараа баймаар болдог уу, хэн нэгэнтэй ярьмаар болдог уу?", "Тэр үед юу хамгийн их тусалдаг вэ?"],
+    ["Сүүлийн хоёр жилд чи юугаараа хамгийн их өөрчлөгдсөн бэ?", "Энэ өөрчлөлт чамд таалагддаг уу?"],
+    ["Хэн нэгний чамд хэлсэн, одоо ч мартаагүй сайхан үг юу вэ?", "Тэр хүн үүнийг мэддэг үү?"],
+    ["Чи хүнд хурдан итгэдэг үү, удаан итгэдэг үү?", "Чиний итгэлийг юу төрүүлдэг вэ?"],
+    ["Чи юунд зарцуулсан цагаа хэзээ ч харамсдаггүй вэ?", "Сүүлийн үед түүндээ цаг гаргаж чадаж байна уу?"],
+    ["Гэр бүлийнхээ хэнтэй нь чи зангаараа хамгийн төстэй вэ?", "Яг ямар зангаараа?"],
+    ["Чамайг гомдсон эсвэл уурласныг хүн юунаас чинь анзаарах вэ?", "Тэр үед чамд юу гэж хэлбэл дээр вэ?"],
+    ["Тухайн үедээ хэцүү байсан ч одоо сайн болсон гэж боддог зүйл бий юу?", "Тэр үед хэн дэргэд чинь байсан бэ?"],
+    ["Чи ямар үед «үгүй» гэж хэлж чаддаггүй вэ?", "Хэлж чадсан нэг удаагаа санаж байна уу?"],
+    ["Чиний бодлыг хамгийн их өөрчилсөн хүн хэн бэ?", "Тэр хүнээс юу сурсан бэ?"],
+    ["Мөнгө бодох шаардлагагүй бол чи өдөр бүр юу хийж амьдрах вэ?", "Түүнээс багахныг ч болтугай одоо хийж болох уу?"],
+    ["Чиний хувьд сайн найз гэж ямар хүн бэ?", "Чи өөрөө ямар найз вэ?"],
+    ["Сүүлийн үед чи юуны тухай хамгийн их бодож байна?", "Энэ тухай хэн нэгэнтэй ярьсан уу?"],
+    ["Өмнө нь бат итгэдэг байсан ч одоо өөрөөр боддог болсон зүйл чинь юу вэ?", "Юунаас болж бодол чинь өөрчлөгдсөн бэ?"],
+    ["Арван настай өөртэйгээ уулзвал чи юу гэж хэлэх вэ?", "Тэр хүүхэд одоогийн чамайг хараад юу гэх бол?"],
+    ["Хэн ч шаардаагүй байхад чи өөрөө эхлүүлсэн зүйл чинь юу вэ?", "Яагаад эхлүүлсэн бэ?"]],
+  [["Чиний санаанд хамгийн удаан үлдэх болзоо ямар байх вэ?", "Хаана болох вэ?"],
+    ["Хэн нэгэн таалагдвал чи яаж мэдэгддэг вэ?", "Нөгөө хүн нь ихэвчлэн анзаардаг уу?"],
+    ["Чи хайрлуулж байгаагаа ямар үед хамгийн их мэдэрдэг вэ?", "Үгээр үү, үйлдлээр үү?"],
+    ["Хүний ямар жижигхэн үйлдэл чиний сэтгэлийг татдаг вэ?", "Сүүлд хэзээ анзаарсан бэ?"],
+    ["Хэн нэгэнд дасаж эхэлснээ чи юунаас мэддэг вэ?", "Тэр үед чи баярладаг уу, айдаг уу?"],
+    ["Харилцаанд чи юун дээр хэзээ ч буулт хийхгүй вэ?", "Үүнийгээ яаж ойлгосон бэ?"],
+    ["Хүнтэй дотносоход чамд юу хамгийн хэцүү байдаг вэ?", "Юу болбол амар болох вэ?"],
+    ["Гомдсоноо чи шууд хэлдэг үү, дотроо хадгалдаг уу?", "Яаж асуувал хэлэхэд чинь амар вэ?"],
+    ["Чимээгүй суухад ч эвгүй санагддаггүй хүн чамд бий юу?", "Тэр хүнтэй яаж тийм дотно болсон бэ?"],
+    ["Өмнөх харилцаа эсвэл дурлалаасаа чи өөрийнхөө тухай юу ойлгосон бэ?", "Одоо юуг өөрөөр хийх вэ?"],
+    ["Хэн хоёрын харилцааг хараад чи «ийм байгаасай» гэж боддог вэ?", "Тэдний юу нь чамд таалагддаг вэ?"],
+    ["Сайн танилцсаны дараа л хүмүүст харагддаг чиний тал юу вэ?", "Би аль хэдийн харчихсан болов уу?"],
+    ["Чамайг завгүй, ядарсан үед хүн анхаарлаа яаж харуулбал сайхан вэ?", "Чи өөрөө бусдад яаж харуулдаг вэ?"],
+    ["Хосууд байсан ч тус тусдаа байх цаг чамд хэр чухал вэ?", "Тэр цагаараа чи юу хийдэг вэ?"],
+    ["Хэлэхэд чинь хэцүү ч бусдаас сонсоход сайхан байдаг үг юу вэ?", "Яагаад хэлэхэд хэцүү байдаг бол?"],
+    ["Хайртай хүнтэйгээ өнгөрөөх жирийн нэг орой ямар байгаасай гэж чи хүсдэг вэ?", "Хэн нь хоолоо хийх вэ?"],
+    ["Бусдад энгийн санагдаж мэдэх ч чамд романтик санагддаг зүйл юу вэ?", "Чамд хэн нэгэн тэгж байсан уу?"],
+    ["Таалагдсан хүндээ хэлж чадалгүй өнгөрөөсөн зүйл чамд бий юу?", "Одоо бол хэлэх үү?"],
+    ["Энэ тоглоомын үеэр миний тухай юу чамд хамгийн шинэ санагдсан бэ?", "Одоо юуг минь илүү мэдмээр байна?"],
+    ["Дараа нь хоёулаа юу хийвэл гоё байх вэ?", "Хэзээ амжих вэ?"]]
+];
+const NY_LV = ["Мөс хайлуулах","Бие биенээ ойлгох","Илүү дотносох"];
+const NY_LAST = 319;                       // «Дараа нь хоёулаа юу хийвэл гоё байх вэ?» always closes a round
+const NY_END = 11, NY_TTL = 24*3600*1000, NY_AWAY = 45000;
+const NY_KEY = /^[a-z0-9]{10}$/;
+const NY_RX = {a:"Би ч бас", b:"Гайхчихлаа", m:"Дэлгэрүүлээч"};
+const NY_MSG = ["Нэг асуулт байна. Хоёулаа хариулбал л нээгдэнэ, үзэх үү?","Юу ярихаа бодож байгаад энийг олчихлоо. Хоёулаа тоглоод үзэх үү?","Энгийн «сайн уу»-гаас арай өөрөөр эхэлье. Үүгээр ороод ирээрэй."];
+let ny=null, nyMsg=0;
+const nyUrl = key => SITE_URL+"neeye/#"+key;
+const nyQ = id => (NY_Q[Math.floor(id/100)-1]||[])[id%100];
+const nyKind = s => s===NY_END ? "E" : (s===3||s===7) ? "G" : "Q";
+const nyVer = S => S.r*1e5+S.s*1e3+S.k;
+const nyNo = s => s<3 ? s+1 : s<7 ? s : s-1;
+function nyNewKey(){ const A="abcdefghijkmnpqrstuvwxyz23456789", b=new Uint8Array(10); crypto.getRandomValues(b); return [...b].map(x=>A[x%32]).join(""); }
+
+/* both phones compute the same order from the link, so the guest can start before the inviter is back */
+function nyOrder(key){
+  let h=2166136261; for(const c of key){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); }
+  const rnd=()=>{ h=(h+0x6D2B79F5)|0; let t=Math.imul(h^(h>>>15),1|h); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; };
+  const out=NY_Q.map((L,l)=>{ const a=L.map((_,i)=>(l+1)*100+i).filter(id=>id!==NY_LAST); for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; });
+  const c=out[0].findIndex(id=>nyQ(id)[2]); out[0].unshift(out[0].splice(c,1)[0]);   // the very first question is a two-tap one
+  return out;
+}
+function nyPick(N,S){
+  if(S.s===10 && !S.h.includes(NY_LAST)) return NY_LAST;
+  for(let l=S.lv;l>=1;l--){ const q=N.order[l-1].find(id=>!S.h.includes(id)); if(q) return q; }
+  return 0;
+}
+function nyPut(N,T){ T.q=0; if(nyKind(T.s)==="Q"){ const q=nyPick(N,T); if(q){ T.q=q; T.h=[...T.h,q]; } else T.s=NY_END; } return T; }
+const nyFirst = N => nyPut(N,{r:0,s:0,k:0,lv:1,q:0,h:[],c:0});
+function nyStep(N,S,up){ const T={...S,k:0};
+  if(nyKind(S.s)==="E") return nyPut(N,{...T,r:S.r+1,s:0,c:0});
+  if(nyKind(S.s)==="Q") T.c=S.c+1;
+  if(nyKind(S.s)==="G" && up) T.lv=Math.min(3,T.lv+1);
+  T.s++; if(nyKind(T.s)==="G" && T.lv>=3) T.s++;
+  return nyPut(N,T); }
+function nyClean(S){   // state from the other phone is untrusted input
+  try{ const T={r:S.r|0,s:S.s|0,k:S.k|0,lv:S.lv|0,q:S.q|0,c:S.c|0,h:(Array.isArray(S.h)?S.h:[]).map(x=>x|0).filter(x=>nyQ(x)).slice(0,60)};
+    if(T.r<0||T.r>50||T.s<0||T.s>NY_END||T.k<0||T.k>60||T.lv<1||T.lv>3) return null;
+    if(nyKind(T.s)==="Q" && !nyQ(T.q)) return null; return T; }catch(e){ return null; } }
+function nyCleanAns(a){ if(!a||typeof a!=="object") return null; if(a.o) return {o:1};
+  if(typeof a.t==="string") return {t:a.t.slice(0,200)}; if(a.c===0||a.c===1) return {c:a.c, g:a.g===0||a.g===1?a.g:null}; return null; }
+
+/* own progress stays on this phone (24h) so the tab can be closed while sending the link */
+function nyAll(){ let o={}; try{ o=JSON.parse(localStorage.getItem("neeye")||"{}")||{}; }catch(e){} const now=Date.now(); Object.keys(o).forEach(k=>{ if(!o[k]||now-(o[k].at||0)>NY_TTL) delete o[k]; }); return o; }
+function nySave(){ const N=ny; if(!N) return; const o=nyAll();
+  o[N.key]={id:N.id,name:N.name,host:N.host,S:N.S,my:N.my,top:N.top,peerId:N.peerId,peerName:N.peerName,shared:N.shared,look:N.look,at:Date.now()};
+  Object.keys(o).sort((a,b)=>o[b].at-o[a].at).slice(4).forEach(k=>delete o[k]);
+  try{ localStorage.setItem("neeye",JSON.stringify(o)); }catch(e){} }
+const nyFresh = v => ({v, a:null, d:"", c:null, nx:false, vt:null, rx:""});
+const nyRole = N => N.host?"host":"guest";
+
+function leaveNy(){ const N=ny; if(!N) return; nySave(); ny=null; clearInterval(N.iv); clearTimeout(N.reT); document.title=N.title;
+  if(N.ch){ try{ N.ch.untrack(); }catch(e){} try{ sbClient().removeChannel(N.ch); }catch(e){} } }
+function nyOpen(key, name, host, rec){
+  leaveNy(); stopTimer(); setGlow("var(--rose)"); curGame="neeye"; curFrom="strangers";
+  const N=ny={key, name, host, id:rec&&rec.id||nyNewKey(), order:nyOrder(key), title:document.title, peer:null, peerId:rec&&rec.peerId||"", peerName:rec&&rec.peerName||"", top:rec&&rec.top||[],
+    shared:!!(rec&&rec.shared), look:!!(rec&&rec.look), seen:0, full:false, joined:false, ch:null, sent:"", sig:""};
+  N.S=(rec&&nyClean(rec.S))||nyFirst(N); N.my=rec&&rec.my&&rec.my.v===nyVer(N.S)?{...nyFresh(0),...rec.my}:nyFresh(nyVer(N.S));
+  saveMyName(name);
+  const h="#/neeye/"+key; if(location.hash!==h) history.replaceState(null,"",h); curHash=location.hash;
+  nySave(); nyRender(); nyConnect();
+  N.iv=setInterval(()=>{ if(ny!==N) return; if(N.peerId && N.joined && document.visibilityState!=="hidden") nySend(true); nyHealth(false); nyStatus(); },8000);
+}
+async function nyConnect(){
+  const N=ny; if(!N) return; const c=await waitSb(); if(ny!==N) return;
+  if(!c){ clearTimeout(N.reT); N.reT=setTimeout(()=>{ if(ny===N) nyConnect(); },4000); return; }
+  if(N.ch){ const old=N.ch; N.ch=null; N.joined=false; try{ await Promise.race([c.removeChannel(old), new Promise(r=>setTimeout(r,2500))]); }catch(e){} if(ny!==N) return; }
+  N.chAt=Date.now();
+  const ch=N.ch=c.channel("neeye:"+N.key,{config:{broadcast:{self:false,ack:false},presence:{key:N.id}}});
+  ch.on("broadcast",{event:"st"},({payload})=>{ if(ny===N&&N.ch===ch&&payload) nyGot(payload); });
+  ch.on("presence",{event:"sync"},()=>{ if(ny!==N||N.ch!==ch) return; const on=nyOnline(); if(on && !N.wasOn){ N.wasOn=true; nySend(true); } else if(!on) N.wasOn=false; nyStatus(); });
+  ch.subscribe(async st=>{ if(ny!==N||N.ch!==ch) return;
+    if(st==="SUBSCRIBED"){ N.joined=true; try{ await ch.track({id:N.id}); }catch(e){} if(ny===N&&N.ch===ch){ nySend(true); nyStatus(); } }
+    else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){ N.joined=false; nyStatus(); clearTimeout(N.reT); N.reT=setTimeout(()=>{ if(ny===N&&N.ch===ch&&!N.joined) nyConnect(); },3000); } });
+}
+function nyHealth(force){ const N=ny; if(!N||!N.ch) return; const s=N.ch.state;
+  if(s==="closed"||(s==="errored"&&Date.now()-N.chAt>10000)||(!N.joined&&s!=="joining"&&Date.now()-N.chAt>12000)){ nyConnect(); return; }
+  if(force&&N.joined){ try{ N.ch.track({id:N.id}); }catch(e){} nySend(true); } }
+function nyResume(){ const N=ny; if(!N||document.visibilityState==="hidden") return; document.title=N.title; const c=sbClient();
+  try{ if(c&&c.realtime){ if(c.realtime.isConnected&&!c.realtime.isConnected()) c.realtime.connect(); else c.realtime.sendHeartbeat&&c.realtime.sendHeartbeat(); } }catch(e){}
+  nyHealth(true); nyStatus(); }
+["pageshow","online","focus"].forEach(ev=>window.addEventListener(ev,()=>{ if(ny) nyResume(); }));
+document.addEventListener("visibilitychange",()=>{ if(ny){ if(document.visibilityState==="hidden") nySave(); else nyResume(); } });
+
+function nyOnline(){ const N=ny; if(!N||!N.peerId) return false; try{ return !!(N.ch&&(N.ch.presenceState()||{})[N.peerId]); }catch(e){ return false; } }
+const nySame = N => N.peer && N.peer.v===nyVer(N.S);
+function nyPub(){ const N=ny, m=N.my, p=nySame(N)?N.peer:null;
+  return {id:N.id,name:N.name,host:N.host,to:N.peerId||"",S:N.S,hi:!N.peer,dn:!!m.a,an:m.a&&p&&p.dn?m.a:null,nx:m.nx,vd:!!m.vt,vt:m.vt&&p&&p.vd?m.vt:null,rx:m.rx}; }
+function nySend(force){ const N=ny; if(!N||!N.ch||!N.joined) return; const p=nyPub(), s=JSON.stringify(p); if(!force&&s===N.sent) return; N.sent=s;
+  try{ N.ch.send({type:"broadcast",event:"st",payload:p}); }catch(e){} }
+function nyGot(p){
+  const N=ny; if(typeof p.id!=="string"||p.id===N.id) return; const S=nyClean(p.S); if(!S) return;
+  const fits=!!p.host!==N.host;             // one inviter + one guest; the same person in two browsers never pairs with themselves
+  if(p.to && p.to!==N.id){ if(fits&&!N.peerId){ N.full=true; nyRender(); } else if(p.id===N.peerId&&!N.host){ N.full=true; nyRender(); } return; }
+  if(p.id!==N.peerId){
+    if(!fits) return;
+    if(N.peerId && !(!nyOnline() && Date.now()-N.seen>NY_AWAY)){ nySend(true); return; }   // taken: they see who I am paired with
+    N.peerId=p.id; N.peer=null; track("neeye_pair",{role:nyRole(N)}); beep(880,.12,.12); buzz([30,40,30]);
+    if(document.visibilityState==="hidden") document.title="Орж ирлээ! · Хамтдаа"; }
+  N.full=false; N.seen=Date.now(); N.peerName=String(p.name||"").slice(0,16)||"Нөгөө хүн";
+  const mine=nyVer(N.S), v=nyVer(S); let push=!!p.hi||v<mine;
+  if(v>mine){ nyTopic(N); const skipped=S.r===N.S.r&&S.s===N.S.s; N.S=S; N.my=nyFresh(v); if(skipped) N.toast="Өөр асуулт гарлаа"; push=true; }
+  N.peer={v,dn:!!p.dn,an:nyCleanAns(p.an),nx:!!p.nx,vd:!!p.vd,vt:p.vt==="y"||p.vt==="n"?p.vt:null,rx:NY_RX[p.rx]?p.rx:""};
+  nyAdvance(); nySave(); nyRender(); nySend(push);
+}
+function nyTopic(N){ if(N.S.q && (N.my.rx==="m"||(nySame(N)&&N.peer.rx==="m")) && !N.top.includes(N.S.q)) N.top.push(N.S.q); }
+function nyAdvance(){ const N=ny; if(!nySame(N)) return false; const k=nyKind(N.S.s), m=N.my, p=N.peer; let T=null;
+  if(k==="Q"&&m.nx&&p.nx){ nyTopic(N); T=nyStep(N,N.S); }
+  else if(k==="G"&&m.vt&&p.vt){ const up=m.vt==="y"&&p.vt==="y"; T=nyStep(N,N.S,up); N.toast=up?`Одоо «${NY_LV[T.lv-1]}» түвшин`:"Энэ түвшиндээ үргэлжлүүлье"; if(up) track("neeye_level",{to:T.lv,role:nyRole(N)}); }
+  else if(k==="E"&&m.nx&&p.nx){ T=nyStep(N,N.S); if(T.s===NY_END) return false; N.top=[]; track("neeye_again",{role:nyRole(N)}); }
+  if(!T) return false; N.S=T; N.my=nyFresh(nyVer(T)); return true; }
+function nyDo(f){ const N=ny; if(!N) return; f(N.my,N); nyAdvance(); nySave(); nyRender(); nySend(true); }
+function nySkip(){ const N=ny; if(!N||N.my.a) return; const T=nyPut(N,{...N.S,k:N.S.k+1}); N.S=T; N.my=nyFresh(nyVer(T)); track("neeye_skip",{q:N.S.h[N.S.h.length-2]||0}); nySave(); nyRender(); nySend(true); }
+
+async function nyShare(how, btn){
+  const N=ny; if(!N) return; const url=nyUrl(N.key), text=NY_MSG[nyMsg];
+  N.shared=true; nySave(); let was=0; try{ was=localStorage.getItem("nyGuest")?1:0; }catch(e){} track("neeye_share",{how, was_guest:was});
+  if(how==="share" && navigator.share){ try{ await navigator.share({title:"Нэгнээ нээе", text, url}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+  const ok=await copyText(text+"\n"+url); const s=btn&&btn.querySelector("span"); if(s) s.textContent=ok?"Хуулагдлаа":"Хуулж чадсангүй";
+}
+
+/* ---- screens ---- */
+function nyEntry(key){          // #/neeye or an invitation nobody on this phone has opened yet
+  leaveNy(); stopTimer(); setGlow("var(--rose)"); curGame="neeye";
+  const all=nyAll(), last=key?null:Object.keys(all).filter(k=>all[k].S&&all[k].S.s!==NY_END).sort((a,b)=>all[b].at-all[a].at)[0];
+  app.innerHTML=`<section class="view neeye">${topBar("home","Нүүр")}
+    ${key?`<div class="ny-hello">${gamePiece("neeye")}<h1>Чамайг нэг асуулт хүлээж байна</h1><p>Линк явуулсан хүн чинь ч бас хариулна. Хоёулаа хариулсны дараа зэрэг нээгдэнэ.</p></div>`
+      :`<div class="ny-hello">${gamePiece("neeye")}<h1>Нэгнээ нээе</h1><p>Нэрээ бичээд линкээ явуул. Нөгөө хүн чинь бүртгэлгүй орно.</p></div>`}
+    <div class="names ny-name"><label for="nyName">Нэр</label><input id="nyName" maxlength="16" autocomplete="given-name" value="${esc(myName())}" placeholder="Чамайг хэн гэдэг вэ?"></div>
+    <button type="button" class="btn" id="nyGo">${key?"Эхний асуултыг нээх":`${I("send")}<span>Урилга явуулах</span>`}</button>
+    <p class="note" id="nyErr" role="status" style="margin:0"></p>
+    ${last?`<button type="button" class="ny-last" data-go-hash="#/neeye/${last}">${I("rotate")}<span><b>Үргэлжлүүлэх</b><small>${all[last].peerName?esc(all[last].peerName)+" · ":""}сүүлд нээсэн урилга</small></span>${I("chev")}</button>`:""}
+    ${key?"":`<ol class="rules"><li>Асуулт бүрд хоёулаа өөрийнхөөрөө хариулна.</li><li>Хоёулаа хариулсны дараа л хариултууд нээгдэнэ.</li><li>Таалагдаагүй асуултаа солиод явчихаж болно.</li></ol>`}
+    <div class="ny-foot"><p class="note">${key?"Бүртгэл хэрэггүй. ":""}Хариулт сайтад хадгалагдахгүй. Нэг урилгаар хоёр л хүн тоглоно.</p>${key?`<button type="button" class="linkbtn" id="nyMine">Энэ урилгыг би явуулсан</button>`:""}</div></section>`;
+  const inp=document.getElementById("nyName"), name=()=>{ const n=inp.value.trim().slice(0,16); if(!n){ document.getElementById("nyErr").textContent="Эхлээд нэрээ бич"; inp.focus(); return ""; } return n; };
+  document.getElementById("nyGo").onclick=()=>{ const n=name(); if(!n) return;
+    if(key){ try{ localStorage.setItem("nyGuest","1"); }catch(e){} track("neeye_join",{}); nyOpen(key,n,false); }
+    else { track("neeye_create",{}); nyOpen(nyNewKey(),n,true); if(navigator.share) nyShare("share"); } };
+  inp.onkeydown=e=>{ if(e.key==="Enter") document.getElementById("nyGo").click(); };
+  const mine=document.getElementById("nyMine"); if(mine) mine.onclick=()=>{ const n=name(); if(n) nyOpen(key,n,true); };
+}
+function nyRoute(key){ if(!key){ nyEntry(""); return; } if(!NY_KEY.test(key)){ nyEntry(""); return; }
+  const rec=nyAll()[key]; if(rec&&rec.name) nyOpen(key,rec.name,!!rec.host,rec); else nyEntry(key); }
+const nyWho = N => esc(N.peerName||"Нөгөө хүн");
+function nyStatusText(){ const N=ny; if(!N) return "";
+  if(!N.joined && Date.now()-(N.chAt||Date.now())>3000) return "Холболтыг сэргээж байна…";
+  if(!N.peerId) return N.host?"Нөгөө хүн чинь ороход энд мэдэгдэнэ.":"Урьсан хүн чинь хараахан ороогүй байна. «Орлоо» гэж бичээрэй.";
+  const w=nyWho(N); if(!nyOnline() && Date.now()-N.seen>12000) return `${w} түр гарсан байна. Буцаж ирэхээр үргэлжилнэ.`;
+  const p=nySame(N)?N.peer:null, k=nyKind(N.S.s);
+  if(k==="Q"){ const open=N.my.a&&p&&p.dn; if(open) return p.nx?`${w} дараагийн асуултад бэлэн`:N.my.nx?`${w} уншиж дуусахыг хүлээж байна…`:""; return p&&p.dn?`${w} хариулчихлаа. Чамайг хүлээж байна.`:`${w} хариулж байна…`; }
+  if(k==="G") return N.my.vt?`${w} сонгохыг хүлээж байна…`:"";
+  return p&&p.nx?`${w} дахиад тоглохыг хүсэж байна`:N.my.nx?`${w} зөвшөөрөхийг хүлээж байна…`:""; }
+function nyStatus(){ const N=ny; if(!N||N.sig==="full") return; const el=document.getElementById("nySt"); if(el){ const t=nyStatusText(); if(el.innerHTML!==t) el.innerHTML=t; el.classList.toggle("on",!!(N.peerId&&nyOnline())); }
+  const r=document.getElementById("nyRxIn"); if(r){ const p=nySame(N)?N.peer:null; r.textContent=p&&p.rx?`${N.peerName}: ${NY_RX[p.rx]}`:""; r.hidden=!(p&&p.rx); } }
+function nyRender(){
+  const N=ny; if(!N) return; const S=N.S, m=N.my, p=nySame(N)?N.peer:null, k=nyKind(S.s), Q=k==="Q"?nyQ(S.q):null;
+  const open=!!(m.a&&p&&p.dn&&p.an), invite=N.host&&!N.peerId&&!N.look;
+  const sig=N.full?"full":invite?"inv":[nyVer(S),k==="Q"?(open?"open"+(m.nx?1:0):m.a?"wait"+(N.peerId?1:0):"ask"+(Q[2]&&m.c!=null?"g":"")):k==="G"?(m.vt?"v":""):(m.nx?"w":"")+(p&&p.nx?"p":"")].join(":");
+  if(sig===N.sig){ nyStatus(); return; } N.sig=sig;
+  const head=topBar("home",N.full||invite||k==="E"?"Нүүр":"Гарах"), st=`<p class="ny-st" id="nySt" role="status" aria-live="polite"></p>`, toast=N.toast?`<p class="ny-toast">${esc(N.toast)}</p>`:""; N.toast="";
+  const dots=`<div class="ny-prog"><span>${NY_LV[S.lv-1]}</span><b>${nyNo(S.s)} / 9</b><div class="mprog"><i style="width:${nyNo(S.s)/9*100}%"></i></div></div>`;
+  const put=(cls,html)=>{ app.innerHTML=`<section class="view neeye ${cls}">${head}${html}</section>`; nyStatus(); };
+  const on=(id,f)=>{ const b=document.getElementById(id); if(b) b.onclick=f; };
+  if(N.full){ put("",`<div class="ny-hello">${gamePiece("neeye")}<h1>Энэ урилгаар хоёр хүн тоглож байна</h1><p>Чи өөрөө өөр цонхоор нээсэн бол нөгөөгөө хаагаад түр хүлээгээрэй.</p></div><button type="button" class="btn" data-go-hash="#/neeye">Өөрөө хүн урих</button>`); return; }
+  if(invite){ put("",`<div class="ny-hello"><h1>Одоо линкээ явуулаарай</h1><p>Чатаа нээгээд буцаж ирэхэд өрөө чинь хэвээрээ байна.</p></div>
+      <div class="panel ny-msg"><div><b>Явуулахад бэлэн үг</b><button type="button" class="linkbtn" id="nyAlt">Солих</button></div><p id="nyTxt">${esc(NY_MSG[nyMsg])}</p></div>
+      ${navigator.share?`<button type="button" class="btn" id="nyShare">${I("send")}<span>Урилга явуулах</span></button>`:""}
+      <div class="ny-two"><button type="button" class="btn${navigator.share?" ghost":""}" id="nyCopy">${I("link")}<span>Линк хуулах</span></button><button type="button" class="btn ghost" id="nyQr" aria-expanded="false">${I("qr")}<span>QR код</span></button></div>
+      <div id="nyQrBox" hidden></div>${st}
+      <button type="button" class="linkbtn ny-look" id="nyLook">Хүлээх зуураа эхний асуултад хариулах</button>`);
+    on("nyAlt",()=>{ nyMsg=(nyMsg+1)%NY_MSG.length; document.getElementById("nyTxt").textContent=NY_MSG[nyMsg]; });
+    on("nyShare",()=>nyShare("share",document.getElementById("nyShare"))); on("nyCopy",()=>nyShare("copy",document.getElementById("nyCopy")));
+    on("nyQr",e=>{ const b=document.getElementById("nyQrBox"); if(!b.innerHTML) b.innerHTML=qrImg(nyUrl(N.key)); b.hidden=!b.hidden; e.currentTarget.setAttribute("aria-expanded",!b.hidden); if(!b.hidden) track("neeye_share",{how:"qr"}); });
+    on("nyLook",()=>{ N.look=true; nySave(); nyRender(); }); return; }
+  if(k==="Q" && !m.a){ const ch=Q[2], w=N.peerName?esc(N.peerName):"Нөгөө хүн чинь";
+    const pickd=ch&&m.c!=null;
+    put("ny-ask",`${dots}${toast}<div class="ny-q"><h1>${esc(Q[0])}</h1></div>
+      ${pickd?`<p class="ny-guess">Чиний сонголт: <b>${esc(ch[m.c])}</b></p><h2>${w} алийг нь сонгосон бол?</h2>`:""}
+      ${ch?`<div class="ny-opts">${ch.map((o,i)=>`<button type="button" class="btn ghost" data-ny="${i}">${esc(o)}</button>`).join("")}</div>${pickd?`<button type="button" class="linkbtn" data-ny="x">Мэдэхгүй ээ</button>`:""}`
+        :`<div class="ny-write"><textarea id="nyT" maxlength="200" rows="3" aria-label="Хариулт" placeholder="Санаанд орж ирснээ бичээрэй">${esc(m.d)}</textarea><span class="cnt" id="nyC"></span></div>
+          <button type="button" class="btn" id="nyDone"${m.d.trim()?"":" disabled"}>Бэлэн</button><button type="button" class="btn ghost" id="nyOral">${I("chat")}<span>Амаар хэлье</span></button>`}
+      ${pickd?"":`<button type="button" class="linkbtn" id="nySkip">Өөр асуулт</button>`}${st}`);
+    const say=a=>{ buzz(20); beep(700,.06,.1); nyDo(my=>{ my.a=a; }); };
+    app.querySelectorAll("[data-ny]").forEach(b=>b.onclick=()=>{ const v=b.dataset.ny; if(m.c==null){ m.c=+v; buzz(15); nySave(); nyRender(); } else say({c:m.c,g:v==="x"?null:+v}); });
+    const t=document.getElementById("nyT"); if(t){ const upd=()=>{ m.d=t.value; document.getElementById("nyDone").disabled=!t.value.trim(); document.getElementById("nyC").textContent=t.value.length>140?`${200-t.value.length} тэмдэгт үлдлээ`:""; }; t.oninput=()=>{ upd(); nySave(); }; upd();
+      on("nyDone",()=>say({t:t.value.trim()})); on("nyOral",()=>say({o:1})); }
+    on("nySkip",nySkip); return; }
+  if(k==="Q" && !open){
+    put("ny-wait",`${dots}<div class="ny-q small"><h1>${esc(Q[0])}</h1></div><div class="ny-ans me"><small>Чи</small><p>${m.a.o?"Амаар хэлнэ":esc(m.a.t!=null?m.a.t:Q[2][m.a.c])}</p></div>
+      <div class="ny-ans hid"><small>${nyWho(N)}</small><p aria-label="Хаалттай хариулт"><i></i><i></i></p></div>${st}
+      ${N.peerId?"":`<p class="note" style="margin:0">Хуудсаа хааж болно. Линкээ дахин нээхэд хариулт чинь энэ утсан дээр хэвээрээ байна.</p>${N.host?`<button type="button" class="btn ghost" id="nyBack">Урилгаа дахин явуулах</button>`:""}`}`);
+    on("nyBack",()=>{ N.look=false; nySave(); nyRender(); }); return; }
+  if(k==="Q"){ const a=p.an, txt=x=>x.o?"Амаар хэлнэ":esc(x.t!=null?x.t:Q[2]?Q[2][x.c]:""), bothSay=m.a.o&&a.o;
+    let extra=""; if(Q[2]&&m.a.c!=null&&a.c!=null) extra=m.a.g==null?(m.a.c===a.c?"Адилхан сонгожээ.":"Хоёр өөр сонголт. Яагаад?"):m.a.g===a.c?`Чи яг таажээ${m.a.c===a.c?", бас адилхан сонгожээ":""}.`:`Чи «${esc(Q[2][m.a.g])}» гэж бодсон байна.`;
+    const first=N.shown!==nyVer(S); if(first){ N.shown=nyVer(S); if(!m.nx){ beep(990,.15,.12); buzz([30,40,30]); track("neeye_reveal",{n:nyNo(S.s),level:S.lv,q:S.q,role:nyRole(N)}); } }
+    put("ny-open"+(first?" ny-pop":""),`${dots}<div class="ny-q small"><h1>${esc(Q[0])}</h1></div>
+      ${bothSay?`<div class="ny-ans you"><p>Одоо ээлжлээд хэлээрэй</p></div>`:`<div class="ny-ans me"><small>Чи</small><p>${txt(m.a)}</p><span class="ny-rxin" id="nyRxIn" hidden></span></div><div class="ny-ans you"><small>${nyWho(N)}</small><p>${txt(a)}</p></div>`}
+      ${extra?`<p class="ny-guess">${extra}</p>`:""}
+      <div class="ny-rx" role="group" aria-label="Хариултад нь хэлэх">${Object.entries(NY_RX).map(([r,l])=>`<button type="button" class="chip" data-rx="${r}" aria-pressed="${m.rx===r}">${l}</button>`).join("")}</div>
+      <div class="ny-follow"><small>Үргэлжлүүлээд асуу</small><p>${esc(Q[1])}</p></div>
+      <div class="ny-end">${st}<button type="button" class="btn" id="nyNext"${m.nx?" disabled":""}>${m.nx?"Хүлээж байна…":S.s===10?"Дуусгах":"Үргэлжлүүлэх"}</button></div>`);
+    app.querySelectorAll("[data-rx]").forEach(b=>b.onclick=()=>{ const r=b.dataset.rx; nyDo(my=>{ my.rx=my.rx===r?"":r; }); app.querySelectorAll("[data-rx]").forEach(x=>x.setAttribute("aria-pressed",ny&&ny.my.rx===x.dataset.rx)); });
+    on("nyNext",()=>nyDo(my=>{ my.nx=true; })); return; }
+  if(k==="G"){ put("ny-gate",`<div class="ny-q"><h1>Арай гүнзгий асуултууд руу орох уу?</h1><p>Дараагийнх нь «${NY_LV[S.lv]}» түвшин. Хоёулаа «Тийм» гэвэл л орно.</p></div>
+      ${m.vt?`<p class="ny-guess">Чиний сонголт: <b>${m.vt==="y"?"Тийм":"Энд үлдье"}</b></p>`:`<button type="button" class="btn" id="nyY">Тийм</button><button type="button" class="btn ghost" id="nyN">Энэ түвшиндээ үлдье</button>`}${st}`);
+    on("nyY",()=>nyDo(my=>{ my.vt="y"; })); on("nyN",()=>nyDo(my=>{ my.vt="n"; })); return; }
+  const done=N.ended===S.r; if(!done){ N.ended=S.r; track("neeye_done",{n:S.c,level:S.lv,role:nyRole(N)}); setTimeout(()=>{ if(ny===N) confetti(); },60); }
+  const none=!nyPick(N,{...S,s:0});
+  put("ny-fin",`<div class="ny-hello">${gamePiece("neeye")}<h1>${esc(N.name)}, ${nyWho(N)} хоёр ${S.c} асуултаар нэгнээ нээлээ</h1><p>${N.top.length?"Эдгээрийг дараа үргэлжлүүлээд яриарай.":"Хамгийн их гайхшруулсан хариултаа бие биедээ хэлээрэй."}</p></div>
+    ${N.top.length?`<ul class="ny-top">${N.top.slice(-5).map(q=>`<li>${esc(nyQ(q)[0])}</li>`).join("")}</ul>`:""}
+    <div class="ny-end">${st}${none?"":`<button type="button" class="btn" id="nyAgain"${m.nx?" disabled":""}>${m.nx?"Хүлээж байна…":"Дахиад тоглох"}</button>`}
+    <button type="button" class="btn ghost" data-go-hash="#/neeye">Өөр хүн урих</button><button type="button" class="btn ghost" id="nyStory">Story бэлдэх</button><p class="note" style="margin:0">Story дээр нэр, хариулт гарахгүй.</p></div>`);
+  on("nyAgain",()=>nyDo(my=>{ my.nx=true; }));
+  on("nyStory",()=>shareStory({game:"Нэгнээ нээе",who:{name:""},ic:"",line:`${S.c} асуултаар нэгнээ нээлээ`,sub:"Чи хэнийг илүү танихыг хүсэж байна?",question:true}));
+}
+
 /* ---------- Routing ---------- */
 function startGame(id, from){
   curFrom=from; curGame=id;
-  if(id==="familyDeck") familyTalk(from); else if(DECKS[id]) deck(id,from); else if(id==="spy") spySetup(from); else if(id==="headsup") huPick(from,false); else if(id==="charades") huPick(from,true); else if(id==="bomb") bomb(from); else if(id==="missions") missions(from); else if(id==="match") match(from); else if(id==="wish") wish(from); else if(id==="picker") picker(from); else if(id==="shagai") shagai(from); else if(id==="wave") wave(from); else if(id==="nandin") nandin(from); else if(id==="spicy") spicy(from); else if(id==="wheel") wheel(from); else if(id==="whisper") whisper(from); else if(id==="ai") aiDeck(from); else if(id==="room"||id==="draw"||id==="photo") partyCreateView(from, id); else return false;
+  if(id==="neeye"){ history.replaceState(null,"","#/neeye"); curHash=location.hash; nyEntry(""); }
+  else if(id==="familyDeck") familyTalk(from); else if(DECKS[id]) deck(id,from); else if(id==="spy") spySetup(from); else if(id==="headsup") huPick(from,false); else if(id==="charades") huPick(from,true); else if(id==="bomb") bomb(from); else if(id==="missions") missions(from); else if(id==="match") match(from); else if(id==="wish") wish(from); else if(id==="picker") picker(from); else if(id==="shagai") shagai(from); else if(id==="wave") wave(from); else if(id==="nandin") nandin(from); else if(id==="spicy") spicy(from); else if(id==="wheel") wheel(from); else if(id==="whisper") whisper(from); else if(id==="ai") aiDeck(from); else if(id==="room"||id==="draw"||id==="photo") partyCreateView(from, id); else return false;
   return true;
 }
 function nav(hash){ if(location.hash===hash) route(); else location.hash=hash; }
@@ -4678,7 +4965,7 @@ const inGame=()=>!!app.querySelector(".top .back[data-guard]") && leaveEl.hidden
 function askLeave(go){
   const book=!!app.querySelector(".book-game");
   document.getElementById("leaveTitle").textContent=book?"Номоос гарах уу?":"Тоглолтоос гарах уу?";
-  document.getElementById("leaveText").textContent=book?"Хариулт болон татаж аваагүй ном устна.":"Одоогийн тоглолт, оноо устна.";
+  document.getElementById("leaveText").textContent=ny?"Линкээ дахин нээвэл энэ асуултаасаа үргэлжлүүлнэ.":book?"Хариулт болон татаж аваагүй ном устна.":"Одоогийн тоглолт, оноо устна.";
   leaveGo=go; leaveEl.hidden=false; document.getElementById("leaveNo").focus();
 }
 document.getElementById("leaveNo").onclick=()=>{ leaveEl.hidden=true; leaveGo=null; };
@@ -4693,22 +4980,24 @@ function onHash(){
   }
   curHash=location.hash; route();
 }
-window.addEventListener("beforeunload", e=>{ if(inGame() && !party){ e.preventDefault(); e.returnValue=""; } });
+window.addEventListener("beforeunload", e=>{ if(inGame() && !party && !ny){ e.preventDefault(); e.returnValue=""; } });
 let routedOnce=false;
 function route(){
   if(location.hash.startsWith("#/book/invite/")){ pendingBookInvite=takeBookInvite();curHash=location.hash; }
   const r0=location.hash.replace(/^#\/?/,"").split("/")[0];
   if(party && r0==="room="+party.code) return;          // already in this party room
-  partyLeave();
+  if(ny && location.hash==="#/neeye/"+ny.key) return;
+  partyLeave(); leaveNy();
   document.querySelectorAll(".touchpad,.boom,.studio,.confetti,.huflash").forEach(el=>el.remove());
   curGame=null; gate.hidden=true; leaveEl.hidden=true; stopTimer(); leaveRoom(); leaveDraw(); leavePhoto(); aiRerender=null; closeUserMenu();
   const r=location.hash.replace(/^#\/?/,"").split("/");
   // the first screen is counted by gtag("config") itself (it sent one even with send_page_view:false); later screens are sent here
-  if(routedOnce){ try{ gtag("event","page_view",{page_title:document.title, page_location:location.href, page_path:location.pathname+location.hash}); }catch(e){} }
+  if(routedOnce){ try{ gtag("event","page_view",{page_title:document.title, page_location:location.origin+location.pathname+location.search+cleanHash(), page_path:location.pathname+cleanHash()}); }catch(e){} }
   routedOnce=true;
   if(r[0]==="mood" && MOODS[r[1]]) mood(r[1]);
   else if(r[0]==="awards") playAwards();
   else if(r[0]==="book") startKeepsake();
+  else if(r[0]==="neeye") nyRoute(r[1]||"");
   else if(r[0]==="privacy") privacy();
   else if(r[0]==="guide") guide();
   else if(/^room=\d{4}$/.test(r[0])) partyEntry(r[0].slice(5), false);

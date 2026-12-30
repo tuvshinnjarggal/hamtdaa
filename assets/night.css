@@ -22,9 +22,10 @@ body:before{background:none}
 .night-home .top .login span{display:none}
 .night-home .login .i,.night-home .snd .ei .i{width:26px;height:26px;stroke-width:1.6}
 .night-intro{margin-top:6cqw}
-.night-intro h1{margin:0;font:800 12cqw/1.02 var(--display);letter-spacing:-.032em}
+.night-intro h1{margin:0;font:800 10.2cqw/1.06 var(--display);letter-spacing:-.032em}
 .night-intro h1 span{margin-left:.04em;color:#f425ad}
-.night-actions{display:grid;grid-template-columns:1.29fr 1fr;gap:2.3cqw;margin-top:7cqw}
+.night-intro p{margin:3.4cqw 0 0;color:#c2bfcb;font-size:max(14px,4.1cqw);line-height:1.45;letter-spacing:-.015em}
+.night-actions{display:grid;gap:2.6cqw;margin-top:5.6cqw}
 .night-actions button{display:flex;align-items:center;justify-content:center;gap:2.2cqw;border-radius:3.5cqw;font-size:max(15px,5cqw);min-height:max(46px,14cqw);font-weight:750;letter-spacing:-.035em;background:#27272e;color:#fff;box-shadow:inset 0 0 0 1px #ffffff0f;padding:0}
 .night-actions button:first-child{background:var(--flair)}
 .night-actions svg,.night-guide svg{width:1.35em;height:1.35em;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
@@ -91,7 +92,8 @@ body:before{background:none}
   .night-home .top,.night-bonus,.night-home .homefoot{grid-column:1/-1}
   .night-home .wordmark{font-size:29px}
   .night-intro{grid-column:1;grid-row:2;margin-top:7cqw}
-  .night-intro h1{font-size:7.25cqw}
+  .night-intro h1{font-size:5cqw}
+  .night-intro p{font-size:17px;margin-top:1.6cqw}
   .night-actions{gap:12px;margin-top:4.25cqw}
   .night-actions button{min-height:58px;border-radius:16px;gap:10px;font-size:19px}
   .night-choose{grid-column:2;grid-row:2/4;margin-top:7cqw}
@@ -276,3 +278,76 @@ body:before{background:none}
 @media(prefers-reduced-motion:reduce){
   .view .stage,.view .reveal,.view .front,.view .card,.view .bone,.view .bomb,.view .gaze,.view .prompt,.view .ai-load .sp{animation:none!important;transition:none!important}
 }
+
+/* Нэгнээ нээе */
+.neeye{flex:1 0 auto}
+.neeye h1{font:750 clamp(23px,6.6vw,30px)/1.2 var(--display);letter-spacing:-.035em;margin:0;overflow-wrap:anywhere;text-wrap:pretty}
+.neeye h2{font:700 17px/1.35 var(--display);margin:0}
+.neeye p{margin:0}
+.ny-hello{display:grid;gap:10px;margin:6px 0 4px}
+.ny-hello .game-piece{width:84px;margin-left:-6px}
+.ny-hello p,.ny-q p{color:var(--ink-soft);font-size:15px;line-height:1.5}
+.ny-name{display:grid;gap:7px}
+.neeye .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;flex:none}
+.neeye .btn .i,.night-room .i{margin:0;width:19px;height:19px;flex:none}
+.neeye .linkbtn{align-self:center;min-height:44px;padding:0 12px;font-size:15px;color:#d0ccd9}
+.ny-foot{margin-top:auto;display:grid;justify-items:center;gap:2px}
+.neeye .ny-foot .note{text-align:left;margin:0;justify-self:start}
+.ny-last{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px 14px;border-radius:15px;border:1px solid #653859;background:#241a28;color:#fff}
+.ny-last b,.ny-last small{display:block}
+.ny-last small{color:var(--ink-soft);font-size:13px;margin-top:2px}
+.ny-last .i{width:20px;height:20px;color:#ff9dd9;flex:none}
+.ny-last .i:last-child{margin-left:auto}
+.ny-msg{display:grid;gap:8px}
+.ny-msg>div{display:flex;align-items:center;justify-content:space-between}
+.ny-msg b{font-size:14px;color:#ff9dd9}
+.neeye .ny-msg .linkbtn{min-height:36px;margin:-6px -10px -6px 0;font-size:14px}
+.neeye .ny-msg p{font-size:16px;line-height:1.5;color:#fff}
+.ny-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.neeye .ny-two .btn{gap:7px;padding-inline:8px}
+.ny-two .btn span{white-space:nowrap}
+.ny-look{margin-top:auto}
+.ny-prog{display:grid;grid-template-columns:1fr auto;gap:9px;font-size:13px;color:#ff9dd9;font-weight:650}
+.ny-prog b{color:#c2bfcb;font-weight:650;font-variant-numeric:tabular-nums}
+.ny-prog .mprog{grid-column:1/-1;height:4px}
+.ny-q{display:grid;gap:12px;padding:26px 22px;border:1px solid #423547;border-radius:23px;background:radial-gradient(ellipse at 90% 0%,#a53b9830,transparent 60%),linear-gradient(140deg,#1f1a26,#151519 78%)}
+.ny-q.small{padding:2px 0;border:0;background:none}
+.ny-q.small h1{font-size:clamp(19px,5.4vw,24px);line-height:1.3}
+.ny-opts{display:grid;gap:10px}
+.neeye .ny-opts .btn{min-height:62px;font-size:16px}
+.ny-write{position:relative}
+.neeye .ny-write textarea{width:100%;min-height:112px;resize:none;display:block;font-size:17px;padding:14px 15px}
+.ny-write .cnt{position:absolute;right:12px;bottom:8px;font-size:12px;color:#c2bfcb}
+.ny-st{font-size:14px;line-height:1.45;color:#aaa8b6;text-align:center;min-height:1.45em}
+.ny-st.on:not(:empty):before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7be0b5;margin-right:8px;vertical-align:.08em}
+.ny-ask>.ny-st,.ny-wait>.ny-st{margin-top:auto}
+.ny-toast{align-self:center;padding:8px 14px;border-radius:12px;background:#302036;color:#ffc4e8;font-size:14px;font-weight:650;text-align:center}
+.ny-ans{display:grid;gap:4px;padding:14px 16px;border-radius:18px;background:#1d1c23;border:1px solid #34323d;max-width:92%;box-sizing:border-box}
+.ny-ans small{font-size:13px;font-weight:700;color:#ff9dd9}
+.ny-ans p{font-size:17px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line}
+.ny-ans.me{align-self:flex-end;border-bottom-right-radius:6px;min-width:34%}
+.ny-ans.you,.ny-ans.hid{align-self:flex-start;border-bottom-left-radius:6px;background:linear-gradient(120deg,#3a1f38,#2a2041);border-color:#5b3a66;min-width:42%}
+.ny-ans.you small,.ny-ans.hid small{color:#cdb0ff}
+.ny-ans.hid p{display:grid;gap:9px;padding:6px 0}
+.ny-ans.hid i{height:9px;border-radius:9px;background:#ffffff26;width:190px;max-width:52vw;animation:nyDim 2.2s ease-in-out infinite}
+.ny-ans.hid i+i{width:112px;animation-delay:.3s}
+.ny-rxin{justify-self:start;margin-top:5px;font-size:13px;font-weight:650;color:#ffc4e8;background:#3b2239;border-radius:9px;padding:4px 9px}
+.ny-rxin[hidden]{display:none}
+.ny-guess{font-size:14px;line-height:1.45;color:#d6d2de}
+.ny-rx{display:flex;flex-wrap:wrap;gap:8px}
+.ny-follow{border-left:3px solid #f43bb0;padding:2px 0 2px 14px;margin-top:4px;display:grid;gap:4px}
+.ny-follow small{font-size:13px;color:#ff9dd9;font-weight:700}
+.ny-follow p{font-size:16px;line-height:1.45}
+.ny-end{margin-top:auto;display:grid;gap:10px;padding-top:8px}
+.ny-top{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ny-top li{padding:12px 14px;border-radius:14px;background:#1d1c23;border:1px solid #34323d;font-size:15px;line-height:1.4}
+.ny-gate .ny-q{margin-top:8vh}
+.ny-pop .ny-ans{animation:nyPop .5s cubic-bezier(.2,1.3,.4,1) both;transform-origin:100% 100%}
+.ny-pop .ny-ans.you{transform-origin:0 100%}
+.ny-pop .ny-follow{animation:nyIn .5s .55s both}
+.night-room{display:flex;align-items:center;justify-content:center;gap:9px;width:100%}
+.night-room .i{width:20px;height:20px}
+@keyframes nyPop{from{opacity:0;transform:scale(.82) translateY(12px)}}
+@keyframes nyIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes nyDim{50%{opacity:.4}}
+@media(prefers-reduced-motion:reduce){.ny-pop .ny-ans,.ny-pop .ny-follow,.ny-ans.hid i{animation:none}}

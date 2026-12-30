@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- An invitation (#KEY) goes straight into the app. The key sits after # so it is never sent to the server. -->
+<script>
+var k=location.hash.slice(1);
+if(/^[a-z0-9]{10}$/.test(k)) location.replace("../#/neeye/"+k);
+</script>
+<title>Нэгнээ нээе — Юу ярихаа мэдэхгүй байна уу? | Хамтдаа</title>
+<meta name="description" content="Хоёулаа нэг асуултад хариулна. Хариултууд зэрэг нээгдэнэ. Шинэ танил, таалагдсан хүн, хостойгоо линкээр тоглоорой. Бүртгэлгүй, үнэгүй.">
+<meta name="theme-color" content="#0a0a0d">
+<link rel="canonical" href="https://hamtdaa.app/neeye/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Хамтдаа">
+<meta property="og:locale" content="mn_MN">
+<meta property="og:url" content="https://hamtdaa.app/neeye/">
+<meta property="og:title" content="Нэгнээ нээе">
+<meta property="og:description" content="Чамд нэг асуулт байна. Хоёулаа хариулбал л нээгдэнэ.">
+<meta property="og:image" content="https://hamtdaa.app/neeye/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Нэг асуулт. Хоёр хариулт. Зэрэг нээгдэнэ.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/night.css?v=40">
+<style>
+body{margin:0;background:#0a0a0d;color:#fafafd;font-family:Montserrat,system-ui,sans-serif}
+main{box-sizing:border-box;max-width:520px;min-height:100dvh;margin:auto;padding:22px 20px 30px;display:flex;flex-direction:column;gap:18px}
+.logo{display:inline-flex;align-items:center;gap:.3em;font-weight:800;font-size:22px;letter-spacing:-.05em;color:#fff;text-decoration:none}
+.logo img{width:1.3em}
+h1{font-size:clamp(33px,10vw,46px);line-height:1.06;letter-spacing:-.035em;margin:26px 0 0;font-weight:800}
+p{margin:0;color:#c2bfcb;line-height:1.55;font-size:16px}
+ol{margin:6px 0;padding-left:1.3em;color:#e3e1ea;line-height:1.55;display:grid;gap:8px}
+.go{display:block;text-align:center;background:var(--flair);color:#fff;font-weight:750;font-size:18px;padding:17px;border-radius:15px;text-decoration:none}
+.more{color:#d0ccd9;text-align:center;padding:12px}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="../"><img src="../assets/mark.svg" alt="">hamtdaa</a>
+  <h1>Нэгнээ нээе</h1>
+  <p>Юу ярихаа мэдэхгүй байна уу? Хоёулаа нэг асуултад хариулна. Хариултууд зэрэг нээгдэнэ.</p>
+  <ol>
+    <li>Нэрээ бичээд линкээ явуул.</li>
+    <li>Нөгөө хүн чинь бүртгэлгүй орж, ижил асуултад хариулна.</li>
+    <li>Гурван асуулт тутамд илүү гүнзгий рүү орох эсэхээ хоёулаа шийднэ.</li>
+  </ol>
+  <a class="go" href="../#/neeye">Тоглох</a>
+  <a class="more" href="../">Бусад тоглоом үзэх</a>
+</main>
+</body>
+</html>
